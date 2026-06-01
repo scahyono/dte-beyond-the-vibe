@@ -1,0 +1,35 @@
+{
+    // Thin VS Code wrappers around the npm scripts in package.json.
+    // The real quality gate is `npm run marp:smoke` — also runnable from CI and pre-commit hooks.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Marp smoke",
+            "detail": "npm run marp:smoke — render the deck and fail on overflow or unreadable text.",
+            "type": "shell",
+            "command": "npm run marp:smoke",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Marp build (all formats)",
+            "detail": "npm run marp:all — render HTML, PDF, and PPTX.",
+            "type": "shell",
+            "command": "npm run marp:all",
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

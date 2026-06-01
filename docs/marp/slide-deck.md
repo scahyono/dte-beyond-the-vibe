@@ -6,17 +6,6 @@ paginate: true
 footer: "we commit. we deliver."
 ---
 
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-  document.querySelectorAll('pre > code.language-mermaid').forEach((el) => {
-    const div = document.createElement('div');
-    div.className = 'mermaid';
-    div.textContent = el.textContent;
-    el.parentElement.replaceWith(div);
-  });
-  mermaid.initialize({ startOnLoad: true });
-</script>
-
 <!-- _class: hero -->
 
 # beyond the vibe
@@ -24,7 +13,6 @@ footer: "we commit. we deliver."
 ## architecting the everything-as-code (eac) future
 
 a session for builders shipping ai-assisted systems into production
-sessionize: https://sessionize.com/app/speaker/session/1140076
 
 ---
 
@@ -66,6 +54,57 @@ are how we turn it back into software engineering — before the code explosion 
 
 ---
 
+## everything-as-code (eac), the trend
+
+> everything that shapes the system — prompts, agents, evals, infra —
+> is now expressed as code, schema, or spec, and lives in the repo.
+
+eac is **a description of where the industry is headed**, not a methodology.
+it names the shift; it does not, by itself, tell you how to engineer it.
+
+---
+
+## the eac family — build & run
+
+| artifact          | "as code" form                | tooling                      |
+| ----------------- | ----------------------------- | ---------------------------- |
+| software          | source files (now ai-drafted) | git, ci, code review         |
+| infrastructure    | iac templates                 | terraform, bicep, pulumi     |
+| configuration     | declarative configs           | kubernetes yaml, helm        |
+| pipelines         | workflow files                | github actions, azure devops |
+| policy / security | policy as code                | opa, sentinel                |
+
+the "runtime" side: what gets deployed and how it runs.
+
+---
+
+## the eac family — knowledge & behavior
+
+| artifact          | "as code" form           | tooling                    |
+| ----------------- | ------------------------ | -------------------------- |
+| documentation     | markdown                 | mkdocs, docusaurus         |
+| diagrams          | text diagrams            | mermaid, plantuml, d2      |
+| presentations     | slide markdown           | **marp** (this deck)       |
+| specs & behavior  | structured specs         | **openspec**, json schema  |
+| prompts & agents  | prompt / agent files     | prompt repos, agent yamls  |
+
+the "thinking" side — if it shapes the system, it has an "as code" form.
+
+---
+
+## what every "as code" artifact shares
+
+- **plain text** — diffable, reviewable, greppable
+- **version-controlled** — git is the system of record
+- **machine-validatable** — linters, schemas, ci gates
+- **declarative-leaning** — describe the *what*, let tools handle the *how*
+- **composable** — one source feeds many outputs (docs site, diagrams, slides, deployments)
+
+vibe coding is just the newest member of this family —
+and the one that needs the most engineering scaffolding around it.
+
+---
+
 ## vibe coding: the honeymoon
 
 - natural-language prompts produce working code in seconds
@@ -95,59 +134,6 @@ so far, so good.
 | change history  | chat log          | git history             |
 
 the gap is not intelligence. it is **engineering discipline**.
-
----
-
-## everything-as-code (eac), the trend
-
-> everything that shapes the system — prompts, agents, evals, infra —
-> is now expressed as code, schema, or spec, and lives in the repo.
-
-eac is **a description of where the industry is headed**, not a methodology.
-it names the shift; it does not, by itself, tell you how to engineer it.
-
----
-
-## the eac family — build & run
-
-| artifact          | "as code" form                | tooling                      |
-| ----------------- | ----------------------------- | ---------------------------- |
-| software          | source files (now ai-drafted) | git, ci, code review         |
-| infrastructure    | iac templates                 | terraform, bicep, pulumi     |
-| configuration     | declarative configs           | kubernetes yaml, helm        |
-| pipelines         | workflow files                | github actions, azure devops |
-| policy / security | policy as code                | opa, sentinel                |
-
-the "runtime" side: what gets deployed and how it runs.
-
----
-
-## the eac family — knowledge & behavior
-
-| artifact          | "as code" form                | tooling                      |
-| ----------------- | ----------------------------- | ---------------------------- |
-| documentation     | markdown                      | mkdocs, docusaurus           |
-| diagrams          | text diagrams                 | mermaid, plantuml, d2        |
-| presentations     | slide markdown                | **marp** (this deck)         |
-| specs & behavior  | structured specs              | **openspec**, json schema    |
-| prompts & agents  | prompt / agent files          | prompt repos, agent yamls    |
-
-the "thinking" side: what humans *and* agents read to understand the system.
-
-if it shapes the system, it now has an "as code" form.
-
----
-
-## what every "as code" artifact shares
-
-- **plain text** — diffable, reviewable, greppable
-- **version-controlled** — git is the system of record
-- **machine-validatable** — linters, schemas, ci gates
-- **declarative-leaning** — describe the *what*, let tools handle the *how*
-- **composable** — one source feeds many outputs (docs site, diagrams, slides, deployments)
-
-vibe coding is just the newest member of this family —
-and the one that needs the most engineering scaffolding around it.
 
 ---
 
@@ -186,21 +172,35 @@ the spec is the contract. everything else is an implementation detail.
 - each change ships with `proposal`, `design`, `specs`, and `tasks`
 - the cli validates structure, dependencies, and apply-readiness
 
-> from fragile prompt chains → to reviewable, replayable behaviors.
+sdd answers *what*; harness engineering (next) answers *how the agent gets there*.
 
-sdd answers *what* the system must do. next, harness engineering answers *how the agent gets there*.
+---
+
+<!-- _class: tight -->
+
+## why openspec to get started
+
+| dimension      | openspec                  | spec kit (github)    | kiro (aws)        |
+| -------------- | ------------------------- | -------------------- | ----------------- |
+| install        | `npm i -g @fission-ai/openspec` | `uv tool install specify-cli` | install the ide |
+| prereqs        | node 20+                  | python 3.11+, uv     | kiro + claude     |
+| workflow       | fluid, edit any artifact  | 7 rigid phases       | ide-driven        |
+| brownfield     | yes — designed for it     | greenfield-leaning   | greenfield-leaning |
+| editor / agent | 25+ tools                 | 30+ tools            | kiro + claude only |
+
+**two commands and a markdown folder** — lowest friction to *try sdd today*.
 
 ---
 
 ## the openspec change lifecycle
 
-1. `openspec new change <name>` — scaffold the change
-2. author `proposal.md`, `design.md`, `specs/**/*.md`, `tasks.md`
-3. `openspec status` confirms apply-ready
-4. implement against the spec; check off tasks
-5. `openspec archive` moves the change into history
+three copilot slash commands wrap the workflow end to end:
 
-every step is plain markdown — humans and agents read the same source.
+1. `/ospx:ff <name>` — fast-forward scaffold: `proposal.md`, `design.md`, `specs/**/*.md`, `tasks.md` in one shot
+2. `/ospx:apply` — implement against the spec, checking off tasks as you go
+3. `/ospx:archive` — move the completed change into `openspec/changes/archive/`
+
+every artifact is plain markdown — humans and agents read the same source.
 
 ---
 
@@ -208,46 +208,64 @@ every step is plain markdown — humans and agents read the same source.
 
 ## 3. a minimal openspec example
 
----
-
-## a spec for an assistant action
-
-```yaml
-name: agent-action
-version: 0.1.0
-description: a minimal openspec contract for an assistant tool call
-inputs:
-  - name: user_prompt
-    type: string
-    required: true
-outputs:
-  - name: action
-    type: object
-    properties:
-      type: string         # "reply" | "tool_call" | "handoff"
-      payload: object
-constraints:
-  - "action.type must be one of: reply, tool_call, handoff"
-  - "tool_call payloads must include a tool name and arguments object"
-```
+this very deck is an openspec change: `draft-sessionize-marp-deck/`.
 
 ---
 
-## a scenario the spec enforces
+## the proposal — why & what changes
 
 ```markdown
-### Requirement: Tool calls are well-formed
-The agent SHALL emit a structured `tool_call` payload for any
-external action, including the tool name and arguments.
+## Why
+The Sessionize talk "Beyond the Vibe" needs a presentation-ready
+slide deck that follows delaware brand guidelines. The existing
+slide-deck.md is a thin outline and does not reflect delaware
+brand voice, color palette, or the four session takeaways.
 
-#### Scenario: Search tool invocation
-- WHEN the user asks "find recent posts about eac"
-- THEN action.type is "tool_call"
-- AND payload.tool is "web_search"
-- AND payload.arguments.query is a non-empty string
+## What Changes
+- Add a delaware-branded Marp theme at docs/marp/themes/delaware.css
+- Rewrite docs/marp/slide-deck.md covering all four takeaways
+- Add npm scripts to export HTML, PDF, and PPTX
+- Add docs/marp/README.md documenting preview and export
 ```
 
-a fail in this scenario is a fail in ci — not a surprise in prod.
+→ `openspec/changes/draft-sessionize-marp-deck/proposal.md`
+
+---
+
+## the spec — a scenario that ci enforces
+
+```markdown
+### Requirement: Multi-format export scripts
+The repository SHALL provide npm scripts that export the deck
+to every output format supported by @marp-team/marp-cli:
+HTML, PDF, and PPTX. Outputs SHALL be written under docs/marp/dist/.
+
+#### Scenario: Aggregate export produces all formats
+- WHEN a developer runs `npm run marp:all`
+- THEN docs/marp/dist/ contains slide-deck.html,
+       slide-deck.pdf, and slide-deck.pptx
+```
+
+a fail in this scenario is a fail in ci — not a surprise on stage.
+
+---
+
+## the tasks — checkable, traceable
+
+```markdown
+## 3. Export tooling
+- [x] 3.1 Add @marp-team/marp-cli to devDependencies
+- [x] 3.2 Add npm scripts: marp:html, marp:pdf, marp:pptx,
+         and aggregate marp:all
+- [x] 3.3 Add docs/marp/dist/ to .gitignore
+
+## 5. Verification
+- [x] 5.1 Run `npm run marp:all` and confirm dist/ has all three
+- [x] 5.2 Visually confirm brand compliance in the HTML export
+- [x] 5.3 Run `openspec validate draft-sessionize-marp-deck`
+```
+
+proposal → spec → tasks → archive. the same loop every change follows.
 
 ---
 
@@ -256,6 +274,8 @@ a fail in this scenario is a fail in ci — not a surprise in prod.
 ## 4. harness engineering
 
 sdd defines the contract. the harness makes the agent honor it.
+
+**sdd builds the *right* artifact. harness engineering builds the artifact *right*.**
 
 ---
 
@@ -291,11 +311,9 @@ the agent stays small. the harness keeps the goal.
 
 ## how the three layers fit together
 
-| layer                | scope                | answers                          |
-| -------------------- | -------------------- | -------------------------------- |
-| prompt engineering   | a single turn        | who is the agent, how does it speak |
-| context engineering  | the active task      | what tools and data are in scope    |
-| harness engineering  | the whole workflow   | what runs next, when do we stop     |
+<!-- source of truth: diagrams/three-layers.svg -->
+
+![h:340 three nested layers: harness wraps context wraps prompt](diagrams/three-layers.svg)
 
 openspec is a harness for *behavior*: specs + tasks + validate + archive.
 
@@ -314,41 +332,34 @@ open-source harnesses (ralph, anthropic demos) show how little code this actuall
 
 ## concrete: hooks the harness fires (1/2 — code health)
 
-deterministic checks that fail fast on *mechanical* problems.
+| hook              | what it catches                       | tools                          |
+| ----------------- | ------------------------------------- | ------------------------------ |
+| **format / lint** | broken syntax, style drift            | prettier, eslint, ruff, gofmt  |
+| **type check**    | bad signatures, wrong shapes          | tsc, mypy, pyright             |
+| **unit tests**    | regressions on the touched module     | jest, pytest, go test          |
+| **build / smoke** | the change compiles and boots         | npm build, docker build        |
 
-| hook                  | what it catches                              | tools                          |
-| --------------------- | -------------------------------------------- | ------------------------------ |
-| **format / lint**     | broken syntax, style drift                   | prettier, eslint, ruff, gofmt  |
-| **type check**        | bad signatures, wrong shapes                 | tsc, mypy, pyright             |
-| **unit tests**        | regressions on the touched module            | jest, pytest, go test          |
-| **build / smoke**     | the change actually compiles and boots       | npm build, docker build        |
-
-a red hook = the loop iterates again with the failure as feedback, not a merge.
+a red hook = the loop iterates with the failure as feedback, not a merge.
 
 ---
 
-## concrete: hooks the harness fires (2/2 — contract & artifacts)
+## concrete: hooks (2/2 — contract & artifacts)
 
-after the code is healthy, validate that the change honors the *contract* and rebuilds every downstream artifact.
+| hook                  | what it catches                       | tools                    |
+| --------------------- | ------------------------------------- | ------------------------ |
+| **spec validation**   | output violates the openspec schema   | openspec validate, ajv   |
+| **policy / security** | secrets, unsafe deps, license issues  | gitleaks, semgrep, opa   |
+| **diagrams as code**  | broken mermaid / plantuml sources     | mermaid-cli, plantuml    |
+| **marp all formats**  | deck breaks in html, pdf, or pptx     | `npm run marp:all`       |
 
-| hook                  | what it catches                              | tools                          |
-| --------------------- | -------------------------------------------- | ------------------------------ |
-| **spec validation**   | output violates the openspec schema          | openspec validate, ajv         |
-| **policy / security** | secrets, unsafe deps, license issues         | gitleaks, semgrep, opa         |
-| **diagrams as code**  | broken mermaid / plantuml sources            | mermaid-cli, plantuml          |
-| **marp all formats**  | deck breaks in html, pdf, or pptx export     | `npm run marp:all`             |
-
-every "as code" artifact gets a hook. the deck is no exception.
+every "as code" artifact gets a hook — the deck is no exception.
 
 ---
 
 ## hooks in practice: github actions on every pr
 
-the harness does not have to be exotic — a ci pipeline is one.
-
-- on every pull request, github actions runs the unit tests *and* deploys the web app to a preview slot
-- i open the preview url, click around, and feel the change end-to-end
-- only then do i approve the pr — ai-drafted or not
+- on every pr, github actions runs unit tests *and* deploys to a preview slot
+- only then do i approve — ai-drafted or not
 
 ```yaml
 on: pull_request
@@ -372,6 +383,7 @@ hooks catch *mechanical* failures. ai gates catch *judgment* ones.
 - **red-team** — probes edge cases and prompt injection
 - **rubric grader** — scores clarity, completeness, requirement traceability
 - **diff explainer** — must justify the change; vague → fail
+- **layout cop** — renders this very deck and fails the build if any slide overflows its frame and hides text at the bottom
 
 run in parallel with hooks. all gates green → advance.
 
@@ -379,19 +391,44 @@ run in parallel with hooks. all gates green → advance.
 
 ## the agent loop, end to end
 
-```mermaid
-flowchart TD
-    A[plan: json tasks] --> B[pick next task]
-    B --> C[fresh context + prompt]
-    C --> D[agent produces a diff]
-    D --> E{hooks + ai gates<br/>all green?}
-    E -- no --> F[retry with failure<br/>as feedback]
-    F --> C
-    E -- yes --> G[commit + mark task done]
-    G --> H{more tasks?}
-    H -- yes --> B
-    H -- no --> I[done]
+<!-- source of truth: diagrams/agent-loop.mmd (mermaid) and diagrams/agent-loop.svg (rendered) -->
+
+![h:410 agent loop diagram](diagrams/agent-loop.svg)
+
+---
+
+## getting started: github copilot as a harness lab
+
+a low-friction way to *practice* harness engineering without building one.
+
+- **agent mode + tools** — copilot already runs the loop: edits, terminal, tasks
+- **cheap model to iterate with** — **gpt-5-mini** is fast and **free for paid copilot users until ~mid-2026**
+- **`.github/copilot-instructions.md`** — your repo-level system prompt
+- **`AGENTS.md`, `.instructions.md`, prompt files** — scoped, versioned rules
+
+this deck and its openspec change were built in exactly this setup.
+
+---
+
+<!-- _class: tight -->
+
+## copilot's hook gap — and the workaround
+
+copilot enforces **online hooks only** (github actions) — no built-in local pre-commit gate. close it with **three layers** so every code path hits the same check:
+
+```json
+// package.json — gate the build chain itself
+"marp:smoke": "npm run marp:html && node scripts/check-overflow.js docs/marp/dist/slide-deck.html",
+"marp:all":   "npm run marp:smoke && npm run marp:pdf && npm run marp:pptx",
+"simple-git-hooks": { "pre-commit": "node scripts/pre-commit-marp.js" }
 ```
+
+```json
+// .vscode/tasks.json — copilot (and Ctrl+Shift+B) calls this between edits
+{ "label": "Marp smoke", "type": "shell", "command": "npm run marp:smoke" }
+```
+
+editor task → gated `marp:all` → `simple-git-hooks` pre-commit → ci. one check, four chokepoints.
 
 ---
 
@@ -457,16 +494,29 @@ then write markdown. separate slides with `---`. that is the whole api.
 ## the takeaway
 
 ai writes the lines. **eac keeps the architecture standing.**
-specs, harnesses, and slides — all as code.
+**specs** say *what*, **harnesses** enforce *how*, **markdown** is the
+shared substrate — even the slides ship through the same loop.
+
+---
+
+## references — screenshot this slide
+
+- openspec (fission.ai): https://github.com/Fission-AI/OpenSpec
+- github spec kit: https://github.com/github/spec-kit
+- aws kiro: https://kiro.dev
+- marp: https://marp.app  ·  marp cli: https://github.com/marp-team/marp-cli
+- github copilot customization: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions
+- simple-git-hooks: https://github.com/toplenboren/simple-git-hooks
+- wcag 2.1 contrast minimum: https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum
 
 ---
 
 <!-- _class: hero -->
 
-## thank you
+## questions?
 
-- openspec reference: [docs/openspec.md](../openspec.md)
-- marp reference: [docs/marp.md](../marp.md)
-- session: [sessionize.com/app/speaker/session/1140076](https://sessionize.com/app/speaker/session/1140076)
+ask live via slido — scan the qr code:
 
-**we commit. we deliver.**
+![h:360 slido qr code for audience questions](assets/slido-qr.png)
+
+**thank you — we commit. we deliver.**

@@ -1,0 +1,13 @@
+%% source of truth for the "agent loop, end to end" slide.
+%% the inline svg in ../slide-deck.md is rendered from this graph.
+flowchart TD
+    A[plan: json tasks] --> B[pick next task]
+    B --> C[fresh context + prompt]
+    C --> D[agent produces a diff]
+    D --> E{hooks + ai gates<br/>all green?}
+    E -- no --> F[retry with failure<br/>as feedback]
+    F --> C
+    E -- yes --> G[commit + mark task done]
+    G --> H{more tasks?}
+    H -- yes --> B
+    H -- no --> I[done]

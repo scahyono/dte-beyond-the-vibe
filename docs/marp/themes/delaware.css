@@ -30,9 +30,12 @@ section {
     font-family: var(--dw-font-stack);
     background: var(--dw-white);
     color: var(--dw-text-gray);
-    padding: 56px 72px;
+    /* extra bottom padding leaves room for the absolutely-positioned footer + page number */
+    padding: 48px 72px 88px;
     font-size: 28px;
-    line-height: 1.45;
+    line-height: 1.4;
+    position: relative;
+    overflow: hidden;
 }
 
 h1,
@@ -158,8 +161,25 @@ tbody tr:nth-child(even) td {
     background: var(--dw-light-gray);
 }
 
-/* footer carries the brand tagline; styled in Primary Red, bold, lowercase */
+/* opt-in tighter type/padding for dense slides: <!-- _class: tight --> */
+section.tight {
+    font-size: 24px;
+}
+
+section.tight table {
+    font-size: 0.78em;
+}
+
+section.tight thead th,
+section.tight tbody td {
+    padding: 0.35em 0.6em;
+}
+
+/* footer carries the brand tagline; pinned to the bottom-left so dense slides cannot push it off-screen */
 footer {
+    position: absolute;
+    left: 72px;
+    bottom: 28px;
     color: var(--dw-primary-red);
     font-weight: 700;
     text-transform: lowercase;
@@ -167,8 +187,14 @@ footer {
     letter-spacing: 0.02em;
 }
 
-/* pagination in mid gray to stay subtle */
+/* pagination in mid gray to stay subtle, pinned bottom-right.
+ * marpit's base rule sets `padding: inherit` on this pseudo, which would otherwise
+ * inherit section's 88px bottom padding and push the number well above the footer line. */
 section::after {
+    position: absolute;
+    right: 72px;
+    bottom: 28px;
+    padding: 0;
     color: var(--dw-mid-gray);
     font-size: 0.6em;
 }
@@ -205,6 +231,18 @@ section.hero::after {
     display: none;
 }
 
+/* keep strong/em/links readable on the red hero background */
+section.hero strong,
+section.hero b,
+section.hero em {
+    color: var(--dw-white);
+}
+
+section.hero a {
+    color: var(--dw-white);
+    border-bottom-color: var(--dw-white);
+}
+
 /* invert: dark brand background, white type — useful for divider slides */
 section.invert {
     background: var(--dw-sub-red-2);
@@ -223,6 +261,17 @@ section.invert a {
     border-bottom-color: var(--dw-sub-red-1);
 }
 
+/* keep strong/em readable on the dark-red invert background */
+section.invert strong,
+section.invert b {
+    color: var(--dw-white);
+}
+
+section.invert em,
+section.invert i {
+    color: var(--dw-sub-red-1);
+}
+
 section.invert pre {
     background: rgba(255, 255, 255, 0.08);
     color: var(--dw-white);
@@ -232,6 +281,12 @@ section.invert pre {
 section.invert :not(pre)>code {
     background: rgba(255, 255, 255, 0.12);
     color: var(--dw-white);
+}
+
+/* divider slides use deep red background; the brand-red footer/pagination would be invisible */
+section.invert footer,
+section.invert::after {
+    display: none;
 }
 
 /* stat callout helper: <span class="stat">42%</span> */

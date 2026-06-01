@@ -3,14 +3,22 @@
     "version": "0.1.0",
     "private": true,
     "devDependencies": {
-        "@marp-team/marp-cli": "^2.3.0"
+        "@marp-team/marp-cli": "^2.3.0",
+        "simple-git-hooks": "^2.13.1"
     },
     "scripts": {
         "slides:build": "marp docs/marp/slide-deck.md --html --allow-local-files -o docs/marp/slide-deck.html",
         "slides:pdf": "marp docs/marp/slide-deck.md --pdf --allow-local-files -o docs/marp/slide-deck.pdf",
-        "marp:html": "marp docs/marp/slide-deck.md --html --theme-set docs/marp/themes --allow-local-files -o docs/marp/dist/slide-deck.html",
+        "marp:assets": "node -e \"const fs=require('fs');for(const d of ['diagrams','assets']){const s='docs/marp/'+d,t='docs/marp/dist/'+d;if(fs.existsSync(s))fs.cpSync(s,t,{recursive:true})}\"",
+        "marp:html": "marp docs/marp/slide-deck.md --html --theme-set docs/marp/themes --allow-local-files -o docs/marp/dist/slide-deck.html && npm run marp:assets",
         "marp:pdf": "marp docs/marp/slide-deck.md --pdf --theme-set docs/marp/themes --allow-local-files -o docs/marp/dist/slide-deck.pdf",
         "marp:pptx": "marp docs/marp/slide-deck.md --pptx --theme-set docs/marp/themes --allow-local-files -o docs/marp/dist/slide-deck.pptx",
-        "marp:all": "npm run marp:html && npm run marp:pdf && npm run marp:pptx"
+        "marp:validate": "node scripts/check-overflow.js docs/marp/dist/slide-deck.html",
+        "marp:smoke": "npm run marp:html && npm run marp:validate",
+        "marp:all": "npm run marp:smoke && npm run marp:pdf && npm run marp:pptx",
+        "prepare": "simple-git-hooks"
+    },
+    "simple-git-hooks": {
+        "pre-commit": "node scripts/pre-commit-marp.js"
     }
 }
