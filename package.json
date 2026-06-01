@@ -1,0 +1,16 @@
+{
+    "name": "dte-beyond-the-vibe",
+    "version": "0.1.0",
+    "private": true,
+    "devDependencies": {
+        "@marp-team/marp-cli": "^2.3.0"
+    },
+    "scripts": {
+        "slides:build": "marp docs/marp/slide-deck.md --html --allow-local-files -o docs/marp/slide-deck.html",
+        "slides:pdf": "marp docs/marp/slide-deck.md --pdf --allow-local-files -o docs/marp/slide-deck.pdf",
+        "marp:html": "marp docs/marp/slide-deck.md --html --theme-set docs/marp/themes --allow-local-files -o docs/marp/dist/slide-deck.html",
+        "marp:pdf": "marp docs/marp/slide-deck.md --pdf --theme-set docs/marp/themes --allow-local-files -o docs/marp/dist/slide-deck.pdf",
+        "marp:pptx": "marp docs/marp/slide-deck.md --pptx --theme-set docs/marp/themes --allow-local-files -o docs/marp/dist/slide-deck.pptx",
+        "marp:all": "npm run marp:html && npm run marp:pdf && npm run marp:pptx"
+    }
+}

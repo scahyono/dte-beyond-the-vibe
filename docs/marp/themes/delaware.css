@@ -1,0 +1,252 @@
+/* @theme delaware */
+
+/* delaware brand theme for Marp
+ * Implements the cross-format brand guidelines:
+ * .github/prompts/skills/delaware-brand-guidelines/SKILL.md
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&display=swap");
+
+:root {
+    /* primary */
+    --dw-primary-red: #C42828;
+    --dw-dot-red: #EF463C;
+    --dw-sub-red-1: #EE7684;
+    --dw-sub-red-2: #941914;
+    /* secondary */
+    --dw-teal: #72C4BF;
+    --dw-purple: #AD9BCB;
+    /* neutrals */
+    --dw-text-gray: #3C3C3C;
+    --dw-mid-gray: #999999;
+    --dw-light-gray: #F5F5F5;
+    --dw-white: #FFFFFF;
+    /* tokens */
+    --dw-font-stack: "Avenir Next", "Mulish", "Century Gothic", Arial, sans-serif;
+    --dw-radius: 8px;
+}
+
+section {
+    font-family: var(--dw-font-stack);
+    background: var(--dw-white);
+    color: var(--dw-text-gray);
+    padding: 56px 72px;
+    font-size: 28px;
+    line-height: 1.45;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--dw-text-gray);
+    font-weight: 700;
+    text-transform: lowercase;
+    letter-spacing: -0.01em;
+}
+
+h1 {
+    font-size: 2.2em;
+    border-bottom: 6px solid var(--dw-primary-red);
+    padding-bottom: 0.2em;
+    margin-bottom: 0.4em;
+}
+
+h2 {
+    font-size: 1.6em;
+    color: var(--dw-primary-red);
+}
+
+h3 {
+    font-size: 1.2em;
+    color: var(--dw-sub-red-2);
+}
+
+/* never lowercase code or pre content */
+code,
+pre,
+kbd,
+samp {
+    text-transform: none;
+}
+
+a {
+    color: var(--dw-dot-red);
+    text-decoration: none;
+    border-bottom: 1px solid var(--dw-dot-red);
+}
+
+a:hover {
+    color: var(--dw-sub-red-2);
+    border-bottom-color: var(--dw-sub-red-2);
+}
+
+strong {
+    color: var(--dw-text-gray);
+}
+
+em {
+    color: var(--dw-sub-red-2);
+    font-style: normal;
+}
+
+ul,
+ol {
+    padding-left: 1.2em;
+}
+
+li {
+    margin: 0.25em 0;
+}
+
+li::marker {
+    color: var(--dw-primary-red);
+}
+
+blockquote {
+    border-left: 6px solid var(--dw-teal);
+    background: var(--dw-light-gray);
+    padding: 0.6em 1em;
+    border-radius: var(--dw-radius);
+    color: var(--dw-text-gray);
+}
+
+pre,
+code {
+    font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+}
+
+pre {
+    background: var(--dw-light-gray);
+    color: var(--dw-text-gray);
+    padding: 0.9em 1.1em;
+    border-radius: var(--dw-radius);
+    border-left: 6px solid var(--dw-primary-red);
+    font-size: 0.7em;
+    line-height: 1.4;
+    overflow: auto;
+}
+
+:not(pre)>code {
+    background: var(--dw-light-gray);
+    color: var(--dw-sub-red-2);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    font-size: 0.85em;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.85em;
+}
+
+thead th {
+    background: var(--dw-primary-red);
+    color: var(--dw-white);
+    text-align: left;
+    padding: 0.55em 0.8em;
+    text-transform: lowercase;
+}
+
+tbody td {
+    padding: 0.5em 0.8em;
+    border-bottom: 1px solid var(--dw-light-gray);
+    color: var(--dw-text-gray);
+}
+
+tbody tr:nth-child(even) td {
+    background: var(--dw-light-gray);
+}
+
+/* footer carries the brand tagline; styled in Primary Red, bold, lowercase */
+footer {
+    color: var(--dw-primary-red);
+    font-weight: 700;
+    text-transform: lowercase;
+    font-size: 0.7em;
+    letter-spacing: 0.02em;
+}
+
+/* pagination in mid gray to stay subtle */
+section::after {
+    color: var(--dw-mid-gray);
+    font-size: 0.6em;
+}
+
+/* hero / divider class: centered, no footer, brand background */
+section.hero {
+    background: var(--dw-primary-red);
+    color: var(--dw-white);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+section.hero h1,
+section.hero h2,
+section.hero h3 {
+    color: var(--dw-white);
+    border: none;
+}
+
+section.hero h1 {
+    font-size: 2.6em;
+}
+
+section.hero h2 {
+    color: var(--dw-white);
+    font-weight: 500;
+}
+
+section.hero footer,
+section.hero::after {
+    display: none;
+}
+
+/* invert: dark brand background, white type — useful for divider slides */
+section.invert {
+    background: var(--dw-sub-red-2);
+    color: var(--dw-white);
+}
+
+section.invert h1,
+section.invert h2,
+section.invert h3 {
+    color: var(--dw-white);
+    border-color: var(--dw-dot-red);
+}
+
+section.invert a {
+    color: var(--dw-sub-red-1);
+    border-bottom-color: var(--dw-sub-red-1);
+}
+
+section.invert pre {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--dw-white);
+    border-left-color: var(--dw-dot-red);
+}
+
+section.invert :not(pre)>code {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--dw-white);
+}
+
+/* stat callout helper: <span class="stat">42%</span> */
+.stat {
+    display: inline-block;
+    color: var(--dw-primary-red);
+    font-weight: 700;
+    font-size: 2.4em;
+    line-height: 1;
+}
+
+/* card / callout helper */
+.callout {
+    background: var(--dw-light-gray);
+    border-left: 6px solid var(--dw-teal);
+    padding: 0.8em 1em;
+    border-radius: var(--dw-radius);
+}

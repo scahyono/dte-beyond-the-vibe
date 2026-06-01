@@ -1,0 +1,14 @@
+:root {
+    --brand-bg: #0f1724;
+    --brand-accent: #7c3aed;
+    --brand-fg: #e6eef8;
+}
+
+section {
+    background: var(--brand-bg);
+    color: var(--brand-fg);
+}
+
+.lead {
+    color: var(--brand-accent);
+}

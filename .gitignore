@@ -1,0 +1,17 @@
+# node / npm
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# marp exports (generated)
+docs/marp/dist/
+
+# editor / os
+.DS_Store
+Thumbs.db
+.vscode/.*.swp
+
+# extracted skill bundle (regeneratable)
+docs/marp/delaware-brand-guidelines.zip
+docs/marp/delaware-brand-guidelines/
