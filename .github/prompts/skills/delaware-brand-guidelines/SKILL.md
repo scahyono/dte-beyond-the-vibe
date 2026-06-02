@@ -21,7 +21,7 @@ This skill codifies delaware's brand identity for use across all document and ar
 - Can be extended: "we commit to [specific promise]."
 
 ### headline style
-- **Headlines and titles use lowercase** to mirror the logo.
+- **Headlines and titles use lowercase, except acronyms and proper names** to mirror the logo.
 - Body text and subheadings use normal sentence case.
 - This applies across all formats: document headings, web headers, email subject lines in branded templates.
 

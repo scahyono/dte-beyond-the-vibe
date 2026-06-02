@@ -13,3 +13,14 @@ Goals / Takeaways:
 - Learn Spec-Driven Development (SDD) concepts and how OpenSpec fits
 - See a minimal OpenSpec example to version and validate AI-generated behaviors
 - Walkthrough building MARP slides from markdown for fast iteration
+
+### **Singgih Cahyono**
+AI Expert at delaware Information Excellence team
+
+Singgih Cahyono is an engineer specialising in AI‑supported software architecture, automation and Everything‑as‑Code practices. With a focus on enterprise‑ready delivery, Singgih works on applying structured specifications, strict data models and automated development pipelines to improve consistency, quality and maintainability across modern engineering projects.
+
+At delaware, Singgih applies approaches such as Spec‑Driven Development, Infrastructure‑as‑Code and workflow automation to align business logic, application design and cloud operations. Singgih’s work emphasises reliability, traceability and standards‑driven engineering, ensuring that AI‑enabled development fits within robust architectural and governance frameworks.
+
+Singgih.Cahyono@delaware.pro
+
+Team Information Excellence

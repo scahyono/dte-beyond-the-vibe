@@ -9,7 +9,7 @@ The deck SHALL include slides covering each of the four Sessionize takeaways: (1
 
 #### Scenario: Title slide identifies the session
 - **WHEN** the deck is rendered
-- **THEN** the first slide displays the session title "beyond the vibe: architecting the everything-as-code (eac) future" in lowercase and the speaker context from `docs/sessionize.md`
+	- **THEN** the first slide displays the session title "beyond the vibe: architecting the everything-as-code (EaC) future" in lowercase and the speaker context from `docs/sessionize.md`
 
 ### Requirement: delaware brand compliance
 The deck and its theme SHALL conform to the cross-format delaware brand guidelines at `.github/prompts/skills/delaware-brand-guidelines/SKILL.md`.
