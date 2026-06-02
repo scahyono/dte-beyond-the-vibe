@@ -10,29 +10,64 @@ footer: "we commit. we deliver."
 
 # beyond the vibe
 
-## architecting the everything-as-code (eac) future
+## from "it works on my prompt" to everything-as-code
 
-a session for builders shipping ai-assisted systems into production
+a session for anyone shipping ai-assisted software — even if you've never called yourself an engineer
 
 ---
 
 <!-- _class: hero -->
 
-## why this talk
+## one question before we start
 
-vibe coding feels magical until the prototype meets production.
-**everything-as-code is the trend.** spec-driven development and harness engineering
-are how we turn it back into software engineering — before the code explosion buries us.
+> the last thing you built with ai — would you bet your salary it still works on monday?
+
+hold that feeling. that gap between *it ran once* and *i'd stake money on it* —
+that is the entire talk.
+
+---
+
+<!-- _class: hero -->
+
+## a true short story
+
+a founder ships a vibe-coded saas in a weekend. monday: paying customers.
+tuesday: the app is under attack, the database is leaking, the bill is exploding —
+and the only "spec" is a chat history he can't even re-open.
+
+this really happened. it keeps happening. **today we look at why — and what to do instead.**
+
+---
+
+## who this talk is for
+
+- you've prompted an ai to write code and felt the magic
+- you've also felt the moment it stops being magic
+- you may have **never** taken a software engineering class — that's fine
+- you want to keep the speed, *and* sleep at night
+
+no cs degree required. we'll define every term as we go.
+
+---
+
+## first, a plain-language glossary
+
+- **vibe coding** — describing what you want in natural language and letting an ai write the code
+- **software engineering** — the boring-but-priceless habits that keep code working as it grows: reviews, tests, version control, specs
+- **everything-as-code (eac)** — writing *everything* about a system (not just code) as plain text files you can review and version
+- **spec** — a written description of what the system *should* do, before you build it
+
+keep these four words in your pocket. the rest builds on them.
 
 ---
 
 ## what you'll take away
 
-1. why prompt-only workflows hit a ceiling — and why everything-as-code (eac) is the trend, not the fix
-2. **spec-driven development (sdd)** as the first engineering response — and where openspec fits
-3. a minimal openspec example that versions and validates ai-generated behavior
-4. **harness engineering** as the second response — orchestration, hooks, and ai quality gates around the loop
-5. a walkthrough of building marp slides from markdown — the deck itself as code
+1. why prompt-only workflows feel great — then quietly fall apart
+2. **everything-as-code (eac)** — the trend, in plain english
+3. **spec-as-code** with openspec — writing down *what* the system should do, so the ai (and you) can't drift
+4. **quality-as-code** (a.k.a. harness engineering) — the safety net that catches the ai when it slips
+5. a live example: this very deck, built and validated as code
 
 ---
 
@@ -40,17 +75,19 @@ are how we turn it back into software engineering — before the code explosion 
 
 | # | chapter                                  | what it covers                                  |
 | - | ---------------------------------------- | ----------------------------------------------- |
-| 1 | the limits of prompt-only workflows      | vibe coding, the eac trend, the code explosion  |
-| 2 | spec-driven development + openspec       | sdd in one slide, the openspec lifecycle        |
+| 1 | the honeymoon and the hangover           | vibe coding, why it breaks, the eac trend       |
+| 2 | spec-as-code with openspec               | writing down *what*, so ai can't drift          |
 | 3 | a minimal openspec example               | a spec, a scenario, a ci-enforced contract      |
-| 4 | harness engineering                      | prompts → context → harness, hooks, ai gates    |
-| 5 | building marp slides from markdown       | this deck, in three commands                    |
+| 4 | quality-as-code (harness engineering)    | the safety net around every ai change           |
+| 5 | building this deck from markdown         | even slides ship through the same loop          |
 
 ---
 
 <!-- _class: invert -->
 
-## 1. the limits of prompt-only workflows
+## 1. the honeymoon and the hangover
+
+> show of hands: who has shipped something they couldn't fully explain a week later?
 
 ---
 
@@ -147,21 +184,56 @@ the gap is not intelligence. it is **engineering discipline**.
 
 ---
 
-<!-- _class: invert -->
+## a story from 1968
 
-## 2. spec-driven development + openspec
+nato gathered the best programmers in europe and asked: *why does every big software project fail?*
 
-the first half of the engineering response to the eac trend.
+the answer they coined that week was a brand-new phrase: **"software engineering."**
+not a tool. not a language. a **discipline** — because the old way ("just write more code") had run out of road.
+
+**we are having the exact same meeting in 2026. the deliverable is everything-as-code.**
 
 ---
 
-## sdd in one slide
+## the two halves of the response
 
-- write the **spec first** — it is the source of truth
-- generate validation, tests, and ci gates from the spec
+if eac is the *trend*, two practices are the *engineering*:
+
+- **spec-as-code** — say *what* the system must do, in a file the ai also reads. (next chapter)
+- **quality-as-code** — wrap the ai loop in automated checks that catch slips before humans do. (chapter 4)
+
+think of them as **the brief** and **the safety net**. both written down. both in git.
+
+---
+
+<!-- _class: invert -->
+
+## 2. spec-as-code with openspec
+
+> if you can't write down what "done" means, how will the ai know when to stop?
+
+the first half of the engineering response to eac.
+
+---
+
+## spec-driven development, in one slide
+
+- write the **spec first** — a plain-text file that says what the system should do
+- generate validation, tests, and ci gates **from** that spec
 - code, prompts, and agents serve the spec, not the other way around
 
-the spec is the contract. everything else is an implementation detail.
+think of it like a recipe before you cook. the spec is the contract.
+everything else — including the ai — is just an implementation detail.
+
+---
+
+## the architect / contractor analogy
+
+you wouldn't hire a contractor and say *"vibe me a house."*
+you'd give them **blueprints** — a spec — and inspect the work against them.
+
+vibe coding is hiring a brilliant, fast contractor with no blueprint.
+**spec-as-code is just… giving the ai the blueprint.**
 
 ---
 
@@ -180,13 +252,13 @@ sdd answers *what*; harness engineering (next) answers *how the agent gets there
 
 ## why openspec to get started
 
-| dimension      | openspec                  | spec kit (github)    | kiro (aws)        |
-| -------------- | ------------------------- | -------------------- | ----------------- |
-| install        | `npm i -g @fission-ai/openspec` | `uv tool install specify-cli` | install the ide |
-| prereqs        | node 20+                  | python 3.11+, uv     | kiro + claude     |
-| workflow       | fluid, edit any artifact  | 7 rigid phases       | ide-driven        |
-| brownfield     | yes — designed for it     | greenfield-leaning   | greenfield-leaning |
-| editor / agent | 25+ tools                 | 30+ tools            | kiro + claude only |
+| dimension      | openspec                  | spec kit (github)    | plan mode (built-in)   |
+| -------------- | ------------------------- | -------------------- | ---------------------- |
+| install        | `npm i -g @fission-ai/openspec` | `uv tool install specify-cli` | already in claude code, etc. |
+| prereqs        | node 20+                  | python 3.11+, uv     | a supported agent      |
+| workflow       | fluid, edit any artifact  | 7 rigid phases       | in-chat plan → approve |
+| brownfield     | yes — designed for it     | greenfield-leaning   | session-scoped         |
+| editor / agent | 25+ tools                 | 30+ tools            | agent-specific         |
 
 **two commands and a markdown folder** — lowest friction to *try sdd today*.
 
@@ -271,11 +343,24 @@ proposal → spec → tasks → archive. the same loop every change follows.
 
 <!-- _class: invert -->
 
-## 4. harness engineering
+## 4. quality-as-code (harness engineering)
 
-sdd defines the contract. the harness makes the agent honor it.
+> if the ai writes the code, who reviews the ai?
 
-**sdd builds the *right* artifact. harness engineering builds the artifact *right*.**
+the spec says *what* good looks like. **quality-as-code** is the automated safety net that
+enforces it on every change. engineers also call this layer the **harness**.
+
+**spec-as-code builds the *right* thing. quality-as-code builds the thing *right*.**
+
+---
+
+## a tiny story: the trapeze artist
+
+the trapeze artist is breathtaking *because* there is a net.
+remove the net and they don't fly higher — they stop flying at all.
+
+ai coding without a quality harness is the same trick without the net.
+one miss and the demo, the customer, or the company hits the floor.
 
 ---
 
@@ -493,21 +578,38 @@ then write markdown. separate slides with `---`. that is the whole api.
 
 ## the takeaway
 
-ai writes the lines. **eac keeps the architecture standing.**
-**specs** say *what*, **harnesses** enforce *how*, **markdown** is the
-shared substrate — even the slides ship through the same loop.
+ai writes the lines. **everything-as-code keeps the architecture standing.**
+**spec-as-code** says *what*. **quality-as-code** enforces *how*. **markdown** is the shared substrate —
+even these slides ship through the same loop.
+
+start with one spec file. add one automated check. that's it. that's the on-ramp.
 
 ---
 
+<!-- _class: hero -->
+
+## one last provoking question
+
+> a year from now, when an ai writes 90% of your code —
+> will the other 10% be the part that thinks, or the part that cleans up?
+
+everything-as-code is how you stay in the first group.
+
+---
+
+<!-- _class: tight -->
+
 ## references — screenshot this slide
+
+<!-- _class: tight -->
 
 - openspec (fission.ai): https://github.com/Fission-AI/OpenSpec
 - github spec kit: https://github.com/github/spec-kit
-- aws kiro: https://kiro.dev
-- marp: https://marp.app  ·  marp cli: https://github.com/marp-team/marp-cli
+- ralph (Anthropic demos): https://www.anthropic.com/demos
+- claude code plan mode: https://docs.claude.com/en/docs/claude-code/common-workflows
+- marp: https://marp.app
 - github copilot customization: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions
 - simple-git-hooks: https://github.com/toplenboren/simple-git-hooks
-- wcag 2.1 contrast minimum: https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum
 
 ---
 
