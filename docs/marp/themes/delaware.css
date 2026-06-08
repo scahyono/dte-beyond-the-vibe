@@ -24,6 +24,9 @@
     /* tokens */
     --dw-font-stack: "Avenir Next", "Mulish", "Century Gothic", Arial, sans-serif;
     --dw-radius: 8px;
+    /* left snap for footer/pagination to avoid overlap */
+    --dw-left-snap: 28px;
+    --dw-pagination-width: 72px;
 }
 
 section {
@@ -178,7 +181,8 @@ section.tight tbody td {
 /* footer carries the brand tagline; pinned to the bottom-left so dense slides cannot push it off-screen */
 footer {
     position: absolute;
-    left: 72px;
+    /* snap footer to the left with room for pagination */
+    left: calc(var(--dw-left-snap) + var(--dw-pagination-width));
     bottom: 28px;
     color: var(--dw-primary-red);
     font-weight: 700;
@@ -187,16 +191,45 @@ footer {
     letter-spacing: 0.02em;
 }
 
-/* pagination in mid gray to stay subtle, pinned bottom-right.
- * marpit's base rule sets `padding: inherit` on this pseudo, which would otherwise
- * inherit section's 88px bottom padding and push the number well above the footer line. */
+/* logo: show logo via section::after, move pagination to the
+ * start of the footer using section::before (reads section's data attributes).
+ * Marpit normally injects pagination into section::after; we replace that
+ * visual with the logo and render the page number from the section attributes. */
 section::after {
+    /* show logo at footer after; force content so pseudo renders */
+    content: "" !important;
     position: absolute;
-    right: 72px;
+    /* align to the bottom-right and preserve original aspect ratio */
+    right: 28px;
     bottom: 28px;
-    padding: 0;
+    background-image: url('delaware-logo.png');
+    background-repeat: no-repeat;
+    /* preserve the image's original proportions by fixing height only */
+    background-size: auto 48px;
+    background-position: right bottom;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Render pagination using the section attributes inserted by Marpit. So it
+ * appears at the start of the footer without removing the footer text. */
+section::before {
+    content: attr(data-marpit-pagination);
+    position: absolute;
+    /* snap pagination to the left edge; footer is positioned to the right of this */
+    left: var(--dw-left-snap);
+    bottom: 30px;
     color: var(--dw-primary-red);
     font-size: 0.6em;
+    font-weight: 700;
+    z-index: 4;
+}
+
+/* ensure any Marpit-inserted pagination pseudo doesn't show; hide any
+ * remaining ::after text content (we use ::before for pagination display) */
+section[data-marpit-pagination]::after {
+    /* keep our logo background but prevent text overrides */
+    text-indent: -9999px;
 }
 
 /* hero / divider class: centered, no footer, brand background */
@@ -255,8 +288,7 @@ section.hero blockquote {
     padding: 0.6em 1em;
 }
 
-section.hero footer,
-section.hero::after {
+section.hero footer {
     display: none;
 }
 

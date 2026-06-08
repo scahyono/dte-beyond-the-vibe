@@ -9,7 +9,7 @@
     "scripts": {
         "slides:build": "marp docs/marp/slide-deck.md --html --allow-local-files -o docs/marp/slide-deck.html",
         "slides:pdf": "marp docs/marp/slide-deck.md --pdf --allow-local-files -o docs/marp/slide-deck.pdf",
-        "marp:assets": "node -e \"const fs=require('fs');for(const d of ['diagrams','assets']){const s='docs/marp/'+d,t='docs/marp/dist/'+d;if(fs.existsSync(s))fs.cpSync(s,t,{recursive:true})}for(const f of ['title.png','questions.png']){const s='docs/marp/'+f,t='docs/marp/dist/'+f;if(fs.existsSync(s))fs.copyFileSync(s,t)}\"",
+        "marp:assets": "node -e \"const fs=require('fs');for(const d of ['diagrams','assets']){const s='docs/marp/'+d,t='docs/marp/dist/'+d;if(fs.existsSync(s))fs.cpSync(s,t,{recursive:true})}for(const f of ['title.png','questions.png','delaware-logo.png']){const s='docs/marp/'+f,t='docs/marp/dist/'+f;if(fs.existsSync(s))fs.copyFileSync(s,t)}\"",
         "marp:html": "marp docs/marp/slide-deck.md --html --theme-set docs/marp/themes --allow-local-files -o docs/marp/dist/slide-deck.html && npm run marp:assets",
         "marp:pdf": "marp docs/marp/slide-deck.md --pdf --theme-set docs/marp/themes --allow-local-files -o docs/marp/dist/slide-deck.pdf",
         "marp:pptx": "marp docs/marp/slide-deck.md --pptx --theme-set docs/marp/themes --allow-local-files -o docs/marp/dist/slide-deck.pptx",

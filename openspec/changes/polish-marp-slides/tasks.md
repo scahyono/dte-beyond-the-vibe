@@ -36,13 +36,13 @@
 ### Phase 5 — Manual Visual Review & Polish
 
 #### 5.1 Structure & Slide Ordering
-- [ ] Ensure opening/closing slides are correctly copied and referenced
-- [ ] Move **Who am I** after opening slide
-- [ ] Move **Learn more** before closing slide
+- [x] Ensure opening/closing slides are correctly copied and referenced
+- [x] Move **Who am I** after opening slide
+- [x] Move **Learn more** before closing slide
 
 #### 5.2 Branding & Layout Consistency
-- [ ] Verify delaware logo on all non-opening/closing slides
-- [ ] Apply `no-logo` class where needed
+- [x] Verify delaware logo on all non-opening/closing slides
+- [x] Apply `no-logo` class where needed
 - [ ] Ensure page number + tagline ("we commit. we deliver.") on non-hero slides
 
 #### 5.3 Content Quality
