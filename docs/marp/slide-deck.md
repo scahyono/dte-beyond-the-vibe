@@ -8,32 +8,9 @@ footer: "we commit. we deliver."
 
 <!-- _class: hero -->
 
-# beyond the vibe
+## a short story
 
-## from "it works on my prompt" to everything-as-code
-
-a session for anyone shipping AI-assisted software — even if you've never called yourself an engineer
-
-**Singgih Cahyono** — AI Expert, delaware Information Excellence team
-
----
-
-<!-- _class: hero -->
-
-## one question before we start
-
-> the last thing you built with AI — would you bet your salary it still works on monday?
-
-hold that feeling. that gap between *it ran once* and *i'd stake money on it* —
-that is the entire talk.
-
----
-
-<!-- _class: hero -->
-
-## a true short story
-
-a founder ships a vibe-coded saas in a weekend. monday: paying customers.
+a founder ships a vibe-coded SaaS in a weekend. monday: paying customers.
 tuesday: the app is under attack, the database is leaking, the bill is exploding —
 and the only "spec" is a chat history he can't even re-open.
 
@@ -68,16 +45,6 @@ no CS degree required. we'll define every term as we go.
 - **spec** — a written description of what the system *should* do, before you build it
 
 keep these four words in your pocket. the rest builds on them.
-
----
-
-## what you'll take away
-
-1. why prompt-only workflows feel great — then quietly fall apart
-2. **everything-as-code (EaC)** — the trend, in plain english
-3. **spec-as-code** with OpenSpec — writing down *what* the system should do, so the AI (and you) can't drift
-4. **quality-as-code** (a.k.a. harness engineering) — the safety net that catches the AI when it slips
-5. a live example: this very deck, built and validated as code
 
 ---
 
