@@ -43,7 +43,7 @@ h2,
 h3 {
     color: var(--dw-text-gray);
     font-weight: 700;
-    text-transform: lowercase;
+    text-transform: none;
     letter-spacing: -0.01em;
 }
 
@@ -148,7 +148,7 @@ thead th {
     color: var(--dw-white);
     text-align: left;
     padding: 0.55em 0.8em;
-    text-transform: lowercase;
+    text-transform: none;
 }
 
 tbody td {
@@ -182,7 +182,7 @@ footer {
     bottom: 28px;
     color: var(--dw-primary-red);
     font-weight: 700;
-    text-transform: lowercase;
+    text-transform: none;
     font-size: 0.7em;
     letter-spacing: 0.02em;
 }
@@ -195,7 +195,7 @@ section::after {
     right: 72px;
     bottom: 28px;
     padding: 0;
-    color: var(--dw-mid-gray);
+    color: var(--dw-primary-red);
     font-size: 0.6em;
 }
 
@@ -203,11 +203,14 @@ section::after {
 section.hero {
     background: var(--dw-primary-red);
     color: var(--dw-white);
-    text-align: center;
+    /* left-aligned, anchored toward the bottom to match title image */
+    text-align: left;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    justify-content: flex-end;
+    align-items: flex-start;
+    /* increase bottom padding so large title sits above the lower edge */
+    padding: 48px 72px 120px;
 }
 
 section.hero h1,
@@ -218,12 +221,38 @@ section.hero h3 {
 }
 
 section.hero h1 {
-    font-size: 2.6em;
+    font-size: 44px;
+    line-height: 1.0;
+    font-weight: 900;
+    margin: 0;
 }
 
 section.hero h2 {
     color: var(--dw-white);
     font-weight: 500;
+    font-size: 20px;
+    margin-top: 0.15em;
+    margin-bottom: 0.6em;
+}
+
+section.hero h3 {
+    font-size: 22px;
+    margin: 0.2em 0 0 0;
+}
+
+section.hero p {
+    color: var(--dw-white);
+    font-size: 20px;
+    margin: 0.6em 0 0 0;
+    opacity: 0.98;
+}
+
+/* Make blockquotes readable on the hero red background (avoid light gray box) */
+section.hero blockquote {
+    background: transparent;
+    border-left-color: rgba(255, 255, 255, 0.18);
+    color: var(--dw-white);
+    padding: 0.6em 1em;
 }
 
 section.hero footer,
