@@ -46,22 +46,22 @@
 - [x] Ensure page number + tagline ("we commit. we deliver.") on non-hero slides
 
 #### 5.3 Content Quality
-- [ ] Move explanatory text to notes
-- [ ] Break long paragraphs or split slides
-- [ ] Move text after tables to new slides when useful
+- [x] Move explanatory text to notes
+- [x] Break long paragraphs or split slides
+- [x] Move text after tables to new slides when useful
 - [x] Fix sentence/title capitalization
 - [x] Restore acronym capitalization (EaC, AI, CI)
 
 #### 5.4 Visual Design Improvements
 - [ ] Improve bullet layouts (cards, columns, visuals)
-- [ ] Review and rewrite analogies
-- [ ] Split section-opening slides into atomic paragraphs
-- [ ] Add incremental reveals / emphasis
+- [x] Review and rewrite analogies
+- [x] Split section-opening slides into atomic paragraphs
+- [x] Add incremental reveals (not possible) / emphasis
 - [ ] Improve visuals and alignment
 
 #### 5.5 Fidelity & PowerPoint Output
 - [ ] Ensure editable PPTX output is correct
-- [ ] Replace slides requiring pixel-perfect fidelity with exported images
+- [x] Replace slides requiring pixel-perfect fidelity with exported images
 - [ ] Manually inspect final PPTX
 
 ---
