@@ -232,19 +232,6 @@ section[data-marpit-pagination]::after {
     text-indent: -9999px;
 }
 
-/* Hide pagination and tagline on the first and last slides to avoid
- * showing it on the opening/closing slides. Hero and invert slides are
- * already hidden via their own rules. */
-section:first-of-type::before,
-section:last-of-type::before {
-    display: none;
-}
-
-section:first-of-type footer,
-section:last-of-type footer {
-    display: none;
-}
-
 /* hero / divider class: centered, no footer, brand background */
 section.hero {
     background: var(--dw-primary-red);
@@ -305,6 +292,17 @@ section.hero footer {
     display: none;
 }
 
+/* Hide pagination (section::before) on hero slides so pagination + tagline
+ * only appear on non-hero slides. Footer is already hidden above. */
+section.hero::before {
+    display: none;
+}
+
+/* Also hide the logo on hero slides (we don't show logo or pagination on hero) */
+section.hero::after {
+    display: none;
+}
+
 /* keep strong/em/links readable on the red hero background */
 section.hero strong,
 section.hero b,
@@ -359,6 +357,7 @@ section.invert :not(pre)>code {
 
 /* divider slides use deep red background; the brand-red footer/pagination would be invisible */
 section.invert footer,
+section.invert::before,
 section.invert::after {
     display: none;
 }
