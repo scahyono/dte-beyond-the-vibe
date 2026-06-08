@@ -22,7 +22,7 @@ Singgih Cahyono
 
 ## Who am I
 
-**Singgih Cahyono** — AI Expert, delaware Information Excellence team
+**Singgih Cahyono**
 
 - AI-supported software architecture
 - Spec-Driven Development (SDD)
@@ -55,10 +55,14 @@ no CS degree required. we'll define every term as we go.
 
 ## First, a plain-language glossary
 
-- **vibe coding** — describing what you want in natural language and letting an AI write the code
-- **software engineering** — the boring-but-priceless habits that keep code working as it grows: reviews, tests, version control, specs
-- **everything-as-code (EaC)** — writing *everything* about a system (not just code) as plain text files you can review and version
-- **spec** — a written description of what the system *should* do, before you build it
+- **vibe coding**
+<!-- notes: describing what you want in natural language and letting an AI write the code -->
+- **software engineering**
+<!-- notes: the boring-but-priceless habits that keep code working as it grows: reviews, tests, version control, specs -->
+- **everything-as-code (EaC)**
+<!-- notes: writing *everything* about a system (not just code) as plain text files you can review and version -->
+- **spec**
+<!-- notes: a written description of what the system *should* do, before you build it -->
 
 keep these four words in your pocket. the rest builds on them.
 
@@ -124,11 +128,16 @@ the "thinking" side — if it shapes the system, it has an "as code" form.
 
 ## What every "as code" artifact shares
 
-- **plain text** — diffable, reviewable, greppable
-- **version-controlled** — git is the system of record
-- **machine-validatable** — linters, schemas, CI gates
-- **declarative-leaning** — describe the *what*, let tools handle the *how*
-- **composable** — one source feeds many outputs (docs site, diagrams, slides, deployments)
+- **plain text**
+<!-- notes: diffable, reviewable, greppable -->
+- **version-controlled**
+<!-- notes: git is the system of record -->
+- **machine-validatable**
+<!-- notes: linters, schemas, CI gates -->
+- **declarative-leaning**
+<!-- notes: describe the *what*, let tools handle the *how* -->
+- **composable**
+<!-- notes: one source feeds many outputs (docs site, diagrams, slides, deployments) -->
 
 vibe coding is just the newest member of this family —
 and the one that needs the most engineering scaffolding around it.
@@ -147,10 +156,14 @@ so far, so good.
 
 ## Then the prototype tries to scale
 
-- prompt chains are **fragile** — small wording shifts break behavior
-- outputs are **unreviewable** — diffs hide intent, not just code
-- there is **no contract** — what the system *should* do is implicit
-- regressions are **invisible** — no harness, no replay, no audit trail
+- prompt chains are **fragile**
+<!-- notes: small wording shifts break behavior -->
+- outputs are **unreviewable**
+<!-- notes: diffs hide intent, not just code -->
+- there is **no contract**
+<!-- notes: what the system *should* do is implicit -->
+- regressions are **invisible**
+<!-- notes: no harness, no replay, no audit trail -->
 
 ---
 
@@ -192,8 +205,10 @@ not a tool. not a language. a **discipline** — because the old way ("just writ
 
 if EaC is the *trend*, two practices are the *engineering*:
 
--- **spec-as-code** — say *what* the system must do, in a file the AI also reads. (next chapter)
--- **quality-as-code** — wrap the AI loop in automated checks that catch slips before humans do. (chapter 4)
+- **spec-as-code**
+<!-- notes: say *what* the system must do, in a file the AI also reads. (next chapter) -->
+- **quality-as-code**
+<!-- notes: wrap the AI loop in automated checks that catch slips before humans do. (chapter 4) -->
 
 think of them as **the brief** and **the safety net**. both written down. both in git.
 
@@ -591,8 +606,6 @@ then write markdown. separate slides with `---`. that is the whole api.
 
 ---
 
-<!-- _class: hero -->
-
 ## The takeaway
 
 ai writes the lines. **everything-as-code keeps the architecture standing.**
@@ -602,8 +615,6 @@ even these slides ship through the same loop.
 start with one spec file. add one automated check. that's it. that's the on-ramp.
 
 ---
-
-<!-- _class: hero -->
 
 ## One last provoking question
 
@@ -629,8 +640,6 @@ everything-as-code is how you stay in the first group.
  simple-git-hooks: https://github.com/toplenboren/simple-git-hooks
 
 ---
-
-<!-- _class: hero -->
 
 ## Learn more
 
