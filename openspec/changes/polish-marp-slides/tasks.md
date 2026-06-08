@@ -43,7 +43,6 @@
 #### 5.2 Branding & Layout Consistency
 - [x] Verify delaware logo on all non-opening/closing slides
 - [x] Apply `no-logo` class where needed
-- [ ] Ensure page number + tagline ("we commit. we deliver.") on non-hero slides
  - [x] Ensure page number + tagline ("we commit. we deliver.") on non-hero slides
 
 #### 5.3 Content Quality

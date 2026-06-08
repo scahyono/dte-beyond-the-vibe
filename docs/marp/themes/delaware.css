@@ -191,18 +191,6 @@ footer {
     letter-spacing: 0.02em;
 }
 
-/* Tagline: render in the footer for non-hero slides */
-footer::before {
-    content: "we commit. we deliver.";
-    display: inline-block;
-    margin-right: 12px;
-    color: var(--dw-primary-red);
-    font-weight: 700;
-    text-transform: none;
-    font-size: 0.7em;
-    letter-spacing: 0.02em;
-}
-
 /* logo: show logo via section::after, move pagination to the
  * start of the footer using section::before (reads section's data attributes).
  * Marpit normally injects pagination into section::after; we replace that
@@ -242,6 +230,19 @@ section::before {
 section[data-marpit-pagination]::after {
     /* keep our logo background but prevent text overrides */
     text-indent: -9999px;
+}
+
+/* Hide pagination and tagline on the first and last slides to avoid
+ * showing it on the opening/closing slides. Hero and invert slides are
+ * already hidden via their own rules. */
+section:first-of-type::before,
+section:last-of-type::before {
+    display: none;
+}
+
+section:first-of-type footer,
+section:last-of-type footer {
+    display: none;
 }
 
 /* hero / divider class: centered, no footer, brand background */
