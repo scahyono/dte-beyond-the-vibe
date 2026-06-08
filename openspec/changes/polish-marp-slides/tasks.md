@@ -44,13 +44,14 @@
 - [x] Verify delaware logo on all non-opening/closing slides
 - [x] Apply `no-logo` class where needed
 - [ ] Ensure page number + tagline ("we commit. we deliver.") on non-hero slides
+ - [x] Ensure page number + tagline ("we commit. we deliver.") on non-hero slides
 
 #### 5.3 Content Quality
 - [ ] Move explanatory text to notes
 - [ ] Break long paragraphs or split slides
 - [ ] Move text after tables to new slides when useful
-- [ ] Fix sentence/title capitalization
-- [ ] Restore acronym capitalization (EaC, AI, CI)
+- [x] Fix sentence/title capitalization
+- [x] Restore acronym capitalization (EaC, AI, CI)
 
 #### 5.4 Visual Design Improvements
 - [ ] Improve bullet layouts (cards, columns, visuals)

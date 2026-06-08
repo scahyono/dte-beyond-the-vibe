@@ -191,6 +191,18 @@ footer {
     letter-spacing: 0.02em;
 }
 
+/* Tagline: render in the footer for non-hero slides */
+footer::before {
+    content: "we commit. we deliver.";
+    display: inline-block;
+    margin-right: 12px;
+    color: var(--dw-primary-red);
+    font-weight: 700;
+    text-transform: none;
+    font-size: 0.7em;
+    letter-spacing: 0.02em;
+}
+
 /* logo: show logo via section::after, move pagination to the
  * start of the footer using section::before (reads section's data attributes).
  * Marpit normally injects pagination into section::after; we replace that
