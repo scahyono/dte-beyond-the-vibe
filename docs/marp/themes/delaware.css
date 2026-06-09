@@ -116,6 +116,12 @@ blockquote {
     color: var(--dw-text-gray);
 }
 
+/* Ensure emphasized text inside light blockquotes remains readable */
+blockquote strong,
+blockquote b {
+    color: var(--dw-text-gray) !important;
+}
+
 pre,
 code {
     font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;

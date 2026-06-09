@@ -15,7 +15,13 @@ footer: "we commit. we deliver."
 
 Singgih Cahyono
 
-<!-- notes: Welcome, everyone. The title of this talk is "Beyond the Vibe", but the real spine of it is three short phrases: do the right thing, do the thing right, and use the right level of power. Hold those three in your head — everything today hangs off them. By "the right level of power" I mean the right model and the right effort level for the job in front of you, no more and no less. We'll get very concrete about what that means by the end. -->
+<!-- notes:
+[⏱ 0:25 | clock 0:25 | TRIMMED: 37 slides ≈ 17:00 spoken + ~3 min interaction → lands inside 20:00]
+[Legend: ⏱ this slide | clock = cumulative target | ✂ optional — drop only if running long]
+• Spine = 3 phrases: do the right thing, do the thing right, use the right level of power.
+• "Right level of power" = the right model + right effort, no more, no less.
+• Everything today hangs off these three.
+-->
 
 ---
 
@@ -27,7 +33,12 @@ Singgih Cahyono
 - Spec-Driven Development
 - Infrastructure-as-Code
 
-<!-- notes: A quick word on who's talking. I'm an engineer focused on AI-assisted software engineering, automation, and Everything-as-Code. Day to day I apply Spec-Driven Development, Infrastructure-as-Code, and workflow automation to ship reliable, traceable, enterprise-ready AI systems. If you want to continue the conversation afterwards, I'm at Singgih.Cahyono@delaware.pro. -->
+<!-- notes:
+[⏱ 0:15 | clock 0:40]
+• Engineer: AI-supported architecture, automation, Everything-as-Code.
+• Day-to-day: Spec-Driven Dev, IaC, workflow automation → reliable, enterprise-ready AI.
+• Contact: Singgih.Cahyono@delaware.pro.
+-->
 
 ---
 
@@ -39,7 +50,13 @@ and the only "spec" is a chat history he can't even re-open.
 
 This really happened. It keeps happening. **Today we look at why — and what to do instead.**
 
-<!-- notes: Let me start with a story. A founder builds a SaaS over a weekend purely by prompting an AI — no engineering, just vibes. Monday morning he has paying customers. By Tuesday the app is under attack, the database is leaking, and the cloud bill is exploding. And the only record of what he built is a chat history he can't even re-open. This is not a cautionary fairy tale — it really happened, and it keeps happening. The whole talk is about why it happens, and what we do instead. -->
+<!-- notes:
+[⏱ 0:42 | clock 1:22]
+• Founder builds a SaaS over a weekend — pure prompting, no engineering.
+• Mon: paying customers. Tue: under attack, DB leaking, cloud bill exploding.
+• Only record = a chat history he can't even re-open.
+• Really happened, keeps happening. The talk = why, and what to do instead.
+-->
 
 ---
 
@@ -48,7 +65,33 @@ This really happened. It keeps happening. **Today we look at why — and what to
 - code is **exploding**
 - AI pricing keeps **shifting**
 
-<!-- notes: Before we get to solutions, set the scene for 2026, because two things have changed underneath all of us. First, code is exploding — AI now drafts more code in a day than a team used to write in a month, and no human can review all of it by hand. Second, the ground keeps moving on cost: providers re-price models, retire the cheap ones, change rate limits, and quietly sunset "free" tiers. So we're being asked to ship more code than ever, on top of a pricing floor that won't stay still. Keep both pressures in mind — the answer has to deal with each of them. -->
+<!-- notes:
+[⏱ 0:28 | clock 1:50]
+• Two things changed underneath all of us in 2026.
+• Code is exploding: AI drafts more in a day than a team wrote in a month — no human reviews it all.
+• Pricing keeps moving: models repriced, cheap ones retired, limits + free tiers shift.
+• Ship more code than ever, on a floor that won't stay still. Hold both — the answer must address each.
+-->
+
+---
+
+## A plain-language glossary
+
+- **vibe coding** — describe what you want, AI writes the code
+- **software engineering** — the habits that keep code working as it grows
+- **everything-as-code (EaC)** — write *everything* as reviewable, versioned text
+- **spec** — what the system *should* do, written before you build
+- **the right level of power** — the model capability + effort you spend on a task
+
+<!-- notes:
+[⏱ 0:30 | clock 2:20]
+• Five words for your pocket — the rest builds on them.
+• Vibe coding = describe in plain language, AI writes the code.
+• Software engineering = the boring-but-priceless habits: reviews, tests, version control, specs.
+• Everything-as-code = write *everything* (specs, docs, diagrams, slides) as reviewable, versioned text.
+• Spec = what the system should do, written before you build.
+• Right level of power = model capability + reasoning effort, dialled to the job.
+-->
 
 ---
 
@@ -57,7 +100,12 @@ This really happened. It keeps happening. **Today we look at why — and what to
 > When the AI writes most of the code,
 > what is the job that's actually left for us?
 
-<!-- notes: That sets up the question this entire talk exists to answer. When the AI is writing eighty, ninety percent of the code, what is the job that's left for the humans? It is not typing faster. I'm going to argue it's three things — and they map exactly onto the two pressures we just named. Let me show you the shape of the answer before we earn it. -->
+<!-- notes:
+[⏱ 0:22 | clock 2:42]
+• The question this whole talk answers: AI writes 80–90% of the code — what's left for humans?
+• It is NOT typing faster.
+• It's three things, mapped onto the two pressures. Here's the shape before we earn it.
+-->
 
 ---
 
@@ -67,47 +115,14 @@ This really happened. It keeps happening. **Today we look at why — and what to
 - **do the thing right** — a harness that catches every slip
 - **the right level of power** — the right model and effort for the job
 
-<!-- notes: Here's the whole talk on one slide. Do the right thing means writing down what the system must do, as a spec, so the AI can't quietly drift. Do the thing right means wrapping every change in an automated safety net — a harness — that catches mistakes before a human ever sees them. And the right level of power means matching the model and the effort to the task: cheap and fast where it's mechanical, premium and careful where judgment matters. The first two answer the code explosion. The third answers the pricing pressure. We'll take them one at a time. -->
-
----
-
-## Who this talk is for
-
-- you've felt the magic of AI writing code
-- you've felt the moment it stops being magic
-- you may have **never** taken a CS class — fine
-- you want the speed *and* a good night's sleep
-
-<!-- notes: Quick check on who this is for. If you've prompted an AI to write code and felt that jolt of magic — this is for you. If you've also felt the exact moment it stops being magic and starts being a mess — definitely for you. You do not need a computer-science degree; I'll define every term as we go. The goal is simple: keep the speed, and still sleep at night. -->
-
----
-
-## A plain-language glossary
-
-- **vibe coding**
-<!-- notes: describing what you want in natural language and letting an AI write the code -->
-- **everything-as-code (EaC)**
-<!-- notes: writing *everything* about a system — not just code — as plain text you can review and version -->
-- **spec**
-<!-- notes: a written description of what the system *should* do, before you build it -->
-- **the right level of power**
-<!-- notes: the model capability and reasoning effort you spend on a task — dialled up or down to fit the purpose -->
-
-<!-- notes: Four words to keep in your pocket. Vibe coding: describing what you want in plain language and letting the AI write the code. Everything-as-code: writing everything about a system — not just the code, but the specs, the docs, the diagrams, even these slides — as plain text you can review and version. Spec: a written description of what the system should do, written before you build it. And the right level of power: the model capability and the reasoning effort you choose to spend, dialled up or down to fit the job. The rest of the talk builds on these four. -->
-
----
-
-## Chapters
-
-| # | chapter                        | the phrase it serves            |
-| - | ------------------------------ | ------------------------------- |
-| 1 | the honeymoon and the hangover | why vibe coding breaks at scale |
-| 2 | spec-as-code with OpenSpec     | **do the right thing**          |
-| 3 | quality-as-code (the harness)  | **do the thing right**          |
-| 4 | the power dial                 | **the right level of power**    |
-| 5 | building this deck from markdown | everything-as-code, in action |
-
-<!-- notes: Here's the map. Chapter one: why the honeymoon ends and vibe coding breaks at scale. Chapter two is "do the right thing" — spec-as-code with OpenSpec. Chapter three is "do the thing right" — quality-as-code, the harness around every change. Chapter four is the new one: the power dial — choosing the right model and effort, which is how we answer the pricing pressure. And chapter five shows the whole philosophy in action, by building this very deck from markdown. Let's start. -->
+<!-- notes:
+[⏱ 0:40 | clock 3:22]
+• The whole talk on one slide.
+• Do the right thing = a spec the AI can't quietly drift from.
+• Do the thing right = an automated safety net (a harness) that catches slips before a human sees them.
+• Right level of power = match model + effort: cheap/fast where mechanical, premium/careful where judgment matters.
+• First two answer the code explosion; the third answers pricing.
+-->
 
 ---
 
@@ -117,61 +132,31 @@ This really happened. It keeps happening. **Today we look at why — and what to
 
 > show of hands: who has shipped something they couldn't fully explain a week later?
 
-<!-- notes: Chapter one. Quick show of hands — and be honest — who here has shipped something they could not fully explain a week later? Yeah. Most hands. That gap between shipping and understanding is the honeymoon ending. Let's look at why it ends, and why bigger context windows and fancier models don't save you from it. -->
+<!-- notes:
+[⏱ 0:20 | clock 3:42 | PACE: aim ~3:40 | show of hands adds ~15s buffer]
+• Show of hands, be honest — who shipped something they couldn't fully explain a week later? (Most hands.)
+• That gap between shipping and understanding = the honeymoon ending.
+• Why it ends — and why bigger context windows / fancier models don't save you.
+-->
 
 ---
 
-## Everything-as-code, the trend
+## Everything-as-code — and what every artifact shares
 
-> everything that shapes the system — prompts, agents, evals, infra —
-> is now expressed as code, schema, or spec, and lives in the repo.
+> everything that shapes the system — prompts, agents, evals, infra, docs, even slides —
+> now has a plain-text form that lives in the repo.
 
-EaC is **a description of where the industry is headed**, not a methodology.
+- **plain text** — diffable, reviewable
+- **version-controlled** — git is the system of record
+- **machine-validatable** — linters, schemas, CI
+- **composable** — one source, many outputs
 
-<!-- notes: First, the backdrop trend: everything-as-code. Everything that shapes a system now has a plain-text form that lives in the repo — prompts, agents, evaluations, infrastructure, all of it. But be careful: everything-as-code is a description of where the industry is heading. It names the shift. It does not, by itself, tell you how to engineer it well. That "how" is the rest of the talk. -->
-
----
-
-## The EaC family — build & run
-
-| artifact          | "as code" form                | tooling                      |
-| ----------------- | ----------------------------- | ---------------------------- |
-| software          | source files (now AI-drafted) | git, CI, code review         |
-| infrastructure    | iac templates                 | terraform, bicep, pulumi     |
-| configuration     | declarative configs           | kubernetes yaml, helm        |
-| pipelines         | workflow files                | GitHub Actions, azure devops |
-| policy / security | policy as code                | opa, sentinel                |
-
-<!-- notes: Here's the runtime side of the everything-as-code family — the stuff that actually gets deployed. Software is now AI-drafted source, but it still rides on git, CI, and code review. Infrastructure is templates. Configuration is declarative files. Pipelines are workflow files. Security is policy as code. The point: none of this is new tooling — it's the same disciplined plumbing we already trust, and AI-generated code has to flow through it like everything else. -->
-
----
-
-## The EaC family — knowledge & behavior
-
-| artifact          | "as code" form           | tooling                    |
-| ----------------- | ------------------------ | -------------------------- |
-| documentation     | markdown                 | mkdocs, docusaurus         |
-| diagrams          | text diagrams            | mermaid, plantuml, d2      |
-| presentations     | slide markdown           | **MARP** (this deck)       |
-| specs & behavior  | structured specs         | **OpenSpec**, json schema  |
-| prompts & agents  | prompt / agent files     | prompt repos, agent yamls  |
-
-<!-- notes: And here's the thinking side — knowledge and behaviour. Docs are markdown. Diagrams are text. Presentations are slide markdown — that's MARP, which is literally what you're looking at. Specs and behaviour are structured files — that's OpenSpec, coming up. Prompts and agents are versioned files too. The rule of thumb: if it shapes the system, it has an "as code" form. Which means it can be reviewed, versioned, and validated — including this deck. -->
-
----
-
-## What every "as code" artifact shares
-
-- **plain text**
-<!-- notes: diffable, reviewable, greppable -->
-- **version-controlled**
-<!-- notes: git is the system of record -->
-- **machine-validatable**
-<!-- notes: linters, schemas, CI gates -->
-- **composable**
-<!-- notes: one source feeds many outputs — docs, diagrams, slides, deployments -->
-
-<!-- notes: Whatever the artifact, four properties show up every time. It's plain text — so it's diffable, reviewable, greppable. It's version-controlled — git is the single source of truth. It's machine-validatable — linters, schemas, and CI can check it automatically. And it's composable — one source can feed many outputs. Vibe coding is just the newest member of this family, and frankly the one that needs the most engineering scaffolding around it, because it's the least predictable. -->
+<!-- notes:
+[⏱ 0:32 | clock 4:14]
+• Backdrop: everything-as-code. Everything shaping a system now has a plain-text form in the repo — prompts, agents, evals, infra, docs, even these slides.
+• Four shared properties every time: plain text (diffable), version-controlled (git = source of truth), machine-validatable (linters, schemas, CI), composable (one source → many outputs).
+• EaC names where the industry is heading — it doesn't tell you how to engineer it well. That's the rest of the talk.
+-->
 
 ---
 
@@ -181,67 +166,47 @@ EaC is **a description of where the industry is headed**, not a methodology.
 - demos feel like **magic**
 - agents chain tools and "just figure it out"
 
-<!-- notes: Let's be fair to vibe coding, because the honeymoon is real. You type a sentence and working code appears in seconds. The first demo genuinely feels like magic. Agents chain tools together and seem to just figure things out. For a prototype, this is fantastic, and I don't want to take that away from anyone. So far, so good. The trouble starts when the prototype tries to grow up. -->
+<!-- notes:
+[⏱ 0:24 | clock 4:38]
+• Be fair — the honeymoon is real.
+• Type a sentence → working code in seconds. First demo feels like magic. Agents chain tools and seem to just figure it out.
+• For a prototype, fantastic. Trouble starts when the prototype tries to grow up.
+-->
 
 ---
 
 ## Then the prototype tries to scale
 
-- prompt chains are **fragile**
-<!-- notes: small wording shifts break behavior -->
-- outputs are **unreviewable**
-<!-- notes: diffs hide intent, not just code -->
-- there is **no contract**
-<!-- notes: what the system *should* do is implicit -->
-- regressions are **invisible**
-<!-- notes: no harness, no replay, no audit trail -->
-
-<!-- notes: Then you try to scale it, and four cracks appear. The prompt chains are fragile — a tiny change in wording breaks the behaviour. The outputs are unreviewable — the diff shows you what changed but not why. There's no contract — what the system is supposed to do lives only in someone's head. And regressions are invisible — nothing replays, nothing audits, so you only find the break in production. Every one of these is an engineering problem, not an intelligence problem. -->
-
----
-
-## What production actually demands
-
-| concern         | prompt-only       | everything-as-code      |
-| --------------- | ----------------- | ----------------------- |
-| reviewability   | "trust the model" | versioned artifacts     |
-| reproducibility | run again, pray   | deterministic replay    |
-| guardrails      | system prompts    | schemas + CI validation |
-| change history  | chat log          | git history             |
+- prompt chains are **fragile** — small wording shifts break behavior
+- outputs are **unreviewable** — the diff hides intent, not just code
+- there is **no contract** — what it *should* do is implicit
+- regressions are **invisible** — no replay, no audit trail
 
 the gap is not intelligence. it is **engineering discipline**.
 
-<!-- notes: Put the two worlds side by side. Reviewability: prompt-only says "trust the model"; everything-as-code gives you versioned artifacts. Reproducibility: run again and pray, versus deterministic replay. Guardrails: a system prompt, versus schemas plus CI validation. Change history: a chat log you might lose, versus git history you can't. The gap between a weekend demo and a production system is not intelligence. It is engineering discipline. That's the whole thesis. -->
+<!-- notes:
+[⏱ 0:34 | clock 5:12]
+• Scale it, and four cracks appear.
+• Fragile: tiny wording change breaks behaviour. Unreviewable: diff shows what changed, not why. No contract: intent lives in someone's head. Invisible regressions: nothing replays — you find it in prod.
+• The gap from weekend demo to production isn't intelligence — it's engineering discipline. That's the whole thesis.
+-->
 
 ---
 
-## History rhymes: the last code explosion
+## History rhymes: we've done this before
 
-- **punch cards → digital storage** unlocked far more code
-- the response was **software engineering** — not "type faster"
-- **vibe coding → AI-everything** is the same moment, one cycle later
+- **punch cards → digital storage** = the first code explosion
+- the response was **software engineering**, not "type faster"
+- **1968** — NATO asked *why does every big software project fail?* and coined the phrase
+- **vibe coding → AI-everything** is the same meeting, one cycle later
 
-<!-- notes: This has happened before, almost exactly. When we went from punch cards to digital storage, the volume of code jumped by an order of magnitude — the first code explosion. And the response was not "write more code faster." The response was the invention of software engineering: structured programming, reviews, testing, version control. We are living the same moment one cycle later. Vibe coding to AI-generated everything is punch cards to digital storage, again. And the response, again, has to be engineering — not just better prompts. -->
-
----
-
-## A meeting in 1968
-
-NATO gathered the best programmers in Europe and asked: *why does every big software project fail?*
-
-**we are having the exact same meeting in 2026.**
-
-<!-- notes: In 1968, NATO pulled together the best programmers in Europe to answer one question: why does every large software project fail? The phrase they coined that week was brand new — "software engineering." Not a tool, not a language. A discipline. Because the old way, "just write more code," had run out of road. My claim is simple: we are having that exact same meeting again in 2026. Only this time the deliverable is everything-as-code, and the agenda is the three phrases we started with. -->
-
----
-
-## The three-part response
-
-- **do the right thing** → spec-as-code
-- **do the thing right** → quality-as-code
-- **the right level of power** → model + effort
-
-<!-- notes: So here is the structured response, and it's the spine of the rest of the talk. Do the right thing: say what the system must do, in a spec the AI also reads — that's chapter two. Do the thing right: wrap the AI loop in automated checks that catch slips before a human does — that's chapter three, the harness. And the right level of power: deliberately choose the model and the effort for each task, which is how we stay sane while providers keep changing prices — that's chapter four. The brief, the safety net, and the throttle. All written down, all in git. -->
+<!-- notes:
+[⏱ 0:30 | clock 5:42]
+• This happened before, almost exactly.
+• Punch cards → digital storage = the first code explosion. The response wasn't "write faster" — it was inventing software engineering: structure, reviews, testing, version control.
+• 1968: NATO pulled together Europe's best programmers to ask why every large project fails — and coined "software engineering." A discipline, not a tool.
+• Vibe coding → AI-everything is the same meeting, one cycle later. Again, the answer is engineering.
+-->
 
 ---
 
@@ -251,7 +216,12 @@ NATO gathered the best programmers in Europe and asked: *why does every big soft
 
 > if you can't write down what "done" means, how will the AI know when to stop?
 
-<!-- notes: Chapter two: do the right thing. And the question that defines it — if you cannot write down what "done" means, how will the AI ever know when to stop? Doing the right thing is not about effort or cleverness. It's about deciding, in writing, what correct looks like before you build. That written decision is the spec. Let's see what that looks like in practice. -->
+<!-- notes:
+[⏱ 0:18 | clock 6:00 | PACE: aim ~6:00]
+• Ch2: do the right thing.
+• Defining question: if you can't write down what "done" means, how will the AI ever know when to stop?
+• It's deciding, in writing, what correct looks like before you build. That written decision = the spec.
+-->
 
 ---
 
@@ -261,7 +231,12 @@ NATO gathered the best programmers in Europe and asked: *why does every big soft
 - generate tests and CI gates **from** the spec
 - code and agents serve the spec — not the reverse
 
-<!-- notes: Spec-driven development on a single slide. Step one: write the spec first — a plain-text file that states what the system should do. Step two: generate your validation, your tests, your CI gates from that spec, so the contract and the checks never drift apart. Step three: everything else — the code, the prompts, the agents — serves the spec, not the other way around. Think of it like a recipe before you cook. The spec is the contract; the AI is just an implementation detail. -->
+<!-- notes:
+[⏱ 0:32 | clock 6:32]
+• Spec-driven development on one slide.
+• 1) Write the spec first — plain text, states what to build. 2) Generate tests + CI gates *from* the spec, so contract and checks never drift. 3) Code and agents serve the spec, not the reverse.
+• Like a recipe before you cook. The spec is the contract; the AI is just an implementation detail.
+-->
 
 ---
 
@@ -271,7 +246,27 @@ you wouldn't hire a contractor and say *"vibe me a house."*
 
 **spec-as-code is just giving the AI the blueprint.**
 
-<!-- notes: An analogy that lands every time. You would never hire a contractor and say "vibe me a house." You'd hand them blueprints — a spec — and then inspect the work against them. Vibe coding, today, is hiring a brilliant, lightning-fast contractor and giving them no blueprint at all. Spec-as-code isn't some heavyweight process. It's just finally handing the AI the blueprint. That's it. -->
+<!-- notes:
+[⏱ 0:20 | clock 6:52 | ✂ optional — drop if running long]
+• You'd never tell a contractor "vibe me a house" — you hand over blueprints and inspect against them.
+• Vibe coding today = a brilliant, lightning-fast contractor with no blueprint at all.
+• Spec-as-code isn't heavyweight process — it's finally handing the AI the blueprint.
+-->
+
+---
+
+## But won't the specs explode too?
+
+- a spec is **smaller** than the code it governs — intent, not implementation
+- let AI **draft** the spec — a human **approves** it
+- review **at the spec**, not across every generated line
+
+<!-- notes:
+[⏱ 0:30 | clock 7:22]
+• Honest objection: if code is exploding, don't specs explode with it? Three answers.
+• 1) A spec is far smaller — it's intent, not implementation. 2) Let AI draft it, a human approves — the leverage is in the approval, not the typing. 3) Key move: review at the spec, where one decision constrains thousands of lines.
+• The spec is how a human stays in control of code they could never read.
+-->
 
 ---
 
@@ -279,78 +274,27 @@ you wouldn't hire a contractor and say *"vibe me a house."*
 
 - turns specs into **versioned, executable** schemas
 - changes are proposed, reviewed, archived **like code**
-- each change ships: `proposal`, `design`, `specs`, `tasks`
+- each change ships plain markdown: `proposal`, `design`, `specs`, `tasks`
 - the cli validates **structure and readiness**
 
-<!-- notes: OpenSpec, from Fission AI, is the tool I reach for. It turns specs into versioned, executable schemas. Changes are proposed, reviewed, and archived exactly like code. Each change ships as a small bundle of plain markdown — a proposal, a design, the specs themselves, and a task list. And the command-line tool validates the structure, the dependencies, and whether the change is actually ready to apply. So the spec stops being a wish and becomes something a machine can check. Doing the right thing becomes enforceable. -->
+<!-- notes:
+[⏱ 0:28 | clock 7:50]
+• OpenSpec (Fission AI) — the tool I reach for.
+• Turns specs into versioned, executable schemas. Changes proposed / reviewed / archived exactly like code.
+• Each change = a small markdown bundle (proposal, design, specs, tasks); the CLI validates structure, deps, and readiness.
+• The spec stops being a wish — doing the right thing becomes enforceable.
+-->
 
 ---
 
-<!-- _class: tight -->
+## The spec has teeth — this very deck
 
-## Why OpenSpec to get started
-
-| dimension      | OpenSpec                  | spec kit (GitHub)    | plan mode (built-in)   |
-| -------------- | ------------------------- | -------------------- | ---------------------- |
-| install        | `npm i -g @fission-ai/openspec` | `uv tool install specify-cli` | already in Claude Code, etc. |
-| prereqs        | Node 20+                  | Python 3.11+, uv     | a supported agent      |
-| workflow       | fluid, edit any artifact  | 7 rigid phases       | in-chat plan → approve |
-| brownfield     | yes — designed for it     | greenfield-leaning   | session-scoped         |
-| editor / agent | 25+ tools                 | 30+ tools            | agent-specific         |
-
-**two commands and a markdown folder** — lowest friction to try SDD today.
-
-<!-- notes: Why start with OpenSpec specifically? Compare three options. OpenSpec installs in one npm command, needs only Node, and lets you fluidly edit any artifact — and crucially it's built for brownfield, existing codebases. GitHub's spec kit is powerful but leans greenfield and pushes you through seven rigid phases. Built-in plan mode is great but session-scoped — and plan-mode specs are not versionable, so when you need a versioned, reviewable artifact, reach for OpenSpec change proposals instead. The headline: two commands and a markdown folder is the lowest-friction way to try spec-driven development today. -->
-
----
-
-## The OpenSpec change lifecycle
-
-1. `/ospx:ff <name>` — scaffold proposal, design, specs, tasks
-2. `/ospx:apply` — implement against the spec
-3. `/ospx:archive` — move the finished change to the archive
-
-<!-- notes: Three slash commands wrap the whole workflow end to end. The first, fast-forward, scaffolds the entire change in one shot — proposal, design, specs, and tasks, all generated together. The second, apply, implements against that spec, checking off tasks as it goes. The third, archive, moves the completed change into the archive folder once it's done. And every single artifact is plain markdown, which means humans and agents are reading the exact same source. No translation layer, no drift. -->
-
----
-
-<!-- _class: invert -->
-
-## 3. A minimal OpenSpec example
-
-this very deck is an OpenSpec change: `draft-sessionize-marp-deck/`.
-
-<!-- notes: Let me make this concrete instead of abstract. This deck — the one you're watching — is itself an OpenSpec change called "draft sessionize marp deck." So the next few slides aren't a toy example. They're the actual proposal, spec, and tasks that produced what's on the screen right now. Let's walk through them. -->
-
----
-
-## The proposal — why & what changes
-
-```markdown
-## Why
-The Sessionize talk "Beyond the Vibe" needs a presentation-ready
-slide deck that follows delaware brand guidelines. The existing
-slide-deck.md is a thin outline and does not reflect delaware
-brand voice, color palette, or the session takeaways.
-
-## What Changes
-- Add a delaware-branded MARP theme at docs/marp/themes/delaware.css
-- Rewrite docs/marp/slide-deck.md covering the takeaways
-- Add npm scripts to export HTML, PDF, and PPTX
-- Add docs/marp/README.md documenting preview and export
-```
-
-<!-- notes: Every change starts with a proposal that answers two questions: why, and what changes. The why here: this talk needs a presentation-ready deck that follows delaware's brand, and the old outline didn't. The what: add a branded theme, rewrite the deck, add export scripts, document the workflow. Notice this is just readable markdown — no ceremony. Anyone on the team, technical or not, can read this and understand the intent before a single slide is generated. -->
-
----
-
-## The spec — a scenario that CI enforces
+this deck is itself an OpenSpec change. its spec:
 
 ```markdown
 ### Requirement: Multi-format export scripts
 The repository SHALL provide npm scripts that export the deck
-to every output format supported by @marp-team/marp-cli:
-HTML, PDF, and PPTX. Outputs SHALL be written under docs/marp/dist/.
+to HTML, PDF, and PPTX, written under docs/marp/dist/.
 
 #### Scenario: Aggregate export produces all formats
 - WHEN a developer runs `npm run marp:all`
@@ -360,40 +304,30 @@ HTML, PDF, and PPTX. Outputs SHALL be written under docs/marp/dist/.
 
 a fail in this scenario is a fail in CI — not a surprise on stage.
 
-<!-- notes: Here's where the spec gets teeth. This requirement says the repo must be able to export the deck to HTML, PDF, and PPTX. And the scenario underneath it is testable: when a developer runs the export command, then all three files must appear. That scenario is wired into CI. So if the deck ever fails to export, the build goes red — I find out in a pull request, not standing on a stage in front of you with a broken file. The spec doesn't just describe correctness; it enforces it. -->
-
----
-
-## The tasks — checkable, traceable
-
-```markdown
-## 3. Export tooling
-- [x] 3.1 Add @marp-team/marp-cli to devDependencies
-- [x] 3.2 Add npm scripts: marp:html, marp:pdf, marp:pptx,
-         and aggregate marp:all
-- [x] 3.3 Add docs/marp/dist/ to .gitignore
-
-## 5. Verification
-- [x] 5.1 Run `npm run marp:all` and confirm dist/ has all three
-- [x] 5.2 Visually confirm brand compliance in the HTML export
-- [x] 5.3 Run `openspec validate draft-sessionize-marp-deck`
-```
-
-proposal → spec → tasks → archive. the same loop every change follows.
-
-<!-- notes: And finally the tasks — checkable and traceable. Each one is a checkbox: add the export tool, add the scripts, ignore the build folder, then verify. The verification tasks are the important part — run the export, eyeball the brand compliance, and validate the change. When all the boxes are ticked and validation passes, the change is archived. Proposal, spec, tasks, archive — that's the same loop every single change follows, whether it's a slide deck or a payment system. Consistency is the feature. -->
+<!-- notes:
+[⏱ 0:40 | clock 8:30]
+• Make it concrete — still inside "do the right thing." This very deck is an OpenSpec change.
+• Requirement: the repo must export the deck to HTML, PDF, PPTX. Scenario underneath is testable: run the export → all three files appear.
+• That scenario is wired into CI. Deck fails to export → build goes red → I find out in a PR, not on stage with a broken file.
+• The spec doesn't just describe correctness — it enforces it.
+-->
 
 ---
 
 <!-- _class: invert -->
 
-## 4. Do the thing right — the harness
+## 3. Do the thing right — the harness
 
 > if the AI writes the code, who reviews the AI?
 
 **spec-as-code builds the *right* thing. quality-as-code builds the thing *right*.**
 
-<!-- notes: Chapter three, and the second phrase: do the thing right. The question that defines it — if the AI writes the code, who reviews the AI? The spec told us what good looks like. Now we need something that enforces it on every change, automatically, at the volume AI produces. Engineers call this layer the harness. Spec-as-code builds the right thing; quality-as-code, the harness, builds the thing right. This is your direct answer to the code explosion: you cannot review it all by hand, so you don't — the harness does. -->
+<!-- notes:
+[⏱ 0:20 | clock 8:50 | PACE: aim ~8:50]
+• Ch3: do the thing right. Question: if the AI writes the code, who reviews the AI?
+• Enforce the spec on every change, automatically, at AI volume. That layer = the harness.
+• Spec builds the right thing; the harness builds the thing right. Direct answer to the code explosion: you can't review it all by hand, so the harness does.
+-->
 
 ---
 
@@ -403,17 +337,12 @@ A trapeze artist flies because the safety net exists.
 
 Remove the net and the artist stops attempting the risky move.
 
-<!-- notes: Picture a trapeze artist. The reason they attempt the spectacular, risky move is that there's a net below them. Take the net away and they stop trying — they play it safe and the show gets boring. The net is the harness: the automated checks, tests, and validation that make bold moves survivable. AI coding without a harness is the same trick without the net — one miss and you break the demo, or worse, you harm a customer. The net is what lets you move fast and stay safe at the same time. -->
-
----
-
-## How context engineering hit a wall
-
-- long tasks **drown in their own history**
-- agents self-summarize and **lose detail**
-- bigger context windows only **delayed** the failure
-
-<!-- notes: A bit of recent history, because it explains why the harness matters now. Through 2023 to 2025 the big idea was context engineering — feed the model the right information at the right time with tools, RAG, and MCP. But it hit a wall. Long-running tasks drown in their own history. Agents try to free up space by summarizing themselves, and quietly lose the detail that mattered. And bigger context windows didn't fix it — they just delayed the moment it falls apart. The lesson: you can't solve this inside the model's head. You have to manage it from the outside. That's harness engineering. -->
+<!-- notes:
+[⏱ 0:22 | clock 9:12 | ✂ optional — drop if running long]
+• A trapeze artist attempts the spectacular move *because* there's a net. Take it away → they play safe, the show gets boring.
+• The net = the harness: automated checks, tests, validation that make bold moves survivable.
+• AI coding without a harness = the trick without the net — one miss breaks the demo, or harms a customer.
+-->
 
 ---
 
@@ -426,17 +355,12 @@ Remove the net and the artist stops attempting the risky move.
 
 The agent stays small. The harness keeps the goal.
 
-<!-- notes: So what does a harness actually do? Four things. It breaks a large goal into a structured plan — think a requirements document mapped to discrete tasks. It loops the agent through those tasks one at a time. It gives each step a fresh, clean context and prompt, so there's no accumulated cruft dragging the model down. And it enforces the rules, retries, and exit conditions around every iteration. The slogan to remember: the agent stays small, the harness keeps the goal. The intelligence is rented; the discipline is yours. -->
-
----
-
-## How the three layers fit together
-
-<!-- source of truth: diagrams/three-layers.svg -->
-
-![h:340 three nested layers: harness wraps context wraps prompt](diagrams/three-layers.svg)
-
-<!-- notes: Here's how the layers nest. The innermost is the prompt — clever wording, the 2022 era. Around it is context — the right information at the right time. And wrapping both is the harness — the orchestration loop that manages the whole execution. Each layer contains the one inside it. And here's the connection back to chapter two: OpenSpec is a harness for behaviour. Specs, tasks, validate, archive — that's an outer loop keeping an AI honest about what it's supposed to build. -->
+<!-- notes:
+[⏱ 0:34 | clock 9:46]
+• What a harness actually does — four things.
+• Breaks a large goal into a structured plan. Loops the agent one task at a time. Gives each step a fresh, clean context. Enforces rules, retries, exit conditions.
+• Slogan: the agent stays small, the harness keeps the goal. Intelligence is rented; discipline is yours.
+-->
 
 ---
 
@@ -446,52 +370,31 @@ The agent stays small. The harness keeps the goal.
 - adds schema checks, replay, and audit logs
 - AI is fast; the harness is **slow, boring, correct**
 
-<!-- notes: Now watch the two halves click together. The harness runs spec validation on every single model output — so the contract from chapter two gets checked automatically, every time. It layers on schema validation, deterministic replay, and audit logs. The division of labour is the whole point: the AI is the fast, creative layer; the harness is the slow, boring, correct layer. And the spec is what tells the harness what "valid" even means. Open-source harnesses like Ralph and the Anthropic demos show how little code this actually takes — this is within reach today. -->
+<!-- notes:
+[⏱ 0:28 | clock 10:14]
+• The two halves click together.
+• Harness runs spec validation on every output — the ch2 contract checked automatically, every time. Adds schema validation, deterministic replay, audit logs.
+• Division of labour: AI = fast/creative; harness = slow, boring, correct; spec = what "valid" even means.
+-->
 
 ---
 
-## Concrete: hooks (1/2 — code health)
+## The net: hooks on every change
 
-| hook              | what it catches                       | tools                          |
-| ----------------- | ------------------------------------- | ------------------------------ |
-| **format / lint** | broken syntax, style drift            | prettier, eslint, ruff, gofmt  |
-| **type check**    | bad signatures, wrong shapes          | tsc, mypy, pyright             |
-| **unit tests**    | regressions on the touched module     | jest, pytest, go test          |
-| **build / smoke** | the change compiles and boots         | npm build, docker build        |
+| hook                                  | what it catches                       |
+| ------------------------------------- | ------------------------------------- |
+| **format / lint / type / unit tests** | syntax, signatures, regressions       |
+| **build / smoke**                     | the change compiles and boots         |
+| **spec validation**                   | output violates the OpenSpec schema   |
+| **policy / security**                 | secrets, unsafe deps, license issues  |
+| **MARP all formats**                  | deck breaks in HTML, PDF, or PPTX     |
 
-<!-- notes: Let's get concrete about what's in the net. The first set of hooks guards code health. Format and lint catch broken syntax and style drift. Type checks catch bad signatures and wrong shapes. Unit tests catch regressions on the part you just touched. Build and smoke confirm the thing actually compiles and boots. None of this is exotic — it's the tooling you already know. The shift is that a red hook doesn't merge and complain to a human. It feeds the failure straight back into the loop as input, and the agent tries again. -->
-
----
-
-## Concrete: hooks (2/2 — contract & artifacts)
-
-| hook                  | what it catches                       | tools                    |
-| --------------------- | ------------------------------------- | ------------------------ |
-| **spec validation**   | output violates the OpenSpec schema   | openspec validate, ajv   |
-| **policy / security** | secrets, unsafe deps, license issues  | gitleaks, semgrep, opa   |
-| **diagrams as code**  | broken mermaid / plantuml sources     | mermaid-cli, plantuml    |
-| **MARP all formats**  | deck breaks in HTML, PDF, or PPTX     | `npm run marp:all`       |
-
-<!-- notes: The second set of hooks guards the contract and the artifacts. Spec validation catches output that violates the OpenSpec schema — that's the spec enforcing itself. Policy and security hooks catch leaked secrets, unsafe dependencies, license problems. Diagrams-as-code catches broken diagram sources. And the MARP hook catches this deck breaking in any of its three export formats. The principle: every "as code" artifact gets a hook, and the deck is no exception. If it can be checked by a machine, it should be. -->
-
----
-
-## Hooks in practice: GitHub Actions on every PR
-
-- every PR runs tests **and** deploys a preview
-- only then do I approve — AI-drafted or not
-
-```yaml
-on: pull_request
-jobs:
-  test-and-preview:
-    steps:
-      - run: npm ci && npm test
-      - run: npm run build
-      - uses: azure/webapps-deploy@v3   # deploy to a per-pr slot
-```
-
-<!-- notes: Here's the harness in real life. On every pull request, GitHub Actions runs the tests and then deploys to a preview slot — a live, throwaway copy of the change. Only after both of those do I approve it, and that's true whether the code was AI-drafted or hand-written. The automated checks gate the merge; the deployed preview gates me, the human. Two gates, two jobs: machines verify the mechanics, I verify it actually feels right. That's doing the thing right at scale. -->
+<!-- notes:
+[⏱ 0:30 | clock 10:44]
+• What's in the net — hooks on every change.
+• Code health: format/lint, type checks, unit tests, build/smoke. Contract & artifacts: spec validation, policy/security, the MARP all-formats hook.
+• Every "as code" artifact gets a hook — the deck included. A red hook doesn't ask a human; it feeds the failure straight back into the loop and the agent retries.
+-->
 
 ---
 
@@ -502,7 +405,12 @@ jobs:
 - **rubric grader** — scores clarity and traceability
 - **layout cop** — fails the build if a slide overflows
 
-<!-- notes: Hooks catch mechanical failures. But some failures are about judgment, and for those you set AI against AI — adversarial gates. A critic model reviews the diff against the spec. A red-team model probes edge cases and prompt injection. A rubric grader scores clarity, completeness, and whether each change traces back to a requirement. And my favourite, the layout cop, actually renders this deck and fails the build if any slide overflows its frame and hides text at the bottom. These run in parallel with the hooks. All gates green, and only then does the change advance. -->
+<!-- notes:
+[⏱ 0:28 | clock 11:12]
+• Hooks catch mechanical failures; judgment failures need AI vs AI — adversarial gates.
+• Critic reviews the diff against the spec. Red-team probes edge cases + prompt injection. Rubric grader scores clarity + traceability. Layout cop renders the deck, fails the build if a slide overflows.
+• Don't trust any one reviewer — run several cheap, narrow ones in parallel with the hooks; all gates green before anything advances.
+-->
 
 ---
 
@@ -512,29 +420,44 @@ jobs:
 
 ![h:410 agent loop diagram](diagrams/agent-loop.svg)
 
-<!-- notes: Here's the whole loop in one picture. The harness hands the agent one task with a fresh context. The agent produces a change. The hooks and the AI gates run. Green, and it advances to the next task. Red, and the failure feeds back in and the agent retries. Round and round, one small task at a time, until the spec is satisfied. This is what doing the thing right looks like when the AI is doing the typing — a disciplined loop, not a leap of faith. -->
+<!-- notes:
+[⏱ 0:26 | clock 11:38]
+• The whole loop in one picture.
+• Harness hands the agent one task + fresh context → agent produces a change → hooks + AI gates run. Green → advance. Red → failure feeds back, the agent retries. One small task at a time, until the spec is satisfied.
+• Doing the thing right when the AI types — a disciplined loop, not a leap of faith.
+-->
 
 ---
 
 <!-- _class: invert -->
 
-## 5. The right level of power
+## 4. The right level of power
 
-> the most powerful model is rarely the right model.
+> the most powerful model is **not always** the right model.
 
 the third phrase — and the answer to **shifting AI pricing**.
 
-<!-- notes: Chapter four, the third phrase, and the one that's new this year: the right level of power. Here's the provocation — the most powerful model is rarely the right model. Power means model capability times reasoning effort. And this is the phrase that answers the pricing pressure we opened with. When providers keep re-pricing models, retiring cheap ones, and changing limits, the discipline that protects you is matching the power you spend to the job in front of you. Let me make that practical. -->
+<!-- notes:
+[⏱ 0:20 | clock 11:58 | PACE: aim ~12:00 — on track]
+• Ch4 — the third phrase, new this year: the right level of power.
+• Provocation: the most powerful model is NOT always the right model. Power = model capability × reasoning effort.
+• This is the phrase that answers the pricing pressure we opened with.
+-->
 
 ---
 
 ## Why power is now a first-class decision
 
-- providers **reprice** models constantly
-- "free" tiers **expire**; limits shift
-- over-powering wastes money; under-powering wastes loops
+- providers **reprice** models; cheap ones get retired
+- "free" tiers **expire**; rate limits shift
+- over-power wastes money; under-power wastes loops
 
-<!-- notes: Why does this deserve its own chapter now, when nobody talked about it two years ago? Because the economics turned volatile. Providers reprice models on a whim. The cheap workhorse you depend on can get deprecated. Free tiers expire and rate limits move. And there are two ways to get it wrong, not one. Over-power a task — run your most expensive model on a rename — and you burn money and time for nothing. Under-power it — cheap model on a hard architecture call — and it produces garbage the harness rejects, so you waste whole loops. The right level of power is the sweet spot between those two failures. -->
+<!-- notes:
+[⏱ 0:30 | clock 12:28]
+• Why its own chapter now, when nobody discussed it two years ago? The economics turned volatile.
+• Providers reprice and deprecate the cheap workhorse you depend on. Free tiers expire, rate limits move.
+• Two ways to fail: over-power (expensive model on a rename) burns money; under-power (cheap model on a hard call) yields garbage the harness rejects — wasting whole loops.
+-->
 
 ---
 
@@ -546,36 +469,44 @@ the third phrase — and the answer to **shifting AI pricing**.
 | standard — implement a known task | medium | mid-tier model           |
 | ambiguous — architecture, design  | high   | premium model + effort   |
 
-<!-- notes: Think of power as a dial, not a switch. Mechanical work — formatting, renames, boilerplate — turn the dial low: a small, fast, cheap model is not just adequate, it's better, because it's quicker and you're iterating. Standard work — implementing a task you've already specced — sits in the middle with a solid mid-tier model. And ambiguous work — architecture, design, anything with real judgment or real stakes — that's where you turn the dial up to a premium model with high reasoning effort. The skill is reading the task and choosing the level on purpose, instead of defaulting to "biggest model for everything." -->
+<!-- notes:
+[⏱ 0:34 | clock 13:02]
+• Power is a dial, not a switch.
+• Mechanical (format, rename, boilerplate) → low: small/fast/cheap is better — quicker iteration. Standard (a specced task) → medium, mid-tier. Ambiguous (architecture, real stakes) → high: premium model + high reasoning effort.
+• Skill = read the task and choose the level on purpose, not "biggest model for everything."
+-->
 
 ---
 
-## Two dials, not one
+## Reading the dial — three signals
 
-- **model** — capability you rent
-- **effort** — reasoning depth, plan mode, gate count
+- **blast radius** — who breaks if this is wrong?
+- **reversibility** — can I undo it cheaply?
+- **ambiguity** — is the path obvious or open?
 
-<!-- notes: And it's actually two dials, not one. The first is the model — how much raw capability you rent for this task. The second is effort — how much reasoning depth you ask for, how deep your plan mode goes, how many verification gates you stack on. A mid-tier model with high effort can beat a premium model run lazily, and at a fraction of the cost. So before reaching for a bigger model, ask whether you just need more effort from a smaller one. Often you do. Power is the product of the two — tune both. -->
+high on any one → **turn the power up**.
+
+<!-- notes:
+[⏱ 0:32 | clock 13:34]
+• How to classify a task in the moment — three quick signals.
+• Blast radius: who breaks if it's wrong — me, or every customer? Reversibility: undo cheaply, or a one-way door like a schema migration? Ambiguity: obvious path, or genuinely open?
+• Score in ~5 seconds. Low on all three → keep power low. High on any one → turn it up. The heuristic that makes the dial usable.
+-->
 
 ---
 
 ## The harness picks the power
 
+- classify **up front** by the three signals
 - cheap model **drafts**, premium model **reviews**
-- escalate only when a gate **fails**
-- routing lives in the harness — **versioned, swappable**
+- a failed gate **escalates** power automatically
 
-<!-- notes: Here's where it all connects, and it's the satisfying part. The harness from chapter three is exactly where power routing lives. A cheap, fast model drafts the change; a premium model only steps in as the critic, the reviewer. You escalate to more power only when a gate fails and the task proves it's hard. And because the routing is just configuration in the harness, it's versioned and swappable — when a provider changes its prices next month, you change a config line, not your architecture. The harness doesn't just enforce quality; it spends your money wisely. -->
-
----
-
-## Power, portability, and lock-in
-
-- everything-as-code is **provider-agnostic**
-- specs and harness **outlive** any one model
-- swap providers when **pricing moves** — keep the brief
-
-<!-- notes: One more reason everything-as-code matters, and it ties the whole talk together. Because your specs, your harness, your prompts are all plain text and provider-agnostic, they outlive any single model or vendor. When pricing moves — and it will — you swap the provider underneath and keep the brief, the safety net, and the routing intact. That's the deepest hedge against shifting AI pricing: don't bet your system on one provider's price list. Own the spec and the harness, rent the intelligence, and let the right level of power be a dial you control. -->
+<!-- notes:
+[⏱ 0:28 | clock 14:02 | ✂ optional — drop if running long]
+• Where it connects: the ch3 harness is exactly where power routing lives.
+• Up front: classify by blast radius, reversibility, ambiguity, pick a starting level — a risky task never starts underpowered. Everyday: cheap model drafts, premium only reviews. Gate fails → escalate power automatically + retry.
+• Routing is just config — versioned, swappable. Provider reprices next month → change a line, not your architecture.
+-->
 
 ---
 
@@ -584,66 +515,33 @@ the third phrase — and the answer to **shifting AI pricing**.
 | 2026 challenge        | the response                          |
 | --------------------- | ------------------------------------- |
 | explosion of code     | spec (right thing) + harness (right way) |
-| can't review it all   | harness reviews every change          |
+| can't review it all   | review at the spec; harness gates the rest |
 | shifting AI pricing   | power dial + provider portability     |
 | vendor lock-in        | everything-as-code, plain & swappable |
 
-<!-- notes: Let's check our work, because I promised the solution would match the problem. Explosion of code? Answered by the spec doing the right thing and the harness doing it right. Can't review it all by hand? The harness reviews every change so you don't have to. Shifting AI pricing? Answered by the power dial — matching model and effort to the task — plus portability across providers. Vendor lock-in? Answered by everything-as-code being plain text and swappable. Three phrases, two pressures, and every box ticked. The response fits the challenge. -->
+<!-- notes:
+[⏱ 0:32 | clock 14:34]
+• Check our work — does the solution match the problem?
+• Code explosion → spec + harness. Can't review it all → review at the spec, the high-leverage artifact; harness gates the rest. Shifting pricing → power dial + portability across providers. Lock-in → EaC, plain & swappable.
+• Three phrases, two pressures, every box ticked. The response fits the challenge.
+-->
 
 ---
 
-<!-- _class: invert -->
-
-## Building MARP slides from markdown
+## Even this deck is code
 
 even the deck ships through the same loop.
 
-<!-- notes: Last chapter, and it's the proof of the pudding. Everything I've described — spec, harness, the right level of power — produced this deck. The slides aren't an exception to the philosophy; they're an example of it. Let me quickly show you how the deck itself is just code. -->
-
----
-
-## Why MARP for talks like this
-
 - slides as **plain markdown** — diffable, CI-friendly
-- themes are **css** — the brand lives in one file
-- one source, **many outputs** — html, pdf, pptx
+- the theme is **one css file** — the brand lives in one place
+- one source, **many outputs** — html, pdf, pptx, checked by the MARP hook
 
-<!-- notes: Why MARP for a talk like this? Because the slides are plain markdown — diffable, reviewable, CI-friendly, just like any other artifact. The theme is a single CSS file, so the entire delaware brand lives in one place and one change re-skins every slide. And one markdown source exports to HTML, PDF, and PowerPoint. It fits the everything-as-code story perfectly: even the deck is code, which is why it could ride through the exact same spec-and-harness loop as a feature. -->
-
----
-
-## The loop in three commands
-
-```bash
-# install (one time)
-npm install
-
-# live preview in VS Code
-# install the "MARP for VS Code" extension
-
-# export every supported format
-npm run marp:all
-```
-
-<!-- notes: The entire authoring loop is three commands. Install once. Add the MARP extension for VS Code and you get a live preview that updates as you type. And one export command produces every format. The outputs land in the dist folder — HTML, PDF, and PPTX — and those are what get checked by the MARP hook we saw earlier. Three commands, and your slides are a first-class, testable artifact. -->
-
----
-
-## The deck in 4 lines of front matter
-
-```yaml
----
-marp: true
-theme: delaware
-size: 16:9
-paginate: true
-footer: "we commit. we deliver."
----
-```
-
-then write markdown. separate slides with `---`. that's the whole API.
-
-<!-- notes: And here's the entire configuration surface — four meaningful lines of front matter. Turn MARP on, pick the delaware theme, set the aspect ratio, enable page numbers, set the footer. After that, you just write markdown, and you separate slides with three dashes. That is the whole API. There's no proprietary editor, no binary file to wrestle with version control — just text you can review like anything else. -->
+<!-- notes:
+[⏱ 0:26 | clock 15:00 | PACE: aim ~15:00]
+• Proof of the pudding: spec, harness, and the power dial produced this deck.
+• Slides = plain markdown (diffable, CI-friendly). Theme = a single CSS file — the whole brand in one place; one change reskins every slide. One source → HTML, PDF, PPTX, checked by the MARP hook.
+• The slides aren't an exception to the philosophy — they're an example of it.
+-->
 
 ---
 
@@ -653,7 +551,12 @@ then write markdown. separate slides with `---`. that's the whole API.
 **do the thing right** — run the harness.
 **use the right level of power** — match model and effort to the job.
 
-<!-- notes: So here's everything in three lines. Do the right thing: write the spec, so the AI can't drift from what correct means. Do the thing right: run the harness, so every change gets checked at the speed AI produces them. And use the right level of power: match the model and the effort to the job, so you stay fast, sane, and solvent while the providers keep changing the rules. AI writes the lines. These three disciplines keep the architecture standing. -->
+<!-- notes:
+[⏱ 0:32 | clock 15:32]
+• Everything in three lines.
+• Do the right thing: write the spec → the AI can't drift from correct. Do the thing right: run the harness → every change checked at the speed AI produces them. Use the right level of power: match model + effort → stay fast, sane, solvent while providers change the rules.
+• AI writes the lines; these three disciplines keep the architecture standing.
+-->
 
 ---
 
@@ -661,9 +564,14 @@ then write markdown. separate slides with `---`. that's the whole API.
 
 - start with **one spec file**
 - add **one automated check**
-- pick the **right model** for the next task
+- pick the **right power** for the next task
 
-<!-- notes: And you don't have to do all of this at once — please don't. The on-ramp is tiny. Write one spec file for the next thing you build. Add one automated check around it. And the next time you reach for an AI, pause for two seconds and pick the right level of power for that specific task instead of defaulting to the biggest model. One spec, one check, one deliberate model choice. That's the whole start. Everything else compounds from there. -->
+<!-- notes:
+[⏱ 0:26 | clock 15:58]
+• Don't do it all at once — the on-ramp is tiny.
+• Write one spec file for the next thing you build. Add one automated check around it. Next time you reach for an AI, pause two seconds and pick the right power (score blast radius, reversibility, ambiguity) instead of the biggest model.
+• One spec, one check, one deliberate choice. Everything else compounds from there.
+-->
 
 ---
 
@@ -672,39 +580,38 @@ then write markdown. separate slides with `---`. that's the whole API.
 > a year from now, when an AI writes 90% of your code —
 > will the other 10% be the part that thinks, or the part that cleans up?
 
-<!-- notes: Let me leave you with the question I can't stop thinking about. A year from now, when the AI is writing ninety percent of your code, what will your ten percent be? Will it be the part that thinks — the specs, the harness, the deliberate choices about power — or will it be the part that cleans up the mess the vibe left behind? Do the right thing, do the thing right, with the right level of power. That's how you stay in the first group. Thank you. -->
-
----
-
-<!-- _class: tight -->
-
-## References — screenshot this slide
-
-<!-- _class: tight -->
-
- OpenSpec (Fission.AI): https://github.com/Fission-AI/OpenSpec
- GitHub spec kit: https://github.com/github/spec-kit
- Ralph (Anthropic demos): https://www.anthropic.com/demos
- Claude Code plan mode: https://docs.claude.com/en/docs/claude-code/common-workflows
- MARP: https://marp.app
- GitHub Copilot customization: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions
- simple-git-hooks: https://github.com/toplenboren/simple-git-hooks
-
-<!-- notes: This is the screenshot slide — every link from the talk in one place: OpenSpec, GitHub's spec kit, the Ralph and Anthropic harness demos, Claude Code's plan mode, MARP, Copilot customization, and simple-git-hooks. Take a photo now; I'll pause for a second. -->
+<!-- notes:
+[⏱ 0:32 | clock 16:30]
+• The question I can't stop thinking about: a year out, AI writes 90% of your code — what's your 10%?
+• The part that thinks (specs, harness, deliberate choices about power), or the part that cleans up the mess the vibe left behind?
+• Do the right thing, do the thing right, with the right level of power. That's how you stay in the first group. Thank you.
+-->
 
 ---
 
 ## Learn more
 
-- delaware Information Excellence
-- OpenSpec repo & quickstart
-- MARP export options
+ OpenSpec (Fission.AI): https://github.com/Fission-AI/OpenSpec
+ GitHub spec kit: https://github.com/github/spec-kit
+ Claude Code plan mode: https://docs.claude.com/en/docs/claude-code/common-workflows
+ MARP: https://marp.app
+ GitHub Copilot customization: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions
+ simple-git-hooks: https://github.com/toplenboren/simple-git-hooks
 
-<!-- notes: A few places to go deeper. delaware's Information Excellence practice at delaware.pro/excellence. The OpenSpec repo and its quickstart to try spec-driven development today. And the MARP docs for the full export options. And of course, reach out to me directly — Singgih.Cahyono@delaware.pro — I'm always happy to keep this conversation going. -->
+<!-- notes:
+[⏱ 0:18 | clock 16:48 | photo pause adds ~10s]
+• Screenshot slide — every link in one place: OpenSpec, GitHub spec kit, Claude Code plan mode, MARP, Copilot customization, simple-git-hooks.
+• "Take a photo now — I'll pause for a second."
+-->
 
 ---
 
+<!-- Closing slide: faithful copy from PPTX. Replace assets/closing.png with exported slide image -->
 <!-- _class: hero -->
 ![bg fit](questions.png)
 
-<!-- notes: That's the talk. Do the right thing, do the thing right, with the right level of power. I'd love your questions — what's the first thing you're going to spec, check, or right-size when you get back to your repo? -->
+<!-- notes:
+[⏱ 0:16 | clock 17:04]
+• That's the talk. Do the right thing, do the thing right, with the right level of power.
+• Open for questions: what's the first thing you'll spec, check, or right-size when you get back to your repo?
+-->
