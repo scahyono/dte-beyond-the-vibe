@@ -7,7 +7,14 @@ footer: "we commit. we deliver."
 ---
 
 <!-- _class: hero -->
-<!-- notes: Opening. Welcome, set tone. ~22-minute talk — brisk pace, one idea per slide. -->
+<!--
+notes:
+⏱ this slide 0:15  ·  🎯 target 0:15 / 22:00
+PURPOSE: open, set the tone.
+- Warm welcome. ~22-minute talk, brisk pace, one idea per slide.
+- One spine runs through everything: "do the right thing, AND do the thing right."
+➜ Next: who I am, in 25 seconds.
+-->
 ![bg fit](title.png)
 
 # Beyond The Vibe
@@ -23,37 +30,40 @@ Singgih Cahyono
 **Singgih Cahyono**
 
 - **Information Excellence Consultant** at **delaware**
-- **Innovation Team** at **EIB**
-- **OpenText** and **European Sovereign AI** integration
-- **Decades** of software engineering experience
-- **AI-assisted** development, recently
+- **Innovation Team** at **EIB** — OpenText & European Sovereign AI
+- **Decades** of software engineering; **AI-assisted** lately
 
-<!-- notes: 30-sec intro. IE consultant on the EIB innovation team. Long engineering background; AI-assisted lately. Contact: Singgih.Cahyono@delaware.pro -->
+<!--
+notes:
+⏱ this slide 0:25  ·  🎯 target 0:40 / 22:00
+PURPOSE: 30-sec credibility, no more.
+- IE consultant on the EIB innovation team.
+- Long engineering background; AI-assisted development recently.
+- Contact: Singgih.Cahyono@delaware.pro
+➜ Next: a story you'll recognise.
+-->
 
 ---
 
 ## A short story
 
-A developer **vibe-codes a new feature** on a Friday afternoon.
+A developer **vibe-codes a feature** on a Friday afternoon.
 
-- **Monday** — it's merged and **live in production**
+- **Monday** — merged and **live in production**
 - **Tuesday** — it **breaks under real load**: no tests, no spec
 - the only "documentation" is a **chat history** no one can re-open
 
 This **keeps happening**. Today: **why — and what to do instead.**
 
-<!-- notes: Relatable scene. Fast feature, no safety net. This sets up the whole talk. -->
-
----
-
-## Who this talk is for
-
-- you love **vibe coding**, but production team refuses to put it live
-- you need to ship AI features, but struggle with **QA and documentation**
-- **no CS degree required** — we define every term as we go
-- you want AI **speed** *and* production-grade **reliability**
-
-<!-- notes: Audience: vibe coders facing QA/production barriers. No jargon assumed. -->
+<!--
+notes:
+⏱ this slide 0:55  ·  🎯 target 1:35 / 22:00
+PURPOSE: the relatable hook that frames the whole talk.
+- Walk the timeline: Friday magic → Monday live → Tuesday breakage.
+- The pain isn't the AI — it's the missing safety net around it.
+- This talk is for anyone who wants AI speed AND production reliability. No CS degree needed — we define terms as we go.
+➜ Next: four words to keep in your pocket.
+-->
 
 ---
 
@@ -66,100 +76,55 @@ This **keeps happening**. Today: **why — and what to do instead.**
 
 Keep these **four words** in your pocket.
 
-<!-- notes: Four terms. Everything builds on them. -->
+<!--
+notes:
+⏱ this slide 0:45  ·  🎯 target 2:20 / 22:00
+PURPOSE: shared vocabulary so no one is lost later.
+- Read the four terms plainly; don't over-explain.
+- Everything that follows builds on these.
+➜ Next: the tension every team feels in 2026.
+-->
 
 ---
 
-## 2026 — two pressures
+## 2026 — two pressures, one spine
 
 Every team is pulled by **two forces** at once:
 
 - **Ship faster** — AI now writes **most of the code**
-- **A decent hand-over to the production team** — someone has to **run it, debug it, own it**
+- **Hand it over cleanly** — someone has to **run it, debug it, own it**
 
-The real question: **does the answer fit the challenge?**
+The whole talk hangs on one line:
 
-→ we need to **do the right thing**, *and* **do the thing right**.
+→ **do the right thing**, *and* **do the thing right**.
 
-<!-- notes: Central tension. Speed vs hand-over. This frames the entire talk: right thing + thing right. -->
-
----
-
-## Chapters
-
-| # | chapter                                  | what it covers                                  |
-| - | ---------------------------------------- | ----------------------------------------------- |
-| 1 | the honeymoon and the hangover           | vibe coding, why it breaks, the EaC trend       |
-| 2 | spec-as-code with OpenSpec               | writing down *what*, so AI can't drift          |
-| 3 | a minimal OpenSpec example               | a spec, a scenario, a CI-enforced contract      |
-| 4 | quality-as-code (harness engineering)    | the safety net around every AI change           |
-| 5 | building this deck from markdown         | even slides ship through the same loop          |
+<!--
+notes:
+⏱ this slide 1:00  ·  🎯 target 3:20 / 22:00
+PURPOSE: the anchor slide — say the spine out loud.
+- Speed pulls one way; production ownership pulls the other.
+- "Right thing" = build what's actually needed (the spec).
+- "Thing right" = build it so it holds up (the safety net).
+- Repeat the line slowly — it returns three more times.
+➜ Next: Part 1 — the honeymoon, and the hangover.
+-->
 
 ---
 
 <!-- _class: invert -->
 
-## 1. The honeymoon and the hangover
+## 1 · The honeymoon and the hangover
 
 > show of hands: who has shipped something they **couldn't fully explain** a week later?
 
-<!-- notes: Quick audience moment. Almost every hand goes up. -->
-
----
-
-## Everything-as-code (EaC), the trend
-
-- everything that shapes the system — **prompts, agents, evals, infra** — is now **code, schema, or spec** in the repo
-- EaC **names the shift** in where the industry is headed
-- it does **not**, by itself, tell you **how to engineer** it
-
-<!-- notes: EaC = a trend, not a method. The "how" comes next. -->
-
----
-
-## The EaC family — build & run
-
-| artifact          | "as code" form                | tooling                      |
-| ----------------- | ----------------------------- | ---------------------------- |
-| software          | source files (now AI-drafted) | git, CI, code review         |
-| infrastructure    | iac templates                 | terraform, bicep, pulumi     |
-| configuration     | declarative configs           | kubernetes yaml, helm        |
-| pipelines         | workflow files                | GitHub Actions, azure devops |
-| policy / security | policy as code                | opa, sentinel                |
-
-the **runtime** side: **what gets deployed** and **how it runs**.
-
-<!-- notes: The build-and-run half. All already "as code." -->
-
----
-
-## The EaC family — knowledge & behavior
-
-| artifact          | "as code" form           | tooling                    |
-| ----------------- | ------------------------ | -------------------------- |
-| documentation     | markdown                 | mkdocs, docusaurus         |
-| diagrams          | text diagrams            | mermaid, plantuml, d2      |
-| presentations     | slide markdown           | **MARP** (this deck)       |
-| specs & behavior  | structured specs         | **OpenSpec**, json schema  |
-| prompts & agents  | prompt / agent files     | prompt repos, agent yamls  |
-
-the **thinking** side — if it shapes the system, it has an **"as code" form**.
-
-<!-- notes: The knowledge half — even this deck. -->
-
----
-
-## What every "as code" artifact shares
-
-- **plain text** — diffable, reviewable, greppable
-- **version-controlled** — git is the system of record
-- **machine-validatable** — linters, schemas, CI gates
-- **declarative-leaning** — describe the *what*, let tools handle the *how*
-- **composable** — one source feeds many outputs
-
-Vibe coding is the **newest member** of this family — and the one that needs the **most scaffolding**.
-
-<!-- notes: Common traits. Vibe code belongs here; it just needs engineering around it. -->
+<!--
+notes:
+⏱ this slide 0:20  ·  🎯 target 3:40 / 22:00
+PURPOSE: section divider + quick audience moment.
+- Ask the question, pause, let hands go up (almost all do).
+- "Good — you're exactly who this is for."
+➜ Next: why the honeymoon feels so good.
+-->
 
 ---
 
@@ -171,7 +136,14 @@ Vibe coding is the **newest member** of this family — and the one that needs t
 
 so far, so good.
 
-<!-- notes: The genuinely good part. Real speed, real wins. -->
+<!--
+notes:
+⏱ this slide 0:40  ·  🎯 target 4:20 / 22:00
+PURPOSE: be honest — the upside is real.
+- Genuine speed, genuine wins. Don't sneer at it.
+- Set up the turn: this is the honeymoon, not the marriage.
+➜ Next: what happens when the prototype meets reality.
+-->
 
 ---
 
@@ -182,7 +154,14 @@ so far, so good.
 - there is **no contract** — what it *should* do is implicit
 - regressions are **invisible** — no harness, no replay, no audit trail
 
-<!-- notes: Where it breaks. Fragile, opaque, no contract, silent regressions. -->
+<!--
+notes:
+⏱ this slide 0:55  ·  🎯 target 5:15 / 22:00
+PURPOSE: name the four failure modes crisply.
+- Fragile, opaque, no contract, silent regressions.
+- These map directly to what production will demand next slide.
+➜ Next: what production actually asks for.
+-->
 
 ---
 
@@ -197,31 +176,57 @@ so far, so good.
 
 the gap is not intelligence. it is **engineering discipline**.
 
-<!-- notes: Production needs review, replay, guardrails, history. The gap is discipline. -->
+<!--
+notes:
+⏱ this slide 0:50  ·  🎯 target 6:05 / 22:00
+PURPOSE: contrast table — left is the pain, right is the fix.
+- Walk one row, then let the table speak.
+- Land the line: the gap is discipline, not smarter models.
+➜ Next: we've solved this exact problem before.
+-->
 
 ---
 
-## History rhymes: the last code explosion
+## History rhymes — we've been here
 
-- **punch cards → digital storage** → an **order-of-magnitude** jump in code
-- the response was **not** "write more code faster"
-- it was the birth of **software engineering** — structured programming, reviews, testing, version control
+- **punch cards → digital storage**: code volume jumped an **order of magnitude**
+- the response was **not** "write more code, faster"
+- **1968** — NATO gathered Europe's best programmers and coined **"software engineering"**: a *discipline*, not a tool
 - **vibe coding → AI-generated everything** is the **same moment**, one cycle later
-
-<!-- notes: History rhymes. The fix was discipline, not speed. -->
-
----
-
-## A story from 1968
-
-- NATO gathered Europe's best programmers: *why does every big software project fail?*
-- the phrase they coined that week: **"software engineering"**
-- not a tool, not a language — a **discipline**
-- because the old way, *"just write more code,"* had **run out of road**
 
 We're having the **same meeting in 2026**. The deliverable: **everything-as-code**.
 
-<!-- notes: 1968 NATO. Coined the term. 2026 = our turn to define the discipline. -->
+<!--
+notes:
+⏱ this slide 0:55  ·  🎯 target 7:00 / 22:00
+PURPOSE: the historical analogy — merged punch-cards + 1968 NATO.
+- Last code explosion was answered with discipline, not speed.
+- 1968 named the discipline; 2026 is our turn to name ours.
+- Keep it tight — one beat per bullet, don't linger on history.
+➜ Next: what "everything-as-code" actually means.
+-->
+
+---
+
+## Everything-as-code — a trend, not a method
+
+Everything that shapes the system — **prompts, agents, infra, docs, even this deck** — is now **code, schema, or spec** in the repo. Every "as code" artifact is:
+
+- **plain text** — diffable, reviewable, greppable
+- **version-controlled** — git is the system of record
+- **machine-validatable** — linters, schemas, CI gates
+
+EaC names *where* we're headed. It does **not** tell you **how** to engineer it — that's the rest of this talk.
+
+<!--
+notes:
+⏱ this slide 0:55  ·  🎯 target 7:55 / 22:00
+PURPOSE: define EaC, then immediately limit the claim.
+- Three shared traits: plain text, versioned, machine-validatable.
+- Vibe coding is the newest member of this family — and needs the most scaffolding.
+- Crucial framing: EaC is the trend; the engineering is what comes next.
+➜ Next: the two practices that supply the "how".
+-->
 
 ---
 
@@ -234,19 +239,31 @@ If EaC is the *trend*, two practices are the *engineering*:
 
 Think of them as **the brief** and **the safety net**. Both written down. Both in git.
 
-<!-- notes: Two halves. Spec = the brief (do the right thing). Quality = the safety net (do the thing right). -->
+<!--
+notes:
+⏱ this slide 0:40  ·  🎯 target 8:35 / 22:00
+PURPOSE: the bridge — restate the spine as two concrete practices.
+- Spec-as-code = the brief = "do the right thing."
+- Quality-as-code = the safety net = "do the thing right."
+- These are Parts 2 and 3.
+➜ Next: Part 2 — do the right thing.
+-->
 
 ---
 
 <!-- _class: invert -->
 
-## 2. Spec-as-code with OpenSpec
+## 2 · Do the right thing — spec-as-code
 
 > if you can't write down what **"done"** means, how will the AI know **when to stop**?
 
-the **first half** of the engineering response.
-
-<!-- notes: Chapter 2. The "right thing" half. -->
+<!--
+notes:
+⏱ this slide 0:20  ·  🎯 target 8:55 / 22:00
+PURPOSE: section divider — the "right thing" half.
+- Read the question, let it land.
+➜ Next: spec-driven development in one slide.
+-->
 
 ---
 
@@ -258,7 +275,14 @@ the **first half** of the engineering response.
 
 Like a **recipe before you cook**. The spec is the **contract**; the AI is just an implementation detail.
 
-<!-- notes: Spec first. Everything — including the AI — implements it. -->
+<!--
+notes:
+⏱ this slide 0:50  ·  🎯 target 9:45 / 22:00
+PURPOSE: the core idea — spec first, everything serves it.
+- Recipe analogy: you write the recipe before you cook.
+- The AI implements the contract; it doesn't define it.
+➜ Next: the analogy that makes it click.
+-->
 
 ---
 
@@ -269,59 +293,37 @@ Like a **recipe before you cook**. The spec is the **contract**; the AI is just 
 - vibe coding = a brilliant, fast contractor with **no blueprint**
 - spec-as-code = just… **giving the AI the blueprint**
 
-<!-- notes: Blueprint analogy. Spec = blueprint you inspect against. -->
+<!--
+notes:
+⏱ this slide 0:45  ·  🎯 target 10:30 / 22:00
+PURPOSE: the blueprint analogy — the memorable beat of this section.
+- No one says "vibe me a house" — yet we do it with code.
+- Spec = the blueprint you inspect against.
+➜ Next: the tool that makes specs executable.
+-->
 
 ---
 
-## Where OpenSpec fits
+## Where OpenSpec fits — and how a change flows
 
-- **OpenSpec (Fission.AI)** turns specs into **versioned, executable schemas**
-- changes are **proposed, reviewed, and archived** like code
-- each change ships **`proposal`, `design`, `specs`, `tasks`**
-- the CLI **validates** structure, dependencies, and apply-readiness
+- **OpenSpec (Fission.AI)** turns specs into **versioned, executable schemas** — proposed, reviewed, archived like code
+- each change ships **`proposal`, `design`, `specs`, `tasks`** — all plain markdown
+- three slash commands wrap the loop end to end:
+  1. `/ospx:ff <name>` — **scaffold** the change
+  2. `/ospx:apply` — **implement** against the spec, checking off tasks
+  3. `/ospx:archive` — **file** the completed change
 
-SDD answers *what*; the **harness** (next) answers *how the agent gets there*.
+Humans and agents read the **same source**.
 
-<!-- notes: OpenSpec = specs as versioned, reviewable artifacts. -->
-
----
-
-<!-- _class: tight -->
-
-## Why OpenSpec to get started
-
-| dimension      | OpenSpec                  | spec kit (GitHub)    | plan mode (built-in)   |
-| -------------- | ------------------------- | -------------------- | ---------------------- |
-| handover docs  | proposal, design, specs, tasks | more elaborate | not possible      |
-| workflow       | simple 2 phases  | 7 rigid phases       | simplest: plan → approve |
-| install        | `npm i -g @fission-ai/openspec` | `uv tool install specify-cli` | already in Claude Code, etc. |
-| prereqs        | Node 20+                  | Python 3.11+, uv     | a supported agent      |
-
-<!-- notes: OpenSpec is the easiest on-ramp. Lowest friction, brownfield-friendly. -->
-
----
-
-## The OpenSpec change lifecycle
-
-Three Copilot slash commands wrap the workflow end to end:
-
-1. `/ospx:ff <name>` — **scaffold** `proposal.md`, `design.md`, `specs/**`, `tasks.md`
-2. `/ospx:apply` — **implement** against the spec, checking off tasks
-3. `/ospx:archive` — **move** the completed change into the archive
-
-Every artifact is **plain markdown** — humans and agents read the **same source**.
-
-<!-- notes: Three commands: scaffold → apply → archive. Same source for people and AI. -->
-
----
-
-<!-- _class: invert -->
-
-## 3. A minimal OpenSpec example
-
-this very deck is an OpenSpec change: `draft-sessionize-marp-deck/`.
-
-<!-- notes: Chapter 3. Make it concrete — the deck itself is the example. -->
+<!--
+notes:
+⏱ this slide 1:00  ·  🎯 target 11:30 / 22:00
+PURPOSE: introduce OpenSpec + its lifecycle (two ideas, one slide).
+- Specs become versioned, reviewable artifacts — like code.
+- Three commands: scaffold → apply → archive.
+- The on-ramp is low: Node 20+, npm install, brownfield-friendly. (Skip the tool-comparison detail unless asked.)
+➜ Next: make it concrete — this deck is the example.
+-->
 
 ---
 
@@ -331,29 +333,34 @@ this very deck is an OpenSpec change: `draft-sessionize-marp-deck/`.
 ## Why
 The Sessionize talk "Beyond the Vibe" needs a presentation-ready
 slide deck that follows delaware brand guidelines. The existing
-slide-deck.md is a thin outline and does not reflect delaware
-brand voice, color palette, or the four session takeaways.
+slide-deck.md is a thin outline.
 
 ## What Changes
-- Add a delaware-branded MARP theme at docs/marp/themes/delaware.css
-- Rewrite docs/marp/slide-deck.md covering all four takeaways
+- Add a delaware-branded MARP theme
+- Rewrite the deck covering all four takeaways
 - Add npm scripts to export HTML, PDF, and PPTX
-- Add docs/marp/README.md documenting preview and export
+- Add a README documenting preview and export
 ```
 
-→ `openspec/changes/draft-sessionize-marp-deck/proposal.md`
+→ this very deck is an OpenSpec change: `draft-sessionize-marp-deck/`.
 
-<!-- notes: The proposal states why + what changes — in plain markdown. -->
+<!--
+notes:
+⏱ this slide 0:45  ·  🎯 target 12:15 / 22:00
+PURPOSE: show the spec is real — this deck IS the example.
+- The proposal states why + what, in plain markdown.
+- Point out: the slides you're watching were built this way.
+➜ Next: the part CI actually enforces.
+-->
 
 ---
 
-## The spec — a scenario that CI enforces
+## The spec — a scenario CI enforces
 
 ```markdown
 ### Requirement: Multi-format export scripts
 The repository SHALL provide npm scripts that export the deck
-to every output format supported by @marp-team/marp-cli:
-HTML, PDF, and PPTX. Outputs SHALL be written under docs/marp/dist/.
+to HTML, PDF, and PPTX under docs/marp/dist/.
 
 #### Scenario: Aggregate export produces all formats
 - WHEN a developer runs `npm run marp:all`
@@ -363,7 +370,14 @@ HTML, PDF, and PPTX. Outputs SHALL be written under docs/marp/dist/.
 
 a fail in this scenario is a **fail in CI** — not a surprise on stage.
 
-<!-- notes: The spec is an enforceable scenario. CI checks it, not vibes. -->
+<!--
+notes:
+⏱ this slide 0:55  ·  🎯 target 13:10 / 22:00
+PURPOSE: the payoff of the "right thing" half — an enforceable contract.
+- WHEN/THEN scenario = machine-checkable, not vibes.
+- If the deck won't export, CI catches it before the talk does.
+➜ Next (skippable): how tasks stay traceable.
+-->
 
 ---
 
@@ -372,31 +386,43 @@ a fail in this scenario is a **fail in CI** — not a surprise on stage.
 ```markdown
 ## 3. Export tooling
 - [x] 3.1 Add @marp-team/marp-cli to devDependencies
-- [x] 3.2 Add npm scripts: marp:html, marp:pdf, marp:pptx,
-         and aggregate marp:all
+- [x] 3.2 Add npm scripts: marp:html/pdf/pptx + marp:all
 - [x] 3.3 Add docs/marp/dist/ to .gitignore
 
 ## 5. Verification
-- [x] 5.1 Run `npm run marp:all` and confirm dist/ has all three
-- [x] 5.2 Visually confirm brand compliance in the HTML export
-- [x] 5.3 Run `openspec validate draft-sessionize-marp-deck`
+- [x] 5.1 Run `npm run marp:all`; confirm all three outputs
+- [x] 5.2 Visually confirm brand compliance
+- [x] 5.3 Run `openspec validate`
 ```
 
 proposal → spec → tasks → archive. the **same loop** every change follows.
 
-<!-- notes: Tasks are checkable and traceable. Same loop every time. -->
+<!--
+notes:
+⏱ this slide 0:35  ·  🎯 target 13:45 / 22:00  ·  ⚠ SKIPPABLE
+PURPOSE: close the spec loop with the task list.
+SKIP IF BEHIND: the previous slide already proves the loop; jump to Part 3. Just say "tasks are checkable boxes — same loop — moving on."
+- Tasks are traceable, checked-off, auditable.
+➜ Next: Part 3 — do the thing right.
+-->
 
 ---
 
 <!-- _class: invert -->
 
-## 4. Quality-as-code (harness engineering)
+## 3 · Do the thing right — quality-as-code
 
 > if the AI writes the code, **who reviews the AI**?
 
 **spec-as-code builds the *right* thing. quality-as-code builds the thing *right*.**
 
-<!-- notes: Chapter 4. The "thing right" half — the automated safety net. -->
+<!--
+notes:
+⏱ this slide 0:20  ·  🎯 target 14:05 / 22:00
+PURPOSE: section divider — the "thing right" half.
+- Read the question; restate the spine one more time.
+➜ Next: why a safety net changes behaviour.
+-->
 
 ---
 
@@ -405,32 +431,54 @@ proposal → spec → tasks → archive. the **same loop** every change follows.
 - a trapeze artist flies because the **safety net** exists
 - remove the net → the artist **stops attempting** the risky move
 
-The net is the **harness**: automated checks, tests, and validation that make **risk-taking possible**.
+The net is the **harness**: automated checks, tests, and validation that make **bold moves possible**.
 
 AI coding without a harness is the **same trick — with no net**.
 
-<!-- notes: Net = harness. No net, no bold moves. -->
+<!--
+notes:
+⏱ this slide 0:45  ·  🎯 target 14:50 / 22:00
+PURPOSE: the trapeze analogy — the memorable beat of this section.
+- The net doesn't slow the artist; it's what lets them attempt more.
+- The harness is that net for AI coding.
+➜ Next: how we got to "harness engineering".
+-->
 
 ---
 
-## The evolution: prompt → context → harness
+## prompt → context → harness
 
 - **2022 — prompt engineering** — tiny context (~4k tokens); **wording** was the lever
 - **2023–25 — context engineering** — tool calling, MCP, RAG: feed the model **what it needs**
 - **2026 — harness engineering** — manage the **execution loop**, not just the context
 
-<!-- notes: Three eras, one slide. Now we engineer the loop itself. -->
+<!--
+notes:
+⏱ this slide 0:50  ·  🎯 target 15:40 / 22:00
+PURPOSE: three eras in one slide — show the trajectory.
+- Lever moved: wording → context → the loop itself.
+- We now engineer the loop, not just the prompt.
+➜ Next (skippable): the picture of how they nest.
+-->
 
 ---
 
-## Why context alone hit a wall
+## How the three layers nest
 
-- long-running tasks **drown in their own history**
-- agents **self-summarize** to free space — and **quietly lose detail**
-- result: **half-finished features**, **hallucinated fixes**, **silent drift**
-- bigger context windows didn't solve it — they only **delayed** the failure
+<!-- source of truth: diagrams/three-layers.svg -->
 
-<!-- notes: Context fills, detail lost, drift sets in. Bigger windows ≠ a fix. -->
+![h:340 three nested layers: harness wraps context wraps prompt](diagrams/three-layers.svg)
+
+OpenSpec is a harness for *behavior*: **specs + tasks + validate + archive**.
+
+<!--
+notes:
+⏱ this slide 0:30  ·  🎯 target 16:10 / 22:00  ·  ⚠ SKIPPABLE
+PURPOSE: one visual to anchor the three eras.
+SKIP IF BEHIND: the words on the previous slide already carry it — skip the diagram and go to "what a harness does".
+- Harness wraps context wraps prompt. OpenSpec = a behaviour harness.
+➜ Next: what the harness concretely does.
+-->
 
 ---
 
@@ -439,72 +487,46 @@ AI coding without a harness is the **same trick — with no net**.
 - **breaks** a large goal into a **structured plan**
 - **loops** the agent through tasks **one at a time**
 - **gives** each step a **fresh, clean context** — no accumulated cruft
-- **enforces** rules, retries, and exit conditions around every iteration
+- **enforces** rules, retries, and exit conditions every iteration
 
 The agent stays **small**. The harness **keeps the goal**.
 
-<!-- notes: Plan → loop → fresh context → enforce. Agent small, harness holds the goal. -->
+<!--
+notes:
+⏱ this slide 0:50  ·  🎯 target 17:00 / 22:00
+PURPOSE: demystify the harness — it's just plan/loop/fresh-context/enforce.
+- Why it beats bigger context windows: long tasks drown in their own history; the harness resets each step.
+- Land the line: agent small, harness holds the goal.
+➜ Next: the concrete checks — hooks.
+-->
 
 ---
 
-## How the three layers fit together
-
-<!-- source of truth: diagrams/three-layers.svg -->
-
-![h:340 three nested layers: harness wraps context wraps prompt](diagrams/three-layers.svg)
-
-OpenSpec is a harness for *behavior*: **specs + tasks + validate + archive**.
-
-<!-- notes: Harness wraps context wraps prompt. OpenSpec = behavior harness. -->
-
----
-
-## Harness + SDD, together
-
-- a lightweight harness runs **spec validation** on every model output
-- adds **schema validation, deterministic replay, audit logs**
-- AI is fast; the harness is the **slow, boring, correct** layer
-- the spec tells the harness what **"valid"** means
-
-Open-source harnesses (Ralph, Anthropic demos) show how **little code** this takes.
-
-<!-- notes: Harness + spec pair up. AI fast, harness correct. -->
-
----
-
-## Concrete: hooks (1/2 — code health)
+## Concrete: the hooks every change hits
 
 | hook              | what it catches                       | tools                          |
 | ----------------- | ------------------------------------- | ------------------------------ |
-| **format / lint** | broken syntax, style drift            | prettier, eslint, ruff, gofmt  |
-| **type check**    | bad signatures, wrong shapes          | tsc, mypy, pyright             |
-| **unit tests**    | regressions on the touched module     | jest, pytest, go test          |
-| **build / smoke** | the change compiles and boots         | npm build, docker build        |
+| **format / lint** | broken syntax, style drift            | prettier, eslint, ruff         |
+| **type / tests**  | bad shapes, regressions               | tsc, mypy, jest, pytest        |
+| **spec validation** | output violates the OpenSpec schema | openspec validate, ajv         |
+| **policy / security** | secrets, unsafe deps, licenses    | gitleaks, semgrep, opa         |
+| **MARP all formats** | deck breaks in HTML/PDF/PPTX       | `npm run marp:all`             |
 
-a **red hook** = the loop iterates with the failure as **feedback**, not a merge.
-
-<!-- notes: Mechanical health checks. Red = feedback, not merge. -->
-
----
-
-## Concrete: hooks (2/2 — contract & artifacts)
-
-| hook                  | what it catches                       | tools                    |
-| --------------------- | ------------------------------------- | ------------------------ |
-| **spec validation**   | output violates the OpenSpec schema   | openspec validate, ajv   |
-| **policy / security** | secrets, unsafe deps, license issues  | gitleaks, semgrep, opa   |
-| **diagrams as code**  | broken mermaid / plantuml sources     | mermaid-cli, plantuml    |
-| **MARP all formats**  | deck breaks in HTML, PDF, or PPTX     | `npm run marp:all`       |
-
-every "as code" artifact gets a hook — **the deck is no exception**.
-
-<!-- notes: Contract + artifact checks. Even slides get a hook. -->
+<!--
+notes:
+⏱ this slide 0:55  ·  🎯 target 17:55 / 22:00
+PURPOSE: make "quality-as-code" tangible — merged code-health + contract hooks.
+- Mechanical checks (lint/types/tests) + contract checks (spec/policy/artifacts).
+- Every "as code" artifact gets a hook — the deck is no exception.
+- Red = feedback for the loop, not a blocked human.
+➜ Next (skippable): how this runs in CI.
+-->
 
 ---
 
 ## Hooks in practice: GitHub Actions on every PR
 
-- on every PR, GitHub Actions runs **unit tests** *and* deploys to a **preview slot**
+- every PR runs **unit tests** *and* deploys to a **preview slot**
 - only then do I **approve** — AI-drafted or not
 
 ```yaml
@@ -514,12 +536,19 @@ jobs:
     steps:
       - run: npm ci && npm test
       - run: npm run build
-      - uses: azure/webapps-deploy@v3   # deploy to a per-pr slot
+      - uses: azure/webapps-deploy@v3   # per-pr preview slot
 ```
 
 automated checks gate the **merge**; the deployed preview gates **me**.
 
-<!-- notes: CI gates the merge; the live preview gates the human. -->
+<!--
+notes:
+⏱ this slide 0:45  ·  🎯 target 18:40 / 22:00  ·  ⚠ SKIPPABLE
+PURPOSE: ground hooks in a real pipeline.
+SKIP IF BEHIND: the hooks table already makes the point. Say "all of this runs on every PR in CI" and move to AI gates.
+- CI gates the merge; the live preview gates the human.
+➜ Next: the checks that need judgment.
+-->
 
 ---
 
@@ -530,127 +559,39 @@ hooks catch *mechanical* failures. AI gates catch *judgment* ones.
 - **critic** — second model reviews the diff against the spec
 - **red-team** — probes edge cases and prompt injection
 - **rubric grader** — scores clarity, completeness, traceability
-- **diff explainer** — must justify the change; vague → **fail**
 - **layout cop** — renders this deck and **fails the build** if a slide overflows
 
 run in parallel with hooks. **all gates green → advance.**
 
-<!-- notes: AI gates for judgment. Run alongside mechanical hooks. -->
+<!--
+notes:
+⏱ this slide 0:45  ·  🎯 target 19:25 / 22:00
+PURPOSE: the frontier of quality-as-code — AI reviewing AI.
+- Mechanical hooks + judgment gates run together.
+- The layout cop literally guards these slides.
+➜ Next: bring it home — even the deck ships this way.
+-->
 
 ---
 
-## The agent loop, end to end
-
-<!-- source of truth: diagrams/agent-loop.mmd (mermaid) and diagrams/agent-loop.svg (rendered) -->
-
-![h:410 agent loop diagram](diagrams/agent-loop.svg)
-
-<!-- notes: Walk the loop: plan → step → check → iterate → exit. -->
-
----
-
-## Getting started: GitHub Copilot as a harness lab
-
-a low-friction way to *practice* harness engineering without building one.
-
-- **agent mode + tools** — Copilot already runs the loop: edits, terminal, tasks
-- **`.github/copilot-instructions.md`** — your **repo-level system prompt**
-- **`AGENTS.md`, `.instructions.md`, prompt files** — **scoped, versioned** rules
-
-this deck and its OpenSpec change were built in **exactly this setup**.
-
-<!-- notes: Copilot agent mode = a ready-made harness lab. Versioned instruction files. -->
-
----
-
-<!-- _class: tight -->
-
-## Copilot's hook gap — and the workaround
-
-Copilot enforces **online hooks only** (GitHub Actions) — no built-in **local pre-commit** gate. Close it with **three layers** so every code path hits the same check:
-
-```json
-// package.json — gate the build chain itself
-"marp:smoke": "npm run marp:html && node scripts/check-overflow.js docs/marp/dist/slide-deck.html",
-"marp:all":   "npm run marp:smoke && npm run marp:pdf && npm run marp:pptx",
-"simple-git-hooks": { "pre-commit": "node scripts/pre-commit-marp.js" }
-```
-
-```json
-// .vscode/tasks.json — copilot (and Ctrl+Shift+B) calls this between edits
-{ "label": "MARP smoke", "type": "shell", "command": "npm run marp:smoke" }
-```
-
-editor task → gated `marp:all` → `simple-git-hooks` pre-commit → CI. **one check, four chokepoints.**
-
-<!-- notes: Copilot lacks local hooks. Layer editor task + gated build + pre-commit + CI. -->
-
----
-
-<!-- _class: invert -->
-
-## 5. Building MARP slides from markdown
-
-<!-- notes: Chapter 5. Even the deck ships through the same loop. -->
-
----
-
-## Why MARP for talks like this one
+## Even these slides ship the same loop
 
 - slides as **plain markdown** — diffable, reviewable, CI-friendly
-- themes are **CSS** — the brand lives in **one file**
-- one source, **multiple outputs** — HTML, PDF, PPTX
-- fits the EaC story: even the **deck is code**
+- the theme is **CSS** — the brand lives in **one file**
+- one source, **many outputs**: `npm run marp:all` → HTML, PDF, PPTX
+- the deck is **code**, gated by the same hooks as everything else
 
-<!-- notes: MARP = slides as code. Closes the loop on the whole talk. -->
+so this talk **practices what it preaches**.
 
----
-
-## The loop in three commands
-
-```bash
-# install (one time)
-npm install
-
-# live preview in VS Code
-# install the "MARP for VS Code" extension
-
-# export every supported format
-npm run marp:all
-```
-
-outputs land in `docs/marp/dist/` — **HTML, PDF, and PPTX**.
-
-<!-- notes: Install, preview, export. Three steps. -->
-
----
-
-## The deck file in 4 lines of front matter
-
-```yaml
----
-marp: true
-theme: delaware
-size: 16:9
-paginate: true
-footer: "we commit. we deliver."
----
-```
-
-then write markdown. separate slides with `---`. **that is the whole API.**
-
-<!-- notes: Four lines of front matter, then markdown. That's it. -->
-
----
-
-## Fast iteration habits
-
-- **one idea per slide**
-- **code fences over screenshots** — they survive theme changes
-- **commit the deck**; let CI render the artifacts
-- treat slides like any other **reviewable artifact**
-
-<!-- notes: Habits: one idea/slide, code not screenshots, commit, review. -->
+<!--
+notes:
+⏱ this slide 0:55  ·  🎯 target 20:20 / 22:00
+PURPOSE: close the loop — MARP makes the deck part of the system.
+- Four lines of front matter + markdown is the whole API; separate slides with ---.
+- Habits: one idea per slide, code fences over screenshots, commit and let CI render.
+- Payoff line: the deck obeys the same spec + quality loop as the product.
+➜ Next: the takeaway.
+-->
 
 ---
 
@@ -662,44 +603,48 @@ then write markdown. separate slides with `---`. **that is the whole API.**
 
 Start with **one spec file**. Add **one automated check**. That's the on-ramp.
 
-<!-- notes: Recap. Right thing + thing right. Start small. -->
+<!--
+notes:
+⏱ this slide 0:45  ·  🎯 target 21:05 / 22:00
+PURPOSE: recap the spine + give a concrete first step.
+- Right thing + thing right, one last time.
+- Don't boil the ocean: one spec file, one check. Start Monday.
+➜ Next: the question I'll leave you with.
+-->
 
 ---
 
-## One last provoking question
+## Food for thought
 
 > a year from now, when an AI writes **90% of your code** —
-> will the other **10%** be the part that **thinks**, or the part that **cleans up**?
+> will the other **"10%"** be the part that **thinks**, or the part that **cleans up**?
 
 everything-as-code is how you **stay in the first group**.
 
-<!-- notes: Leave them with the question. Then move to Q&A. -->
+<!--
+notes:
+⏱ this slide 0:40  ·  🎯 target 21:45 / 22:00
+PURPOSE: end on a sharp, memorable question.
+- Ask it, pause, don't answer for them.
+- Then: "everything-as-code is how you stay in the first group."
+➜ Next: references, then Q&A.
+-->
 
 ---
 
 <!-- _class: tight -->
 
-## References — screenshot this slide
-
- OpenSpec (Fission.AI): https://github.com/Fission-AI/OpenSpec
- GitHub spec kit: https://github.com/github/spec-kit
- Ralph (Anthropic demos): https://www.anthropic.com/demos
- Claude Code plan mode: https://docs.claude.com/en/docs/claude-code/common-workflows
- MARP: https://marp.app
- GitHub Copilot customization: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions
- simple-git-hooks: https://github.com/toplenboren/simple-git-hooks
-
-<!-- notes: Tell the room to snap a photo — don't read these aloud. -->
-
----
-
 ## Learn more
 
-- delaware Information Excellence: https://delaware.pro/excellence
-- OpenSpec repo & quickstart
-- MARP: export options (HTML / PDF / PPTX)
-
-<!-- notes: Links, follow-ups, contact. Offer to share the deck and the OpenSpec change. -->
+ This slide repo: https://github.com/scahyono/dte-beyond-the-vibe
+ 
+ OpenSpec (Fission.AI): https://github.com/Fission-AI/OpenSpec
+ GitHub spec kit: https://github.com/github/spec-kit
+ Claude Code plan mode: https://docs.claude.com/en/docs/claude-code/common-workflows
+ 
+ MARP: https://marp.app
+ 
+<!-- notes: Tell the room to snap a photo — don't read these aloud. -->
 
 ---
 
