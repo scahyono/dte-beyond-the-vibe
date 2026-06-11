@@ -389,3 +389,22 @@ section.invert::after {
     padding: 0.8em 1em;
     border-radius: var(--dw-radius);
 }
+
+/* Helper to center images in slides without using HTML
+ * Usage in Markdown: ![alt](path){.center}
+ */
+img.center {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Fallback: some Marp builds don't parse attribute lists on images
+ * (the `{.class}` appears verbatim). Target the specific diagram
+ * by filename or alt text to ensure it centers without HTML. */
+img[src$="agent-loop.svg"],
+img[alt="agent loop diagram"] {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
