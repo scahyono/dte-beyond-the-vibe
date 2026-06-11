@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="the agent loop: plan, pick task, fresh context, agent diff, hooks and ai gates, retry on red, commit on green, loop until done">
+  <defs>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3C3C3C"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EF463C"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#72C4BF"/>
+    </marker>
+    <style>
+      .node-text { font-family: "Mulish","Avenir Next","Century Gothic",Arial,sans-serif; font-size: 15px; fill: #3C3C3C; }
+      .node-text-light { font-family: "Mulish","Avenir Next","Century Gothic",Arial,sans-serif; font-size: 15px; fill: #FFFFFF; font-weight: 600; }
+      .edge-label { font-family: "Mulish",Arial,sans-serif; font-size: 12px; fill: #3C3C3C; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect x="270" y="10" width="220" height="50" rx="10" ry="10" fill="#FFFFFF" stroke="#C42828" stroke-width="2.5"/>
+  <text class="node-text" x="380" y="40" text-anchor="middle">plan: json tasks</text>
+
+  <rect x="270" y="90" width="220" height="50" rx="10" ry="10" fill="#FFFFFF" stroke="#C42828" stroke-width="2.5"/>
+  <text class="node-text" x="380" y="120" text-anchor="middle">pick next task</text>
+
+  <rect x="270" y="170" width="220" height="50" rx="10" ry="10" fill="#FFFFFF" stroke="#C42828" stroke-width="2.5"/>
+  <text class="node-text" x="380" y="200" text-anchor="middle">fresh context + prompt</text>
+
+  <rect x="270" y="250" width="220" height="50" rx="10" ry="10" fill="#FFFFFF" stroke="#C42828" stroke-width="2.5"/>
+  <text class="node-text" x="380" y="280" text-anchor="middle">agent produces a diff</text>
+
+  <polygon points="380,320 520,375 380,430 240,375" fill="#72C4BF" stroke="#3C3C3C" stroke-width="2"/>
+  <text class="node-text-light" x="380" y="370" text-anchor="middle">hooks + ai gates</text>
+  <text class="node-text-light" x="380" y="390" text-anchor="middle">all green?</text>
+
+  <rect x="270" y="455" width="220" height="40" rx="10" ry="10" fill="#FFFFFF" stroke="#C42828" stroke-width="2.5"/>
+  <text class="node-text" x="380" y="481" text-anchor="middle">commit + mark task done</text>
+
+  <rect x="580" y="350" width="200" height="50" rx="10" ry="10" fill="#EF463C" stroke="#941914" stroke-width="2"/>
+  <text class="node-text-light" x="680" y="372" text-anchor="middle">retry with failure</text>
+  <text class="node-text-light" x="680" y="390" text-anchor="middle">as feedback</text>
+
+  <rect x="600" y="455" width="160" height="40" rx="10" ry="10" fill="#C42828" stroke="#941914" stroke-width="2"/>
+  <text class="node-text-light" x="680" y="481" text-anchor="middle">done</text>
+
+  <line x1="380" y1="60" x2="380" y2="86" stroke="#3C3C3C" stroke-width="2" marker-end="url(#arrowGray)"/>
+  <line x1="380" y1="140" x2="380" y2="166" stroke="#3C3C3C" stroke-width="2" marker-end="url(#arrowGray)"/>
+  <line x1="380" y1="220" x2="380" y2="246" stroke="#3C3C3C" stroke-width="2" marker-end="url(#arrowGray)"/>
+  <line x1="380" y1="300" x2="380" y2="316" stroke="#3C3C3C" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <line x1="380" y1="430" x2="380" y2="451" stroke="#72C4BF" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+  <text class="edge-label" x="392" y="447" fill="#0e8a83">yes</text>
+
+  <line x1="520" y1="375" x2="576" y2="375" stroke="#EF463C" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+  <text class="edge-label" x="538" y="368" fill="#C42828">no</text>
+
+  <path d="M 680 350 C 680 240, 680 195, 494 195" fill="none" stroke="#EF463C" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+
+  <line x1="490" y1="475" x2="596" y2="475" stroke="#3C3C3C" stroke-width="2" marker-end="url(#arrowGray)"/>
+  <text class="edge-label" x="510" y="468">no more tasks</text>
+
+  <path d="M 270 475 C 60 475, 60 115, 268 115" fill="none" stroke="#3C3C3C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowGray)"/>
+  <text class="edge-label" x="80" y="295" text-anchor="middle">more tasks</text>
+</svg>

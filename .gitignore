@@ -5,7 +5,7 @@ yarn-debug.log*
 yarn-error.log*
 
 # marp exports (generated)
-docs/marp/dist/
+# docs/marp/dist/ -- intentionally tracked for distribution artifacts
 
 # editor / os
 .DS_Store

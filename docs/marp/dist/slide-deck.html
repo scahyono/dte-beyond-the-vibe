@@ -1,0 +1,620 @@
+<!DOCTYPE html><html lang="en-US"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,height=device-height,initial-scale=1.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta http-equiv="X-UA-Compatible" content="ie=edge"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><style>@media screen{body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none;background-color:transparent;border:0;color:inherit;cursor:pointer;font-size:inherit;opacity:.8;outline:none;padding:0;transition:opacity .2s linear}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:disabled,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button:disabled,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button:disabled,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button:disabled{cursor:not-allowed;opacity:.15!important}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:hover,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button:hover,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button:hover,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button:hover{opacity:1}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:hover:active,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button:hover:active,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button:hover:active,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button:hover:active{opacity:.6}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:hover:not(:disabled),body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button:hover:not(:disabled),body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button:hover:not(:disabled),body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button:hover:not(:disabled){transition:none}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=prev],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=prev],body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button.bespoke-marp-presenter-info-page-prev{background:transparent url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJNNjggOTAgMjggNTBsNDAtNDAiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=next],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=next],body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button.bespoke-marp-presenter-info-page-next{background:transparent url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJtMzIgOTAgNDAtNDAtNDAtNDAiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=fullscreen],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=fullscreen]{background:transparent url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZGVmcz48c3R5bGU+LmF7ZmlsbDpub25lO3N0cm9rZTojZmZmO3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjpyb3VuZDtzdHJva2Utd2lkdGg6NXB4fTwvc3R5bGU+PC9kZWZzPjxyZWN0IHdpZHRoPSI4MCIgaGVpZ2h0PSI2MCIgeD0iMTAiIHk9IjIwIiBjbGFzcz0iYSIgcng9IjUuNjciLz48cGF0aCBkPSJNNDAgNzBIMjBWNTBtMjAgMEwyMCA3MG00MC00MGgyMHYyMG0tMjAgMCAyMC0yMCIgY2xhc3M9ImEiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button.exit[data-bespoke-marp-osc=fullscreen],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button.exit[data-bespoke-marp-osc=fullscreen]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZGVmcz48c3R5bGU+LmF7ZmlsbDpub25lO3N0cm9rZTojZmZmO3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjpyb3VuZDtzdHJva2Utd2lkdGg6NXB4fTwvc3R5bGU+PC9kZWZzPjxyZWN0IHdpZHRoPSI4MCIgaGVpZ2h0PSI2MCIgeD0iMTAiIHk9IjIwIiBjbGFzcz0iYSIgcng9IjUuNjciLz48cGF0aCBkPSJNMjAgNTBoMjB2MjBtLTIwIDAgMjAtMjBtNDAgMEg2MFYzMG0yMCAwTDYwIDUwIiBjbGFzcz0iYSIvPjwvc3ZnPg==")}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=presenter],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=presenter]{background:transparent url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJNODcuOCA0Ny41Qzg5IDUwIDg3LjcgNTIgODUgNTJIMzVhOC43IDguNyAwIDAgMS03LjItNC41bC0xNS42LTMxQzExIDE0IDEyLjIgMTIgMTUgMTJoNTBhOC44IDguOCAwIDAgMSA3LjIgNC41ek02MCA1MnYzNm0tMTAgMGgyME00NSA0MmgyMCIvPjwvc3ZnPg==") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button.bespoke-marp-presenter-note-bigger{background:transparent url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJNMTIgNTBoODBNNTIgOTBWMTAiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button.bespoke-marp-presenter-note-smaller{background:transparent url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJNMTIgNTBoODAiLz48L3N2Zz4=") no-repeat 50%;background-size:contain;overflow:hidden;text-indent:100%;white-space:nowrap}}@keyframes __bespoke_marp_transition_reduced_outgoing__{0%{opacity:1}to{opacity:0}}@keyframes __bespoke_marp_transition_reduced_incoming__{0%{mix-blend-mode:plus-lighter;opacity:0}to{mix-blend-mode:plus-lighter;opacity:1}}.bespoke-marp-note,.bespoke-marp-osc,.bespoke-progress-parent{display:none;transition:none}@media screen{::view-transition-group(*){animation-duration:var(--marp-bespoke-transition-animation-duration,.5s);animation-timing-function:ease}::view-transition-new(*),::view-transition-old(*){animation-delay:0s;animation-direction:var(--marp-bespoke-transition-animation-direction,normal);animation-duration:var(--marp-bespoke-transition-animation-duration,.5s);animation-fill-mode:both;animation-name:var(--marp-bespoke-transition-animation-name,var(--marp-bespoke-transition-animation-name-fallback,__bespoke_marp_transition_no_animation__));mix-blend-mode:normal}::view-transition-old(*){--marp-bespoke-transition-animation-name-fallback:__bespoke_marp_transition_reduced_outgoing__;animation-timing-function:ease}::view-transition-new(*){--marp-bespoke-transition-animation-name-fallback:__bespoke_marp_transition_reduced_incoming__;animation-timing-function:ease}::view-transition-new(root),::view-transition-old(root){animation-timing-function:linear}::view-transition-new(__bespoke_marp_transition_osc__),::view-transition-old(__bespoke_marp_transition_osc__){animation-duration:0s!important;animation-name:__bespoke_marp_transition_osc__!important}::view-transition-new(__bespoke_marp_transition_osc__){opacity:0!important}.bespoke-marp-transition-warming-up::view-transition-group(*),.bespoke-marp-transition-warming-up::view-transition-new(*),.bespoke-marp-transition-warming-up::view-transition-old(*){animation-play-state:paused!important}body,html{height:100%;margin:0}body{background:#000;overflow:hidden}svg.bespoke-marp-slide{content-visibility:hidden;opacity:0;pointer-events:none;z-index:-1}svg.bespoke-marp-slide:not(.bespoke-marp-active) *{view-transition-name:none!important}svg.bespoke-marp-slide.bespoke-marp-active{content-visibility:visible;opacity:1;pointer-events:auto;z-index:0}svg.bespoke-marp-slide.bespoke-marp-active.bespoke-marp-active-ready *{animation-name:__bespoke_marp__!important}@supports not (content-visibility:hidden){svg.bespoke-marp-slide[data-bespoke-marp-load=hideable]{display:none}svg.bespoke-marp-slide[data-bespoke-marp-load=hideable].bespoke-marp-active{display:block}}}@media screen and (prefers-reduced-motion:reduce){svg.bespoke-marp-slide *{view-transition-name:none!important}}@media screen{[data-bespoke-marp-fragment=inactive]{visibility:hidden}body[data-bespoke-view=""] .bespoke-marp-parent,body[data-bespoke-view=next] .bespoke-marp-parent{inset:0;position:absolute}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc{view-transition-name:__bespoke_marp_transition_osc__;background:rgba(0,0,0,.65);border-radius:7px;bottom:50px;color:#fff;contain:paint;display:block;font-family:Helvetica,Arial,sans-serif;font-size:16px;left:50%;line-height:0;opacity:1;padding:12px;position:absolute;touch-action:manipulation;transform:translateX(-50%);transition:opacity .2s linear;-webkit-user-select:none;user-select:none;white-space:nowrap;will-change:transform;z-index:1}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>*,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>*{margin-left:6px}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>:first-child,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>:first-child{margin-left:0}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>span,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>span{opacity:.8}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>span[data-bespoke-marp-osc=page],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>span[data-bespoke-marp-osc=page]{display:inline-block;min-width:140px;text-align:center}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=fullscreen],body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=next],body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=presenter],body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=prev],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=fullscreen],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=next],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=presenter],body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=prev]{height:32px;line-height:32px;width:32px}body[data-bespoke-view=""] .bespoke-marp-parent.bespoke-marp-inactive,body[data-bespoke-view=next] .bespoke-marp-parent.bespoke-marp-inactive{cursor:none}body[data-bespoke-view=""] .bespoke-marp-parent.bespoke-marp-inactive>.bespoke-marp-osc,body[data-bespoke-view=next] .bespoke-marp-parent.bespoke-marp-inactive>.bespoke-marp-osc{opacity:0;pointer-events:none}body[data-bespoke-view=""] svg.bespoke-marp-slide,body[data-bespoke-view=next] svg.bespoke-marp-slide{height:100%;left:0;position:absolute;top:0;width:100%}body[data-bespoke-view=""] .bespoke-progress-parent{background:#222;display:flex;height:5px;width:100%}body[data-bespoke-view=""] .bespoke-progress-parent+.bespoke-marp-parent{top:5px}body[data-bespoke-view=""] .bespoke-progress-parent .bespoke-progress-bar{background:#0288d1;flex:0 0 0;transition:flex-basis .2s cubic-bezier(0,1,1,1)}body[data-bespoke-view=next]{background:transparent}body[data-bespoke-view=presenter]{background:#161616}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container{display:grid;font-family:Helvetica,Arial,sans-serif;grid-template:"current dragbar next" minmax(140px,1fr) "current dragbar note" 2fr "info    dragbar note" 3em;grid-template-columns:minmax(3px,var(--bespoke-marp-presenter-split-ratio,66%)) 0 minmax(3px,1fr);height:100%;left:0;position:absolute;top:0;width:100%}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-parent{grid-area:current;overflow:hidden;position:relative}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-parent svg.bespoke-marp-slide{height:calc(100% - 40px);left:20px;pointer-events:none;position:absolute;top:20px;-webkit-user-select:none;user-select:none;width:calc(100% - 40px)}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-parent svg.bespoke-marp-slide.bespoke-marp-active{filter:drop-shadow(0 3px 10px rgba(0,0,0,.5))}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-dragbar-container{background:#0288d1;cursor:col-resize;grid-area:dragbar;margin-left:-3px;opacity:0;position:relative;transition:opacity .4s linear .1s;width:6px;z-index:10}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-dragbar-container:hover{opacity:1}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-dragbar-container.active{opacity:1;transition-delay:0s}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-next-container{background:#222;cursor:pointer;display:none;grid-area:next;overflow:hidden;position:relative}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-next-container.active{display:block}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-next-container iframe.bespoke-marp-presenter-next{background:transparent;border:0;display:block;filter:drop-shadow(0 3px 10px rgba(0,0,0,.5));height:calc(100% - 40px);left:20px;pointer-events:none;position:absolute;top:20px;-webkit-user-select:none;user-select:none;width:calc(100% - 40px)}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container{background:#222;color:#eee;grid-area:note;position:relative;z-index:1}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container button{height:1.5em;line-height:1.5em;width:1.5em}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-presenter-note-wrapper{display:block;inset:0;position:absolute}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-presenter-note-buttons{background:rgba(0,0,0,.65);border-radius:4px;bottom:0;display:flex;gap:4px;margin:12px;opacity:0;padding:6px;pointer-events:none;position:absolute;right:0;transition:opacity .2s linear}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-presenter-note-buttons:focus-within,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-presenter-note-wrapper:focus-within+.bespoke-marp-presenter-note-buttons,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container:hover .bespoke-marp-presenter-note-buttons{opacity:1;pointer-events:auto}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note{word-wrap:break-word;box-sizing:border-box;font-size:calc(1.1em*var(--bespoke-marp-note-font-scale, 1));height:calc(100% - 40px);margin:20px;overflow:auto;padding-right:3px;scrollbar-color:hsla(0,0%,93%,.5) transparent;scrollbar-width:thin;white-space:pre-wrap;width:calc(100% - 40px)}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note::-webkit-scrollbar{width:6px}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note::-webkit-scrollbar-track{background:transparent}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note::-webkit-scrollbar-thumb{background:hsla(0,0%,93%,.5);border-radius:6px}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note:empty{pointer-events:none}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note.active{display:block}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note p:first-child{margin-top:0}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-note-container .bespoke-marp-note p:last-child{margin-bottom:0}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container{align-items:center;box-sizing:border-box;color:#eee;display:flex;flex-wrap:nowrap;grid-area:info;justify-content:center;overflow:hidden;padding:0 10px}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-page,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-time,body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-timer{box-sizing:border-box;display:block;padding:0 10px;white-space:nowrap;width:100%}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container button{height:1.5em;line-height:1.5em;width:1.5em}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-page{order:2;text-align:center}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-page .bespoke-marp-presenter-info-page-text{display:inline-block;min-width:120px;text-align:center}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-time{color:#999;order:1;text-align:left}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-timer{color:#999;order:3;text-align:right}body[data-bespoke-view=presenter] .bespoke-marp-presenter-container .bespoke-marp-presenter-info-container .bespoke-marp-presenter-info-timer:hover{cursor:pointer}}@media print{.bespoke-marp-presenter-info-container,.bespoke-marp-presenter-next-container,.bespoke-marp-presenter-note-container{display:none}}</style><style>@import url("https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&display=swap");div#\:\$p>svg>foreignObject>section{width:1280px;height:720px;box-sizing:border-box;overflow:hidden;position:relative;scroll-snap-align:center center}div#\:\$p>svg>foreignObject>section:after{bottom:0;content:attr(data-marpit-pagination);padding:inherit;pointer-events:none;position:absolute;right:0}div#\:\$p>svg>foreignObject>section:not([data-marpit-pagination]):after{display:none}/* Normalization */div#\:\$p>svg>foreignObject>section :is(h1,marp-h1){font-size:2em;margin:0.67em 0}div#\:\$p>svg>foreignObject>section video::-webkit-media-controls{will-change:transform}@page{size:1280px 720px;margin:0}@media print{body,html{background-color:#fff;margin:0;page-break-inside:avoid;break-inside:avoid-page}div#\:\$p>svg>foreignObject>section{page-break-before:always;break-before:page}div#\:\$p>svg>foreignObject>section,div#\:\$p>svg>foreignObject>section *{-webkit-print-color-adjust:exact!important;animation-delay:0s!important;animation-duration:0s!important;color-adjust:exact!important;transition:none!important}div#\:\$p>svg[data-marpit-svg]{display:block;height:100vh;width:100vw}}div#\:\$p>svg>foreignObject>:where(section){container-type:size}div#\:\$p>svg>foreignObject>section img[data-marp-twemoji]{background:transparent;height:1em;margin:0 .05em 0 .1em;vertical-align:-.1em;width:1em}
+
+/* @theme delaware */
+
+/* delaware brand theme for Marp
+ * Implements the cross-format brand guidelines:
+ * .github/prompts/skills/delaware-brand-guidelines/SKILL.md
+ */div#\:\$p>svg>foreignObject>:where(section):not([root]){
+    /* primary */--dw-primary-red:#C42828;--dw-dot-red:#EF463C;--dw-sub-red-1:#EE7684;--dw-sub-red-2:#941914;
+    /* secondary */--dw-teal:#72C4BF;--dw-purple:#AD9BCB;
+    /* neutrals */--dw-text-gray:#3C3C3C;--dw-mid-gray:#999999;--dw-light-gray:#F5F5F5;--dw-white:#FFFFFF;
+    /* tokens */--dw-font-stack:"Avenir Next","Mulish","Century Gothic",Arial,sans-serif;--dw-radius:8px;
+    /* left snap for footer/pagination to avoid overlap */--dw-left-snap:28px;--dw-pagination-width:72px}div#\:\$p>svg>foreignObject>section{font-family:var(--dw-font-stack);background:var(--dw-white);color:var(--dw-text-gray);
+    /* extra bottom padding leaves room for the absolutely-positioned footer + page number */padding:48px 72px 88px;font-size:28px;line-height:1.4;position:relative;overflow:hidden}div#\:\$p>svg>foreignObject>section{--marpit-root-font-size:28px}div#\:\$p>svg>foreignObject>section :is(h1,marp-h1),div#\:\$p>svg>foreignObject>section :is(h2,marp-h2),div#\:\$p>svg>foreignObject>section :is(h3,marp-h3){color:var(--dw-text-gray);font-weight:700;text-transform:none;letter-spacing:-0.01em}div#\:\$p>svg>foreignObject>section :is(h1,marp-h1){font-size:2.2em;border-bottom:6px solid var(--dw-primary-red);padding-bottom:0.2em;margin-bottom:0.4em}div#\:\$p>svg>foreignObject>section :is(h2,marp-h2){font-size:1.6em;color:var(--dw-primary-red)}div#\:\$p>svg>foreignObject>section :is(h3,marp-h3){font-size:1.2em;color:var(--dw-sub-red-2)}
+
+/* never lowercase code or pre content */div#\:\$p>svg>foreignObject>section :is(pre,marp-pre),div#\:\$p>svg>foreignObject>section code,div#\:\$p>svg>foreignObject>section kbd,div#\:\$p>svg>foreignObject>section samp{text-transform:none}div#\:\$p>svg>foreignObject>section a{color:var(--dw-dot-red);text-decoration:none;border-bottom:1px solid var(--dw-dot-red)}div#\:\$p>svg>foreignObject>section a:hover{color:var(--dw-sub-red-2);border-bottom-color:var(--dw-sub-red-2)}div#\:\$p>svg>foreignObject>section strong{color:var(--dw-text-gray)}div#\:\$p>svg>foreignObject>section em{color:var(--dw-sub-red-2);font-style:normal}div#\:\$p>svg>foreignObject>section ol,div#\:\$p>svg>foreignObject>section ul{padding-left:1.2em}div#\:\$p>svg>foreignObject>section li{margin:0.25em 0}div#\:\$p>svg>foreignObject>section li::marker{color:var(--dw-primary-red)}div#\:\$p>svg>foreignObject>section blockquote{border-left:6px solid var(--dw-teal);background:var(--dw-light-gray);padding:0.6em 1em;border-radius:var(--dw-radius);color:var(--dw-text-gray)}
+
+/* Ensure emphasized text inside light blockquotes remains readable */div#\:\$p>svg>foreignObject>section blockquote b,div#\:\$p>svg>foreignObject>section blockquote strong{color:var(--dw-text-gray)!important}div#\:\$p>svg>foreignObject>section :is(pre,marp-pre),div#\:\$p>svg>foreignObject>section code{font-family:"JetBrains Mono","Fira Code","Consolas",monospace}div#\:\$p>svg>foreignObject>section :is(pre,marp-pre){background:var(--dw-light-gray);color:var(--dw-text-gray);padding:0.9em 1.1em;border-radius:var(--dw-radius);border-left:6px solid var(--dw-primary-red);font-size:0.7em;line-height:1.4;overflow:auto}div#\:\$p>svg>foreignObject>section :not(:is(pre,marp-pre))>code{background:var(--dw-light-gray);color:var(--dw-sub-red-2);padding:0.1em 0.35em;border-radius:4px;font-size:0.85em}div#\:\$p>svg>foreignObject>section table{border-collapse:collapse;width:100%;font-size:0.85em}div#\:\$p>svg>foreignObject>section thead th{background:var(--dw-primary-red);color:var(--dw-white);text-align:left;padding:0.55em 0.8em;text-transform:none}div#\:\$p>svg>foreignObject>section tbody td{padding:0.5em 0.8em;border-bottom:1px solid var(--dw-light-gray);color:var(--dw-text-gray)}div#\:\$p>svg>foreignObject>section tbody tr:nth-child(2n) td{background:var(--dw-light-gray)}
+
+/* opt-in tighter type/padding for dense slides: \3c !-- _class: tight --> */div#\:\$p>svg>foreignObject>section.tight{font-size:24px}div#\:\$p>svg>foreignObject>section.tight{--marpit-root-font-size:24px}div#\:\$p>svg>foreignObject>section.tight table{font-size:0.78em}div#\:\$p>svg>foreignObject>section.tight tbody td,div#\:\$p>svg>foreignObject>section.tight thead th{padding:0.35em 0.6em}
+
+/* footer carries the brand tagline; pinned to the bottom-left so dense slides cannot push it off-screen */div#\:\$p>svg>foreignObject>section footer{position:absolute;
+    /* snap footer to the left with room for pagination */left:calc(var(--dw-left-snap) + var(--dw-pagination-width));bottom:28px;color:var(--dw-primary-red);font-weight:700;text-transform:none;font-size:0.7em;letter-spacing:0.02em}
+
+/* logo: show logo via section::after, move pagination to the
+ * start of the footer using section::before (reads section's data attributes).
+ * Marpit normally injects pagination into section::after; we replace that
+ * visual with the logo and render the page number from the section attributes. */div#\:\$p>svg>foreignObject>section:after{
+    /* show logo at footer after; force content so pseudo renders */
+    /* content: "" !important; */position:absolute;
+    /* align to the bottom-right and preserve original aspect ratio */right:28px;bottom:28px;
+    /* Embedded PNG to ensure PDF/PPTX exporters include the image */background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAzCAYAAAAdD7HCAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAMr8AADK/AXq3gPYAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAAGIElEQVRYR+2XXYhdVxXHf2vtc+7cmXSSamPiTMhApA42igjJfE8bMbFCwRexTy1Y40MbRFAEXxTfC1KD0KLGPkn1YSSgUK2EUGJiJ2YmtUIbQfuRDxMjGbF10pm5c/bey4dz7syZM/dOxsxAX+YHh3vu3mfv/V9r7bP2OsIHwOjQwKk0SY74EFa064p/HzBbYtqxJaYdW2LasSWmHVti2rElph1bYtqxUTFy6NCh+v79+2vVjrtBqg1rMXbgQJ/U3JgZwxj9wG4TuxckA5vF5IZTmYrK2e7uf0++9NKbjeocrFFcrUvM2PDBL4roV834XJIkO/JWwwzMDAARyS8gxEg0+xvwS5lvPHvutddulee7KzEjIwc/5dCnVd0jIkIIYWnxO+FUUefIvH8Hi9/74/mpXzT72olpu2fGBg8edbjzziWPhBDw3q9bCIV3sizDqe5LkvSFsaGBZ5Z7raUTWooZGxp4JqnVnheRbd77ajcBWDCYNXjP4L/F723L22P52RAIIZDWat8aHR48XjRnpUeWWKVwdGjgh7Va7ZutPJEBcwb3CuxVYZ8T7hOhQ/L2mWhcKa73DToF0mKsiJAkCYtZ47ugB1LnvlQN0woxI4MHj9Zqteere8PIrd6l8HCqfL7m2KeytJgVE2XA+wZvBeNsFnkxC8xE2CZ5v4gQLUZB/iMi91WNXRIzPjDQb07+oqr1GJcdHYoFvpAqxzodH1OhATQsF1GeToq4dwjUgMvReG4+8Nsssl3yPpF8yaoQANe82bN3z0Saph8PJdeFwtpjdce3uxK6Rbht4CsiylgxZgH4kAqfTZUOgalguXeqA0o4gPHh4SNJ4r4fKzG8bfBE3fH1TsecweKK3juTFYuP1pR5g/PeqK+hRgEi4TsissLa2wYPpcqTdcdszL30/yLkXpyN8GTd8XCae7YdOjLy6V0YD5XD44EdAk/VHVr83wi+CMET9YR7pL1h6kJ9NE3TjvKGmjcYT5VPOGHO1o7zepDiJXjACYdTZa6NdzSIjZQbjPx1PZzqhkVUEeDBVJfSQRUVYbT8Kntgp8L9Tmm0GrEBGgb9TtmprUOvIPeXQxQMdqrQvUZs7xYPbBfYpYJvYagK7F4hBuguklb5jNkMjHzeHdJ67pYHZXKH5LQRbI23U81sppmiKdS9WyS4zRak5PPOWin1N48IsyuKcLUsJpH89K0O2AxcIWQmGq5kqapicFkxplWXo5UAMxEuh0jHJrumJvBmiMzEfJ0mIoKJnFPQl0vtSOHK01nc9DA54E8+rtoCZoZEf1rTGM947xfLoeoUeDmLvB2Mzk1S1CnwdjBOZ5GuSoi897fSf3VP6pmpqZtmds655R2SkJeRP10ISzXKRnCFJ37WCNyKy9UfQLHuyTNXziwogGInSv1AXp2dyiInG4HtRaV2NyjQrfBCI/DiYuQeWT4KVIQsyxrO5Onms/T07ZvwmZ9OSt4RoC5wfCFwcjGyo0iELRJnW2pFAp1oRH68EOiqGOWShGh24uyFC+/QLK4uXbpke3t7pxCOisiSIldk5D9kkVtmfNIJH1HB2mRQSkZskzxfHV/wnFgIJKXinCI8mfdXXSN77OrNm3OUy85rN27c3Lun19dq6ZEYl+13xZnxZ29MemMR2C7Ch1XokqLelVxARxGCK9H4TRb5wXzgFW90ycqcpaqYWYiRL79y8eIbzfZVW2FkePC5jjQ91upTpWF5bbtboD8R+lTYrUInwqwZ7xq8FSKXQn7fURTnZZo5zfvs0ckLF39V7lslBmBsaPBHaS39RgiBcnnRxAOLRWHefNtisZ+SQkCr7J04RzTLvPdfm7ww/fNqf6sxXLt+/Xe9vT2Ziow755KqIAXSIizNMDXv0+KTpIyIkKYpIYbXg7fHJy9M/bryCLQTA3DtH9fP9vTuOaViDyRJ2ldOiutFVUmShBhjI4bw7Oxc4yvTr7761+pzTdazgntwbPhxC/aUYcNpkmAYMRpm+UVhvYgs7YkYI9Hi3wX5fSD8ZHJy+vXKvKtYj5glxgcG+iV1AzGGwyCfMYs9IvpRM1tAeE+Qf5rZRRGZkkQme3r63piYmFh3wfg/P8WihL8EhhQAAAAASUVORK5CYII=');background-repeat:no-repeat;
+    /* give the pseudo-element a visible box so background renders in PDFs/PPTX */display:block;width:35px;height:51px;
+    /* scale the logo to fit the box while preserving aspect ratio */background-size:35px 51px;background-position:right bottom;pointer-events:none;z-index:3}
+
+/* Render pagination using the section attributes inserted by Marpit. So it
+ * appears at the start of the footer without removing the footer text. */div#\:\$p>svg>foreignObject>section:before{content:attr(data-marpit-pagination);position:absolute;
+    /* snap pagination to the left edge; footer is positioned to the right of this */left:var(--dw-left-snap);bottom:30px;color:var(--dw-primary-red);font-size:0.6em;font-weight:700;z-index:4}div#\:\$p>svg>foreignObject>section:before{--marpit-root-font-size:0.6em}
+
+/* ensure any Marpit-inserted pagination pseudo doesn't show; hide any
+ * remaining ::after text content (we use ::before for pagination display) */div#\:\$p>svg>foreignObject>section[data-marpit-pagination]:after{
+    /* keep our logo background but prevent text overrides */text-indent:-9999px}
+
+/* hero / divider class: centered, no footer, brand background */div#\:\$p>svg>foreignObject>section.hero{background:var(--dw-primary-red);color:var(--dw-white);
+    /* left-aligned, anchored toward the bottom to match title image */text-align:left;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
+    /* increase bottom padding so large title sits above the lower edge */padding:48px 72px 120px}div#\:\$p>svg>foreignObject>section.hero :is(h1,marp-h1),div#\:\$p>svg>foreignObject>section.hero :is(h2,marp-h2),div#\:\$p>svg>foreignObject>section.hero :is(h3,marp-h3){color:var(--dw-white);border:none}div#\:\$p>svg>foreignObject>section.hero :is(h1,marp-h1){font-size:44px;line-height:1.0;font-weight:900;margin:0}div#\:\$p>svg>foreignObject>section.hero :is(h2,marp-h2){color:var(--dw-white);font-weight:500;font-size:20px;margin-top:0.15em;margin-bottom:0.6em}div#\:\$p>svg>foreignObject>section.hero :is(h3,marp-h3){font-size:22px;margin:0.2em 0 0 0}div#\:\$p>svg>foreignObject>section.hero p{color:var(--dw-white);font-size:20px;margin:0.6em 0 0 0;opacity:0.98}
+
+/* Make blockquotes readable on the hero red background (avoid light gray box) */div#\:\$p>svg>foreignObject>section.hero blockquote{background:transparent;border-left-color:rgba(255,255,255,0.18);color:var(--dw-white);padding:0.6em 1em}div#\:\$p>svg>foreignObject>section.hero footer{display:none}
+
+/* Hide pagination (section::before) on hero slides so pagination + tagline
+ * only appear on non-hero slides. Footer is already hidden above. */div#\:\$p>svg>foreignObject>section.hero:before{display:none}
+
+/* Also hide the logo on hero slides (we don't show logo or pagination on hero) */div#\:\$p>svg>foreignObject>section.hero:after{display:none}
+
+/* keep strong/em/links readable on the red hero background */div#\:\$p>svg>foreignObject>section.hero b,div#\:\$p>svg>foreignObject>section.hero em,div#\:\$p>svg>foreignObject>section.hero strong{color:var(--dw-white)}div#\:\$p>svg>foreignObject>section.hero a{color:var(--dw-white);border-bottom-color:var(--dw-white)}
+
+/* invert: dark brand background, white type — useful for divider slides */div#\:\$p>svg>foreignObject>section.invert{background:var(--dw-sub-red-2);color:var(--dw-white)}div#\:\$p>svg>foreignObject>section.invert :is(h1,marp-h1),div#\:\$p>svg>foreignObject>section.invert :is(h2,marp-h2),div#\:\$p>svg>foreignObject>section.invert :is(h3,marp-h3){color:var(--dw-white);border-color:var(--dw-dot-red)}div#\:\$p>svg>foreignObject>section.invert a{color:var(--dw-sub-red-1);border-bottom-color:var(--dw-sub-red-1)}
+
+/* keep strong/em readable on the dark-red invert background */div#\:\$p>svg>foreignObject>section.invert b,div#\:\$p>svg>foreignObject>section.invert strong{color:var(--dw-white)}div#\:\$p>svg>foreignObject>section.invert em,div#\:\$p>svg>foreignObject>section.invert i{color:var(--dw-sub-red-1)}div#\:\$p>svg>foreignObject>section.invert :is(pre,marp-pre){background:rgba(255,255,255,0.08);color:var(--dw-white);border-left-color:var(--dw-dot-red)}div#\:\$p>svg>foreignObject>section.invert :not(:is(pre,marp-pre))>code{background:rgba(255,255,255,0.12);color:var(--dw-white)}
+
+/* divider slides use deep red background; the brand-red footer/pagination would be invisible */div#\:\$p>svg>foreignObject>section.invert footer,div#\:\$p>svg>foreignObject>section.invert:after,div#\:\$p>svg>foreignObject>section.invert:before{display:none}
+
+/* stat callout helper: <span class="stat">42%</span> */div#\:\$p>svg>foreignObject>section .stat{display:inline-block;color:var(--dw-primary-red);font-weight:700;font-size:2.4em;line-height:1}div#\:\$p>svg>foreignObject>section section.stat{--marpit-root-font-size:2.4em}
+
+/* card / callout helper */div#\:\$p>svg>foreignObject>section .callout{background:var(--dw-light-gray);border-left:6px solid var(--dw-teal);padding:0.8em 1em;border-radius:var(--dw-radius)}
+
+/* Helper to center images in slides without using HTML
+ * Usage in Markdown: ![alt](path){.center}
+ */div#\:\$p>svg>foreignObject>section img.center{display:block;margin-left:auto;margin-right:auto}
+
+/* Fallback: some Marp builds don't parse attribute lists on images
+ * (the `{.class}` appears verbatim). Target the specific diagram
+ * by filename or alt text to ensure it centers without HTML. */div#\:\$p>svg>foreignObject>section img[alt="agent loop diagram"],div#\:\$p>svg>foreignObject>section img[src$="agent-loop.svg"]{display:block;margin-left:auto;margin-right:auto}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=background]{columns:initial!important;display:block!important;padding:0!important}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=background]:after,div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=background]:before,div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=content]:after,div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=content]:before{display:none!important}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=background]>div[data-marpit-advanced-background-container]{all:initial;display:flex;flex-direction:row;height:100%;overflow:hidden;width:100%}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=background]>div[data-marpit-advanced-background-container][data-marpit-advanced-background-direction=vertical]{flex-direction:column}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=background][data-marpit-advanced-background-split]>div[data-marpit-advanced-background-container]{width:var(--marpit-advanced-background-split,50%)}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=background][data-marpit-advanced-background-split=right]>div[data-marpit-advanced-background-container]{margin-left:calc(100% - var(--marpit-advanced-background-split, 50%))}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=background]>div[data-marpit-advanced-background-container]>figure{all:initial;background-position:center;background-repeat:no-repeat;background-size:cover;flex:auto;margin:0}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=background]>div[data-marpit-advanced-background-container]>figure>figcaption{position:absolute;border:0;clip:rect(0,0,0,0);height:1px;margin:-1px;overflow:hidden;padding:0;white-space:nowrap;width:1px}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=content],div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=pseudo]{background:transparent!important}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=pseudo],div#\:\$p>svg[data-marpit-svg]>foreignObject[data-marpit-advanced-background=pseudo]{pointer-events:none!important}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background-split]{width:100%;height:100%}</style></head><body><div class="bespoke-marp-osc"><button data-bespoke-marp-osc="prev" tabindex="-1" title="Previous slide">Previous slide</button><span data-bespoke-marp-osc="page"></span><button data-bespoke-marp-osc="next" tabindex="-1" title="Next slide">Next slide</button><button data-bespoke-marp-osc="fullscreen" tabindex="-1" title="Toggle fullscreen (f)">Toggle fullscreen</button><button data-bespoke-marp-osc="presenter" tabindex="-1" title="Open presenter view (p)">Open presenter view</button></div><div id=":$p"><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section data-paginate="true" data-footer="we commit. we deliver." data-class="hero" data-theme="delaware" class="hero" data-marpit-pagination="1" style="--paginate:true;--footer:we commit. we deliver.;--class:hero;--theme:delaware;" data-marpit-pagination-total="32" data-marpit-advanced-background="background"><div data-marpit-advanced-background-container="true" data-marpit-advanced-background-direction="horizontal"><figure style="background-image:url(&quot;title.png&quot;);background-size:contain;"></figure></div></section></foreignObject><foreignObject width="1280" height="720"><section id="1" data-paginate="true" data-footer="we commit. we deliver." data-class="hero" data-theme="delaware" class="hero" data-marpit-pagination="1" style="--paginate:true;--footer:we commit. we deliver.;--class:hero;--theme:delaware;" data-marpit-pagination-total="32" data-marpit-advanced-background="content">
+<h1 id="beyond-the-vibe">Beyond The Vibe</h1>
+<h3 id="architecting-the-everything-as-code-eac-future">Architecting the Everything-as-Code (EaC) Future</h3>
+<p>Singgih Cahyono</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject><foreignObject width="1280" height="720" data-marpit-advanced-background="pseudo"><section data-paginate="true" data-footer="we commit. we deliver." data-class="hero" data-theme="delaware" class="hero" data-marpit-pagination="1" style="" data-marpit-pagination-total="32" data-marpit-advanced-background="pseudo"></section></foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="2" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="2" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="who-am-i">Who am I</h2>
+<p><strong>Singgih Cahyono</strong></p>
+<ul>
+<li><strong>Information Excellence Consultant</strong> at <strong>delaware</strong></li>
+<li><strong>Innovation Team</strong> at <strong>EIB</strong> — OpenText &amp; European Sovereign AI</li>
+<li><strong>Decades</strong> of software engineering; <strong>AI-assisted</strong> lately</li>
+</ul>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="3" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="a-short-story">A short story</h2>
+<p>A developer <strong>vibe-codes a feature</strong> on a Friday afternoon.</p>
+<ul>
+<li><strong>Monday</strong> — merged and <strong>live in production</strong></li>
+<li><strong>Tuesday</strong> — it <strong>breaks under real load</strong>: no tests, no spec</li>
+<li>the only &quot;documentation&quot; is a <strong>chat history</strong> no one can re-open</li>
+</ul>
+<p>This <strong>keeps happening</strong>. Today: <strong>why — and what to do instead.</strong></p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="4" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="a-plain-language-glossary">A plain-language glossary</h2>
+<ul>
+<li><strong>vibe coding</strong> — describe what you want; the AI writes the code</li>
+<li><strong>software engineering</strong> — the habits that keep code working as it grows: reviews, tests, version control, specs</li>
+<li><strong>everything-as-code (EaC)</strong> — write <em>everything</em> about a system as plain text you can review and version</li>
+<li><strong>spec</strong> — a written description of what the system <em>should</em> do, before you build it</li>
+</ul>
+<p>Keep these <strong>four words</strong> in your pocket.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="5" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="2026--two-pressures-one-spine">2026 — two pressures, one spine</h2>
+<p>Every team is pulled by <strong>two forces</strong> at once:</p>
+<ul>
+<li><strong>Ship faster</strong> — AI now writes <strong>most of the code</strong></li>
+<li><strong>Hand it over cleanly</strong> — someone has to <strong>run it, debug it, own it</strong></li>
+</ul>
+<p>The whole talk hangs on one line:</p>
+<p>→ <strong>do the right thing</strong>, <em>and</em> <strong>do the thing right</strong>.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-paginate="true" data-footer="we commit. we deliver." data-class="invert" data-theme="delaware" class="invert" data-marpit-pagination="6" style="--paginate:true;--footer:we commit. we deliver.;--class:invert;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="1--the-honeymoon-and-the-hangover">1 · The honeymoon and the hangover</h2>
+<blockquote>
+<p>show of hands: who has shipped something they <strong>couldn't fully explain</strong> a week later?</p>
+</blockquote>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="7" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="vibe-coding-the-honeymoon">Vibe coding: the honeymoon</h2>
+<ul>
+<li>natural-language prompts → <strong>working code in seconds</strong></li>
+<li>demos feel like <strong>magic</strong>; the first iteration <strong>ships fast</strong></li>
+<li>agents chain tools and <strong>&quot;just figure it out&quot;</strong></li>
+</ul>
+<p>so far, so good.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="8" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="then-the-prototype-tries-to-scale">Then the prototype tries to scale</h2>
+<ul>
+<li>prompt chains are <strong>fragile</strong> — small wording shifts break behavior</li>
+<li>outputs are <strong>unreviewable</strong> — diffs hide intent, not just code</li>
+<li>there is <strong>no contract</strong> — what it <em>should</em> do is implicit</li>
+<li>regressions are <strong>invisible</strong> — no harness, no replay, no audit trail</li>
+</ul>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="9" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="what-production-actually-demands">What production actually demands</h2>
+<table>
+<thead>
+<tr>
+<th>concern</th>
+<th>prompt-only</th>
+<th>everything-as-code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reviewability</td>
+<td>&quot;trust the model&quot;</td>
+<td>versioned artifacts</td>
+</tr>
+<tr>
+<td>reproducibility</td>
+<td>run again, pray</td>
+<td>deterministic replay</td>
+</tr>
+<tr>
+<td>guardrails</td>
+<td>system prompts</td>
+<td>schemas + CI validation</td>
+</tr>
+<tr>
+<td>change history</td>
+<td>chat log</td>
+<td>git history</td>
+</tr>
+</tbody>
+</table>
+<p>the gap is not intelligence. it is <strong>engineering discipline</strong>.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="10" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="history-rhymes--weve-been-here">History rhymes — we've been here</h2>
+<ul>
+<li><strong>punch cards → digital storage</strong>: code volume jumped an <strong>order of magnitude</strong></li>
+<li>the response was <strong>not</strong> &quot;write more code, faster&quot;</li>
+<li><strong>1968</strong> — NATO gathered Europe's best programmers and coined <strong>&quot;software engineering&quot;</strong>: a <em>discipline</em>, not a tool</li>
+<li><strong>vibe coding → AI-generated everything</strong> is the <strong>same moment</strong>, one cycle later</li>
+</ul>
+<p>We're having the <strong>same meeting in 2026</strong>. The deliverable: <strong>everything-as-code</strong>.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="11" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="11" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="everything-as-code--a-trend-not-a-method">Everything-as-code — a trend, not a method</h2>
+<p>Everything that shapes the system — <strong>prompts, agents, infra, docs, even this deck</strong> — is now <strong>code, schema, or spec</strong> in the repo. Every &quot;as code&quot; artifact is:</p>
+<ul>
+<li><strong>plain text</strong> — diffable, reviewable, greppable</li>
+<li><strong>version-controlled</strong> — git is the system of record</li>
+<li><strong>machine-validatable</strong> — linters, schemas, CI gates</li>
+</ul>
+<p>EaC names <em>where</em> we're headed. It does <strong>not</strong> tell you <strong>how</strong> to engineer it — that's the rest of this talk.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="12" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="the-two-halves-of-the-response">The two halves of the response</h2>
+<p>If EaC is the <em>trend</em>, two practices are the <em>engineering</em>:</p>
+<ul>
+<li><strong>spec-as-code</strong> — say <em>what</em> the system must do, in a file the AI also reads</li>
+<li><strong>quality-as-code</strong> — automated checks that catch slips before humans do</li>
+</ul>
+<p>Think of them as <strong>the brief</strong> and <strong>the safety net</strong>. Both written down. Both in git.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-paginate="true" data-footer="we commit. we deliver." data-class="invert" data-theme="delaware" class="invert" data-marpit-pagination="13" style="--paginate:true;--footer:we commit. we deliver.;--class:invert;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="2--do-the-right-thing--spec-as-code">2 · Do the right thing — spec-as-code</h2>
+<blockquote>
+<p>if you can't write down what <strong>&quot;done&quot;</strong> means, how will the AI know <strong>when to stop</strong>?</p>
+</blockquote>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="14" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="14" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="spec-driven-development-in-one-slide">Spec-driven development, in one slide</h2>
+<ul>
+<li>write the <strong>spec first</strong> — a plain-text file that says what the system should do</li>
+<li>generate <strong>validation, tests, and CI gates</strong> <em>from</em> that spec</li>
+<li>code, prompts, and agents <strong>serve the spec</strong>, not the other way around</li>
+</ul>
+<p>Like a <strong>recipe before you cook</strong>. The spec is the <strong>contract</strong>; the AI is just an implementation detail.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="15" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="15" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="the-architect--contractor-analogy">The architect / contractor analogy</h2>
+<ul>
+<li>you wouldn't hire a contractor and say <em>&quot;vibe me a house&quot;</em></li>
+<li>you'd give them <strong>blueprints</strong> — a spec — and <strong>inspect the work against them</strong></li>
+<li>vibe coding = a brilliant, fast contractor with <strong>no blueprint</strong></li>
+<li>spec-as-code = just… <strong>giving the AI the blueprint</strong></li>
+</ul>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="16" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="16" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="where-openspec-fits--and-how-a-change-flows">Where OpenSpec fits — and how a change flows</h2>
+<ul>
+<li><strong>OpenSpec (Fission.AI)</strong> turns specs into <strong>versioned, executable schemas</strong> — proposed, reviewed, archived like code</li>
+<li>each change ships <strong><code>proposal</code>, <code>design</code>, <code>specs</code>, <code>tasks</code></strong> — all plain markdown</li>
+<li>three slash commands wrap the loop end to end:
+<ol>
+<li><code>/ospx:ff &lt;name&gt;</code> — <strong>scaffold</strong> the change</li>
+<li><code>/ospx:apply</code> — <strong>implement</strong> against the spec, checking off tasks</li>
+<li><code>/ospx:archive</code> — <strong>file</strong> the completed change</li>
+</ol>
+</li>
+</ul>
+<p>Humans and agents read the <strong>same source</strong>.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="17" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="17" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="the-proposal--why--what-changes">The proposal — why &amp; what changes</h2>
+<pre><code class="language-markdown"><span class="hljs-section">## Why</span>
+The Sessionize talk &quot;Beyond the Vibe&quot; needs a presentation-ready
+slide deck that follows delaware brand guidelines. The existing
+slide-deck.md is a thin outline.
+
+<span class="hljs-section">## What Changes</span>
+<span class="hljs-bullet">-</span> Add a delaware-branded MARP theme
+<span class="hljs-bullet">-</span> Rewrite the deck covering all four takeaways
+<span class="hljs-bullet">-</span> Add npm scripts to export HTML, PDF, and PPTX
+<span class="hljs-bullet">-</span> Add a README documenting preview and export
+</code></pre>
+<p>→ this very deck is an OpenSpec change: <code>draft-sessionize-marp-deck/</code>.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="18" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="18" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="the-spec--a-scenario-ci-enforces">The spec — a scenario CI enforces</h2>
+<pre><code class="language-markdown"><span class="hljs-section">### Requirement: Multi-format export scripts</span>
+The repository SHALL provide npm scripts that export the deck
+to HTML, PDF, and PPTX under docs/marp/dist/.
+
+<span class="hljs-section">#### Scenario: Aggregate export produces all formats</span>
+<span class="hljs-bullet">-</span> WHEN a developer runs <span class="hljs-code">`npm run marp:all`</span>
+<span class="hljs-bullet">-</span> THEN docs/marp/dist/ contains slide-deck.html,
+<span class="hljs-code">       slide-deck.pdf, and slide-deck.pptx
+</span></code></pre>
+<p>a fail in this scenario is a <strong>fail in CI</strong> — not a surprise on stage.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="19" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="19" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="the-tasks--checkable-traceable">The tasks — checkable, traceable</h2>
+<pre><code class="language-markdown"><span class="hljs-section">## 3. Export tooling</span>
+<span class="hljs-bullet">-</span> [x] 3.1 Add @marp-team/marp-cli to devDependencies
+<span class="hljs-bullet">-</span> [x] 3.2 Add npm scripts: marp:html/pdf/pptx + marp:all
+<span class="hljs-bullet">-</span> [x] 3.3 Add docs/marp/dist/ to .gitignore
+
+<span class="hljs-section">## 5. Verification</span>
+<span class="hljs-bullet">-</span> [x] 5.1 Run <span class="hljs-code">`npm run marp:all`</span>; confirm all three outputs
+<span class="hljs-bullet">-</span> [x] 5.2 Visually confirm brand compliance
+<span class="hljs-bullet">-</span> [x] 5.3 Run <span class="hljs-code">`openspec validate`</span>
+</code></pre>
+<p>proposal → spec → tasks → archive. the <strong>same loop</strong> every change follows.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="20" data-paginate="true" data-footer="we commit. we deliver." data-class="invert" data-theme="delaware" class="invert" data-marpit-pagination="20" style="--paginate:true;--footer:we commit. we deliver.;--class:invert;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="3--do-the-thing-right--quality-as-code">3 · Do the thing right — quality-as-code</h2>
+<blockquote>
+<p>if the AI writes the code, <strong>who reviews the AI</strong>?</p>
+</blockquote>
+<p><strong>spec-as-code builds the <em>right</em> thing. quality-as-code builds the thing <em>right</em>.</strong></p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="21" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="the-trapeze-analogy">The trapeze analogy</h2>
+<ul>
+<li>a trapeze artist flies because the <strong>safety net</strong> exists</li>
+<li>remove the net → the artist <strong>stops attempting</strong> the risky move</li>
+</ul>
+<p>The net is the <strong>harness</strong>: automated checks, tests, and validation that make <strong>bold moves possible</strong>.</p>
+<p>AI coding without a harness is the <strong>same trick — with no net</strong>.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="22" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="prompt-%E2%86%92-context-%E2%86%92-harness">prompt → context → harness</h2>
+<ul>
+<li><strong>2022 — prompt engineering</strong> — tiny context (~4k tokens); <strong>wording</strong> was the lever</li>
+<li><strong>2023–25 — context engineering</strong> — tool calling, MCP, RAG: feed the model <strong>what it needs</strong></li>
+<li><strong>2026 — harness engineering</strong> — manage the <strong>execution loop</strong>, not just the context</li>
+</ul>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="23" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="23" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="how-the-three-layers-nest">How the three layers nest</h2>
+
+<p><img src="diagrams/three-layers.svg" alt="three nested layers: harness wraps context wraps prompt" style="height:340px;" /></p>
+<p>OpenSpec is a harness for <em>behavior</em>: <strong>specs + tasks + validate + archive</strong>.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="24" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="what-a-harness-actually-does">What a harness actually does</h2>
+<ul>
+<li><strong>breaks</strong> a large goal into a <strong>structured plan</strong></li>
+<li><strong>loops</strong> the agent through tasks <strong>one at a time</strong></li>
+<li><strong>gives</strong> each step a <strong>fresh, clean context</strong> — no accumulated cruft</li>
+<li><strong>enforces</strong> rules, retries, and exit conditions every iteration</li>
+</ul>
+<p>The agent stays <strong>small</strong>. The harness <strong>keeps the goal</strong>.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="25" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="25" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="concrete-the-hooks-every-change-hits">Concrete: the hooks every change hits</h2>
+<table>
+<thead>
+<tr>
+<th>hook</th>
+<th>what it catches</th>
+<th>tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>format / lint</strong></td>
+<td>broken syntax, style drift</td>
+<td>prettier, eslint, ruff</td>
+</tr>
+<tr>
+<td><strong>type / tests</strong></td>
+<td>bad shapes, regressions</td>
+<td>tsc, mypy, jest, pytest</td>
+</tr>
+<tr>
+<td><strong>spec validation</strong></td>
+<td>output violates the OpenSpec schema</td>
+<td>openspec validate, ajv</td>
+</tr>
+<tr>
+<td><strong>policy / security</strong></td>
+<td>secrets, unsafe deps, licenses</td>
+<td>gitleaks, semgrep, opa</td>
+</tr>
+<tr>
+<td><strong>MARP all formats</strong></td>
+<td>deck breaks in HTML/PDF/PPTX</td>
+<td><code>npm run marp:all</code></td>
+</tr>
+</tbody>
+</table>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="26" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="26" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="hooks-in-practice-github-actions-on-every-pr">Hooks in practice: GitHub Actions on every PR</h2>
+<ul>
+<li>every PR runs <strong>unit tests</strong> <em>and</em> deploys to a <strong>preview slot</strong></li>
+<li>only then do I <strong>approve</strong> — AI-drafted or not</li>
+</ul>
+<pre><code class="language-yaml"><span class="hljs-attr">on:</span> <span class="hljs-string">pull_request</span>
+<span class="hljs-attr">jobs:</span>
+  <span class="hljs-attr">test-and-preview:</span>
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">npm</span> <span class="hljs-string">ci</span> <span class="hljs-string">&amp;&amp;</span> <span class="hljs-string">npm</span> <span class="hljs-string">test</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">npm</span> <span class="hljs-string">run</span> <span class="hljs-string">build</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">azure/webapps-deploy@v3</span>   <span class="hljs-comment"># per-pr preview slot</span>
+</code></pre>
+<p>automated checks gate the <strong>merge</strong>; the deployed preview gates <strong>me</strong>.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="27" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="27" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="concrete-adversarial-ai-quality-gates">Concrete: adversarial AI quality gates</h2>
+<p>hooks catch <em>mechanical</em> failures. AI gates catch <em>judgment</em> ones.</p>
+<ul>
+<li><strong>critic</strong> — second model reviews the diff against the spec</li>
+<li><strong>red-team</strong> — probes edge cases and prompt injection</li>
+<li><strong>rubric grader</strong> — scores clarity, completeness, traceability</li>
+<li><strong>layout cop</strong> — renders this deck and <strong>fails the build</strong> if a slide overflows</li>
+</ul>
+<p>run in parallel with hooks. <strong>all gates green → advance.</strong></p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="28" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="28" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="even-these-slides-ship-the-same-loop">Even these slides ship the same loop</h2>
+<ul>
+<li>slides as <strong>plain markdown</strong> — diffable, reviewable, CI-friendly</li>
+<li>the theme is <strong>CSS</strong> — the brand lives in <strong>one file</strong></li>
+<li>one source, <strong>many outputs</strong>: <code>npm run marp:all</code> → HTML, PDF, PPTX</li>
+<li>the deck is <strong>code</strong>, gated by the same hooks as everything else</li>
+</ul>
+<p>so this talk <strong>practices what it preaches</strong>.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="29" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="29" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="the-takeaway">The takeaway</h2>
+<ul>
+<li>AI writes the lines. <strong>Everything-as-code keeps the architecture standing.</strong></li>
+<li><strong>spec-as-code</strong> says <em>what</em>. <strong>quality-as-code</strong> enforces <em>how</em>.</li>
+<li><strong>markdown</strong> is the shared substrate — even these slides ship the same loop.</li>
+</ul>
+<p>Start with <strong>one spec file</strong>. Add <strong>one automated check</strong>. That's the on-ramp.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="30" data-paginate="true" data-footer="we commit. we deliver." data-theme="delaware" data-marpit-pagination="30" style="--paginate:true;--footer:we commit. we deliver.;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="food-for-thought">Food for thought</h2>
+<blockquote>
+<p>a year from now, when an AI writes <strong>90% of your code</strong> —<br />
+will the other <strong>&quot;10%&quot;</strong> be the part that <strong>thinks</strong>, or the part that <strong>cleans up</strong>?</p>
+</blockquote>
+<p>everything-as-code is how you <strong>stay in the first group</strong>.</p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="31" data-paginate="true" data-footer="we commit. we deliver." data-class="tight" data-theme="delaware" class="tight" data-marpit-pagination="31" style="--paginate:true;--footer:we commit. we deliver.;--class:tight;--theme:delaware;" data-marpit-pagination-total="32">
+<h2 id="learn-more">Learn more</h2>
+<p>This slide repo: <a href="https://github.com/scahyono/dte-beyond-the-vibe">https://github.com/scahyono/dte-beyond-the-vibe</a></p>
+<p>OpenSpec (Fission.AI): <a href="https://github.com/Fission-AI/OpenSpec">https://github.com/Fission-AI/OpenSpec</a><br />
+GitHub spec kit: <a href="https://github.com/github/spec-kit">https://github.com/github/spec-kit</a><br />
+Claude Code plan mode: <a href="https://docs.claude.com/en/docs/claude-code/common-workflows">https://docs.claude.com/en/docs/claude-code/common-workflows</a></p>
+<p>MARP: <a href="https://marp.app">https://marp.app</a></p>
+<footer>we commit. we deliver.</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section data-paginate="true" data-footer="we commit. we deliver." data-class="hero" data-theme="delaware" class="hero" data-marpit-pagination="32" style="--paginate:true;--footer:we commit. we deliver.;--class:hero;--theme:delaware;" data-marpit-pagination-total="32" data-marpit-advanced-background="background"><div data-marpit-advanced-background-container="true" data-marpit-advanced-background-direction="horizontal"><figure style="background-image:url(&quot;questions.png&quot;);background-size:contain;"></figure></div></section></foreignObject><foreignObject width="1280" height="720"><section id="32" data-paginate="true" data-footer="we commit. we deliver." data-class="hero" data-theme="delaware" class="hero" data-marpit-pagination="32" style="--paginate:true;--footer:we commit. we deliver.;--class:hero;--theme:delaware;" data-marpit-pagination-total="32" data-marpit-advanced-background="content"><footer>we commit. we deliver.</footer>
+</section>
+<script>!function(){"use strict";const t={h1:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"1"},style:"display: block; font-size: 2em; margin-block-start: 0.67em; margin-block-end: 0.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h2:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"2"},style:"display: block; font-size: 1.5em; margin-block-start: 0.83em; margin-block-end: 0.83em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h3:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"3"},style:"display: block; font-size: 1.17em; margin-block-start: 1em; margin-block-end: 1em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h4:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"4"},style:"display: block; margin-block-start: 1.33em; margin-block-end: 1.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h5:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"5"},style:"display: block; font-size: 0.83em; margin-block-start: 1.67em; margin-block-end: 1.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h6:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"6"},style:"display: block; font-size: 0.67em; margin-block-start: 2.33em; margin-block-end: 2.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},span:{proto:()=>HTMLSpanElement},pre:{proto:()=>HTMLElement,style:"display: block; font-family: monospace; white-space: pre; margin: 1em 0; --marp-auto-scaling-white-space: pre;"}},e="data-marp-auto-scaling-wrapper",i="data-marp-auto-scaling-svg",n="data-marp-auto-scaling-container";class s extends HTMLElement{constructor(){super(),this.svgPreserveAspectRatio="xMinYMid meet";const t=t=>([e])=>{const{width:i,height:n}=e.contentRect;this[t]={width:i,height:n},this.updateSVGRect()};this.attachShadow({mode:"open"}),this.containerObserver=new ResizeObserver(t("containerSize")),this.wrapperObserver=new ResizeObserver(((...e)=>{t("wrapperSize")(...e),this.flushSvgDisplay()}))}static get observedAttributes(){return["data-downscale-only"]}connectedCallback(){var t,s,o,r,a;this.shadowRoot.innerHTML=`\n<style>\n  svg[${i}] { display: block; width: 100%; height: auto; vertical-align: top; }\n  span[${n}] { display: table; white-space: var(--marp-auto-scaling-white-space, nowrap); width: max-content; }\n</style>\n<div ${e}>\n  <svg part="svg" ${i}>\n    <foreignObject><span ${n}><slot></slot></span></foreignObject>\n  </svg>\n</div>\n    `.split(/\n\s*/).join(""),this.wrapper=null!==(t=this.shadowRoot.querySelector(`div[${e}]`))&&void 0!==t?t:void 0;const l=this.svg;this.svg=null!==(o=null===(s=this.wrapper)||void 0===s?void 0:s.querySelector(`svg[${i}]`))&&void 0!==o?o:void 0,this.svg!==l&&(this.svgComputedStyle=this.svg?window.getComputedStyle(this.svg):void 0),this.container=null!==(a=null===(r=this.svg)||void 0===r?void 0:r.querySelector(`span[${n}]`))&&void 0!==a?a:void 0,this.observe()}disconnectedCallback(){this.svg=void 0,this.svgComputedStyle=void 0,this.wrapper=void 0,this.container=void 0,this.observe()}attributeChangedCallback(){this.observe()}flushSvgDisplay(){const{svg:t}=this;t&&(t.style.display="inline",requestAnimationFrame((()=>{t.style.display=""})))}observe(){this.containerObserver.disconnect(),this.wrapperObserver.disconnect(),this.wrapper&&this.wrapperObserver.observe(this.wrapper),this.container&&this.containerObserver.observe(this.container),this.svgComputedStyle&&this.observeSVGStyle(this.svgComputedStyle)}observeSVGStyle(t){const e=()=>{const i=(()=>{const e=t.getPropertyValue("--preserve-aspect-ratio");if(e)return e.trim();return`x${(({textAlign:t,direction:e})=>{if(t.endsWith("left"))return"Min";if(t.endsWith("right"))return"Max";if("start"===t||"end"===t){let i="rtl"===e;return"end"===t&&(i=!i),i?"Max":"Min"}return"Mid"})(t)}YMid meet`})();i!==this.svgPreserveAspectRatio&&(this.svgPreserveAspectRatio=i,this.updateSVGRect()),t===this.svgComputedStyle&&requestAnimationFrame(e)};e()}updateSVGRect(){var t,e,i,n,s,o,r;let a=Math.ceil(null!==(e=null===(t=this.containerSize)||void 0===t?void 0:t.width)&&void 0!==e?e:0);const l=Math.ceil(null!==(n=null===(i=this.containerSize)||void 0===i?void 0:i.height)&&void 0!==n?n:0);void 0!==this.dataset.downscaleOnly&&(a=Math.max(a,null!==(o=null===(s=this.wrapperSize)||void 0===s?void 0:s.width)&&void 0!==o?o:0));const c=null===(r=this.svg)||void 0===r?void 0:r.querySelector(":scope > foreignObject");if(null==c||c.setAttribute("width",`${a}`),null==c||c.setAttribute("height",`${l}`),this.svg&&(this.svg.setAttribute("viewBox",`0 0 ${a} ${l}`),this.svg.setAttribute("preserveAspectRatio",this.svgPreserveAspectRatio),this.svg.style.height=a<=0||l<=0?"0":""),this.container){const t=this.svgPreserveAspectRatio.toLowerCase();this.container.style.marginLeft=t.startsWith("xmid")||t.startsWith("xmax")?"auto":"0",this.container.style.marginRight=t.startsWith("xmi")?"auto":"0"}}}const o=(t,{attrs:e={},style:i})=>class extends t{constructor(...t){super(...t);for(const[t,i]of Object.entries(e))this.hasAttribute(t)||this.setAttribute(t,i);this.attachShadow({mode:"open"})}static get observedAttributes(){return["data-auto-scaling"]}connectedCallback(){this._update()}attributeChangedCallback(){this._update()}_update(){const t=i?`<style>:host { ${i} }</style>`:"";let e="<slot></slot>";const{autoScaling:n}=this.dataset;if(void 0!==n){e=`<marp-auto-scaling exportparts="svg:auto-scaling" ${"downscale-only"===n?"data-downscale-only":""}>${e}</marp-auto-scaling>`}this.shadowRoot.innerHTML=t+e}};let r;const a=Symbol();let l;const c="marpitSVGPolyfill:setZoomFactor,",d=Symbol(),g=Symbol();const h=()=>{const t="Apple Computer, Inc."===navigator.vendor,e=t?[u]:[],i={then:e=>(t?(async()=>{if(void 0===l){const t=document.createElement("canvas");t.width=10,t.height=10;const e=t.getContext("2d"),i=new Image(10,10),n=new Promise((t=>{i.addEventListener("load",(()=>t()))}));i.crossOrigin="anonymous",i.src="data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2210%22%20viewBox%3D%220%200%201%201%22%3E%3CforeignObject%20width%3D%221%22%20height%3D%221%22%20requiredExtensions%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%3E%3Cdiv%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%20style%3D%22width%3A%201px%3B%20height%3A%201px%3B%20background%3A%20red%3B%20position%3A%20relative%22%3E%3C%2Fdiv%3E%3C%2FforeignObject%3E%3C%2Fsvg%3E",await n,e.drawImage(i,0,0),l=e.getImageData(5,5,1,1).data[3]<128}return l})().then((t=>{null==e||e(t?[u]:[])})):null==e||e([]),i)};return Object.assign(e,i)};let p,m;function u(t){const e="object"==typeof t&&t.target||document,i="object"==typeof t?t.zoom:t;window[g]||(Object.defineProperty(window,g,{configurable:!0,value:!0}),document.body.style.zoom=1.0001,document.body.offsetHeight,document.body.style.zoom=1,window.addEventListener("message",(({data:t,origin:e})=>{if(e===window.origin)try{if(t&&"string"==typeof t&&t.startsWith(c)){const[,e]=t.split(","),i=Number.parseFloat(e);Number.isNaN(i)||(m=i)}}catch(t){console.error(t)}})));let n=!1;Array.from(e.querySelectorAll("svg[data-marpit-svg]"),(t=>{var e,s,o,r;t.style.transform||(t.style.transform="translateZ(0)");const a=i||m||t.currentScale||1;p!==a&&(p=a,n=a);const l=t.getBoundingClientRect(),{length:c}=t.children;for(let i=0;i<c;i+=1){const n=t.children[i];if(n.getScreenCTM){const t=n.getScreenCTM();if(t){const i=null!==(s=null===(e=n.x)||void 0===e?void 0:e.baseVal.value)&&void 0!==s?s:0,c=null!==(r=null===(o=n.y)||void 0===o?void 0:o.baseVal.value)&&void 0!==r?r:0,d=n.children.length;for(let e=0;e<d;e+=1){const s=n.children[e];if("SECTION"===s.tagName){const{style:e}=s;e.transformOrigin||(e.transformOrigin=`${-i}px ${-c}px`),e.transform=`scale(${a}) matrix(${t.a}, ${t.b}, ${t.c}, ${t.d}, ${t.e-l.left}, ${t.f-l.top}) translateZ(0.0001px)`;break}}}}}})),!1!==n&&Array.from(e.querySelectorAll("iframe"),(({contentWindow:t})=>{null==t||t.postMessage(`${c}${n}`,"null"===window.origin?"*":window.origin)}))}function v({once:t=!1,target:e=document}={}){const i=function(t=document){if(t[d])return t[d];let e=!0;const i=()=>{e=!1,delete t[d]};Object.defineProperty(t,d,{configurable:!0,value:i});let n=[],s=!1;(async()=>{try{n=await h()}finally{s=!0}})();const o=()=>{for(const e of n)e({target:t});s&&0===n.length||e&&window.requestAnimationFrame(o)};return o(),i}(e);return t?(i(),()=>{}):i}p=1,m=void 0;const b=Symbol(),w=(e=document)=>{if("undefined"==typeof window)throw new Error("Marp Core's browser script is valid only in browser context.");if(((e=document)=>{const i=window[a];i||customElements.define("marp-auto-scaling",s);for(const n of Object.keys(t)){const s=`marp-${n}`,a=t[n].proto();null!=r||(r=!!document.createElement("div",{is:"marp-auto-scaling"}).outerHTML.startsWith("<div is")),r&&a!==HTMLElement?i||customElements.define(s,o(a,{style:t[n].style}),{extends:n}):(i||customElements.define(s,o(HTMLElement,t[n])),e.querySelectorAll(`${n}[is="${s}"]`).forEach((t=>{t.outerHTML=t.outerHTML.replace(new RegExp(`^<${n}`,"i"),`<${s}`).replace(new RegExp(`</${n}>$`,"i"),`</${s}>`)})))}window[a]=!0})(e),e[b])return e[b];const i=v({target:e}),n=()=>{i(),delete e[b]},l=Object.assign(n,{cleanup:n,update:()=>w(e)});return Object.defineProperty(e,b,{configurable:!0,value:l}),l},y=document.currentScript;w(y?y.getRootNode():document)}();
+</script></foreignObject><foreignObject width="1280" height="720" data-marpit-advanced-background="pseudo"><section data-paginate="true" data-footer="we commit. we deliver." data-class="hero" data-theme="delaware" class="hero" data-marpit-pagination="32" style="" data-marpit-pagination-total="32" data-marpit-advanced-background="pseudo"></section></foreignObject></svg></div><div class="bespoke-marp-note" data-index="0" tabindex="0"><p>notes:
+⏱ this slide 0:15  ·  🎯 target 0:15 / 22:00
+PURPOSE: open, set the tone.
+- Warm welcome. ~22-minute talk, brisk pace, one idea per slide.
+- One spine runs through everything: &quot;do the right thing, AND do the thing right.&quot;
+➜ Next: who I am, in 25 seconds.</p></div><div class="bespoke-marp-note" data-index="1" tabindex="0"><p>notes:
+⏱ this slide 0:25  ·  🎯 target 0:40 / 22:00
+PURPOSE: 30-sec credibility, no more.
+- IE consultant on the EIB innovation team.
+- Long engineering background; AI-assisted development recently.
+- Contact: Singgih.Cahyono@delaware.pro
+➜ Next: a story you'll recognise.</p></div><div class="bespoke-marp-note" data-index="2" tabindex="0"><p>notes:
+⏱ this slide 0:55  ·  🎯 target 1:35 / 22:00
+PURPOSE: the relatable hook that frames the whole talk.
+- Walk the timeline: Friday magic → Monday live → Tuesday breakage.
+- The pain isn't the AI — it's the missing safety net around it.
+- This talk is for anyone who wants AI speed AND production reliability. No CS degree needed — we define terms as we go.
+➜ Next: four words to keep in your pocket.</p></div><div class="bespoke-marp-note" data-index="3" tabindex="0"><p>notes:
+⏱ this slide 0:45  ·  🎯 target 2:20 / 22:00
+PURPOSE: shared vocabulary so no one is lost later.
+- Read the four terms plainly; don't over-explain.
+- Everything that follows builds on these.
+➜ Next: the tension every team feels in 2026.</p></div><div class="bespoke-marp-note" data-index="4" tabindex="0"><p>notes:
+⏱ this slide 1:00  ·  🎯 target 3:20 / 22:00
+PURPOSE: the anchor slide — say the spine out loud.
+- Speed pulls one way; production ownership pulls the other.
+- &quot;Right thing&quot; = build what's actually needed (the spec).
+- &quot;Thing right&quot; = build it so it holds up (the safety net).
+- Repeat the line slowly — it returns three more times.
+➜ Next: Part 1 — the honeymoon, and the hangover.</p></div><div class="bespoke-marp-note" data-index="5" tabindex="0"><p>notes:
+⏱ this slide 0:20  ·  🎯 target 3:40 / 22:00
+PURPOSE: section divider + quick audience moment.
+- Ask the question, pause, let hands go up (almost all do).
+- &quot;Good — you're exactly who this is for.&quot;
+➜ Next: why the honeymoon feels so good.</p></div><div class="bespoke-marp-note" data-index="6" tabindex="0"><p>notes:
+⏱ this slide 0:40  ·  🎯 target 4:20 / 22:00
+PURPOSE: be honest — the upside is real.
+- Genuine speed, genuine wins. Don't sneer at it.
+- Set up the turn: this is the honeymoon, not the marriage.
+➜ Next: what happens when the prototype meets reality.</p></div><div class="bespoke-marp-note" data-index="7" tabindex="0"><p>notes:
+⏱ this slide 0:55  ·  🎯 target 5:15 / 22:00
+PURPOSE: name the four failure modes crisply.
+- Fragile, opaque, no contract, silent regressions.
+- These map directly to what production will demand next slide.
+➜ Next: what production actually asks for.</p></div><div class="bespoke-marp-note" data-index="8" tabindex="0"><p>notes:
+⏱ this slide 0:50  ·  🎯 target 6:05 / 22:00
+PURPOSE: contrast table — left is the pain, right is the fix.
+- Walk one row, then let the table speak.
+- Land the line: the gap is discipline, not smarter models.
+➜ Next: we've solved this exact problem before.</p></div><div class="bespoke-marp-note" data-index="9" tabindex="0"><p>notes:
+⏱ this slide 0:55  ·  🎯 target 7:00 / 22:00
+PURPOSE: the historical analogy — merged punch-cards + 1968 NATO.
+- Last code explosion was answered with discipline, not speed.
+- 1968 named the discipline; 2026 is our turn to name ours.
+- Keep it tight — one beat per bullet, don't linger on history.
+➜ Next: what &quot;everything-as-code&quot; actually means.</p></div><div class="bespoke-marp-note" data-index="10" tabindex="0"><p>notes:
+⏱ this slide 0:55  ·  🎯 target 7:55 / 22:00
+PURPOSE: define EaC, then immediately limit the claim.
+- Three shared traits: plain text, versioned, machine-validatable.
+- Vibe coding is the newest member of this family — and needs the most scaffolding.
+- Crucial framing: EaC is the trend; the engineering is what comes next.
+➜ Next: the two practices that supply the &quot;how&quot;.</p></div><div class="bespoke-marp-note" data-index="11" tabindex="0"><p>notes:
+⏱ this slide 0:40  ·  🎯 target 8:35 / 22:00
+PURPOSE: the bridge — restate the spine as two concrete practices.
+- Spec-as-code = the brief = &quot;do the right thing.&quot;
+- Quality-as-code = the safety net = &quot;do the thing right.&quot;
+- These are Parts 2 and 3.
+➜ Next: Part 2 — do the right thing.</p></div><div class="bespoke-marp-note" data-index="12" tabindex="0"><p>notes:
+⏱ this slide 0:20  ·  🎯 target 8:55 / 22:00
+PURPOSE: section divider — the &quot;right thing&quot; half.
+- Read the question, let it land.
+➜ Next: spec-driven development in one slide.</p></div><div class="bespoke-marp-note" data-index="13" tabindex="0"><p>notes:
+⏱ this slide 0:50  ·  🎯 target 9:45 / 22:00
+PURPOSE: the core idea — spec first, everything serves it.
+- Recipe analogy: you write the recipe before you cook.
+- The AI implements the contract; it doesn't define it.
+➜ Next: the analogy that makes it click.</p></div><div class="bespoke-marp-note" data-index="14" tabindex="0"><p>notes:
+⏱ this slide 0:45  ·  🎯 target 10:30 / 22:00
+PURPOSE: the blueprint analogy — the memorable beat of this section.
+- No one says &quot;vibe me a house&quot; — yet we do it with code.
+- Spec = the blueprint you inspect against.
+➜ Next: the tool that makes specs executable.</p></div><div class="bespoke-marp-note" data-index="15" tabindex="0"><p>notes:
+⏱ this slide 1:00  ·  🎯 target 11:30 / 22:00
+PURPOSE: introduce OpenSpec + its lifecycle (two ideas, one slide).
+- Specs become versioned, reviewable artifacts — like code.
+- Three commands: scaffold → apply → archive.
+- The on-ramp is low: Node 20+, npm install, brownfield-friendly. (Skip the tool-comparison detail unless asked.)
+➜ Next: make it concrete — this deck is the example.</p></div><div class="bespoke-marp-note" data-index="16" tabindex="0"><p>notes:
+⏱ this slide 0:45  ·  🎯 target 12:15 / 22:00
+PURPOSE: show the spec is real — this deck IS the example.
+- The proposal states why + what, in plain markdown.
+- Point out: the slides you're watching were built this way.
+➜ Next: the part CI actually enforces.</p></div><div class="bespoke-marp-note" data-index="17" tabindex="0"><p>notes:
+⏱ this slide 0:55  ·  🎯 target 13:10 / 22:00
+PURPOSE: the payoff of the &quot;right thing&quot; half — an enforceable contract.
+- WHEN/THEN scenario = machine-checkable, not vibes.
+- If the deck won't export, CI catches it before the talk does.
+➜ Next (skippable): how tasks stay traceable.</p></div><div class="bespoke-marp-note" data-index="18" tabindex="0"><p>notes:
+⏱ this slide 0:35  ·  🎯 target 13:45 / 22:00  ·  ⚠ SKIPPABLE
+PURPOSE: close the spec loop with the task list.
+SKIP IF BEHIND: the previous slide already proves the loop; jump to Part 3. Just say &quot;tasks are checkable boxes — same loop — moving on.&quot;
+- Tasks are traceable, checked-off, auditable.
+➜ Next: Part 3 — do the thing right.</p></div><div class="bespoke-marp-note" data-index="19" tabindex="0"><p>notes:
+⏱ this slide 0:20  ·  🎯 target 14:05 / 22:00
+PURPOSE: section divider — the &quot;thing right&quot; half.
+- Read the question; restate the spine one more time.
+➜ Next: why a safety net changes behaviour.</p></div><div class="bespoke-marp-note" data-index="20" tabindex="0"><p>notes:
+⏱ this slide 0:45  ·  🎯 target 14:50 / 22:00
+PURPOSE: the trapeze analogy — the memorable beat of this section.
+- The net doesn't slow the artist; it's what lets them attempt more.
+- The harness is that net for AI coding.
+➜ Next: how we got to &quot;harness engineering&quot;.</p></div><div class="bespoke-marp-note" data-index="21" tabindex="0"><p>notes:
+⏱ this slide 0:50  ·  🎯 target 15:40 / 22:00
+PURPOSE: three eras in one slide — show the trajectory.
+- Lever moved: wording → context → the loop itself.
+- We now engineer the loop, not just the prompt.
+➜ Next (skippable): the picture of how they nest.</p></div><div class="bespoke-marp-note" data-index="22" tabindex="0"><p>source of truth: diagrams/three-layers.svg</p><p>notes:
+⏱ this slide 0:30  ·  🎯 target 16:10 / 22:00  ·  ⚠ SKIPPABLE
+PURPOSE: one visual to anchor the three eras.
+SKIP IF BEHIND: the words on the previous slide already carry it — skip the diagram and go to &quot;what a harness does&quot;.
+- Harness wraps context wraps prompt. OpenSpec = a behaviour harness.
+➜ Next: what the harness concretely does.</p></div><div class="bespoke-marp-note" data-index="23" tabindex="0"><p>notes:
+⏱ this slide 0:50  ·  🎯 target 17:00 / 22:00
+PURPOSE: demystify the harness — it's just plan/loop/fresh-context/enforce.
+- Why it beats bigger context windows: long tasks drown in their own history; the harness resets each step.
+- Land the line: agent small, harness holds the goal.
+➜ Next: the concrete checks — hooks.</p></div><div class="bespoke-marp-note" data-index="24" tabindex="0"><p>notes:
+⏱ this slide 0:55  ·  🎯 target 17:55 / 22:00
+PURPOSE: make &quot;quality-as-code&quot; tangible — merged code-health + contract hooks.
+- Mechanical checks (lint/types/tests) + contract checks (spec/policy/artifacts).
+- Every &quot;as code&quot; artifact gets a hook — the deck is no exception.
+- Red = feedback for the loop, not a blocked human.
+➜ Next (skippable): how this runs in CI.</p></div><div class="bespoke-marp-note" data-index="25" tabindex="0"><p>notes:
+⏱ this slide 0:45  ·  🎯 target 18:40 / 22:00  ·  ⚠ SKIPPABLE
+PURPOSE: ground hooks in a real pipeline.
+SKIP IF BEHIND: the hooks table already makes the point. Say &quot;all of this runs on every PR in CI&quot; and move to AI gates.
+- CI gates the merge; the live preview gates the human.
+➜ Next: the checks that need judgment.</p></div><div class="bespoke-marp-note" data-index="26" tabindex="0"><p>notes:
+⏱ this slide 0:45  ·  🎯 target 19:25 / 22:00
+PURPOSE: the frontier of quality-as-code — AI reviewing AI.
+- Mechanical hooks + judgment gates run together.
+- The layout cop literally guards these slides.
+➜ Next: bring it home — even the deck ships this way.</p></div><div class="bespoke-marp-note" data-index="27" tabindex="0"><p>notes:
+⏱ this slide 0:55  ·  🎯 target 20:20 / 22:00
+PURPOSE: close the loop — MARP makes the deck part of the system.
+- Four lines of front matter + markdown is the whole API; separate slides with ---.
+- Habits: one idea per slide, code fences over screenshots, commit and let CI render.
+- Payoff line: the deck obeys the same spec + quality loop as the product.
+➜ Next: the takeaway.</p></div><div class="bespoke-marp-note" data-index="28" tabindex="0"><p>notes:
+⏱ this slide 0:45  ·  🎯 target 21:05 / 22:00
+PURPOSE: recap the spine + give a concrete first step.
+- Right thing + thing right, one last time.
+- Don't boil the ocean: one spec file, one check. Start Monday.
+➜ Next: the question I'll leave you with.</p></div><div class="bespoke-marp-note" data-index="29" tabindex="0"><p>notes:
+⏱ this slide 0:40  ·  🎯 target 21:45 / 22:00
+PURPOSE: end on a sharp, memorable question.
+- Ask it, pause, don't answer for them.
+- Then: &quot;everything-as-code is how you stay in the first group.&quot;
+➜ Next: references, then Q&amp;A.</p></div><div class="bespoke-marp-note" data-index="30" tabindex="0"><p>notes: Tell the room to snap a photo — don't read these aloud.</p></div><div class="bespoke-marp-note" data-index="31" tabindex="0"><p>notes: Closing. Thank the audience. Open the floor for questions.</p></div><script>/*!! License: https://unpkg.com/@marp-team/marp-cli@2.5.0/lib/bespoke.js.LICENSE.txt */
+!function(){"use strict";function e(e){return e&&e.__esModule&&Object.prototype.hasOwnProperty.call(e,"default")?e.default:e}var t={from:function(e,t){var n,r=1===(e.parent||e).nodeType?e.parent||e:document.querySelector(e.parent||e),o=[].filter.call("string"==typeof e.slides?r.querySelectorAll(e.slides):e.slides||r.children,(function(e){return"SCRIPT"!==e.nodeName})),i={},a=function(e,t){return(t=t||{}).index=o.indexOf(e),t.slide=e,t},s=function(e,t){i[e]=(i[e]||[]).filter((function(e){return e!==t}))},l=function(e,t){return(i[e]||[]).reduce((function(e,n){return e&&!1!==n(t)}),!0)},c=function(e,t){o[e]&&(n&&l("deactivate",a(n,t)),n=o[e],l("activate",a(n,t)))},d=function(e,t){var r=o.indexOf(n)+e;l(e>0?"next":"prev",a(n,t))&&c(r,t)},u={off:s,on:function(e,t){return(i[e]||(i[e]=[])).push(t),s.bind(null,e,t)},fire:l,slide:function(e,t){if(!arguments.length)return o.indexOf(n);l("slide",a(o[e],t))&&c(e,t)},next:d.bind(null,1),prev:d.bind(null,-1),parent:r,slides:o,destroy:function(e){l("destroy",a(n,e)),i={}}};return(t||[]).forEach((function(e){e(u)})),n||c(0),u}},n=e(t);const r=document.body,o=(...e)=>history.replaceState(...e),i="presenter",a="next",s=["",i,a],l="bespoke-marp-",c=`data-${l}`,d=(e,{protocol:t,host:n,pathname:r,hash:o}=location)=>{const i=e.toString();return`${t}//${n}${r}${i?"?":""}${i}${o}`},u=()=>r.dataset.bespokeView,f=e=>new URLSearchParams(location.search).get(e),m=(e,t={})=>{var n;const r={location,setter:o,...t},i=new URLSearchParams(r.location.search);for(const t of Object.keys(e)){const n=e[t];"string"==typeof n?i.set(t,n):i.delete(t)}try{r.setter({...null!==(n=window.history.state)&&void 0!==n?n:{}},"",d(i,r.location))}catch(e){console.error(e)}},g=(()=>{const e="bespoke-marp";try{return localStorage.setItem(e,e),localStorage.removeItem(e),!0}catch(e){return!1}})(),p=e=>{try{return localStorage.getItem(e)}catch(e){return null}},v=(e,t)=>{try{return localStorage.setItem(e,t),!0}catch(e){return!1}},h=e=>{try{return localStorage.removeItem(e),!0}catch(e){return!1}},y=(e,t)=>{const n="aria-hidden";t?e.setAttribute(n,"true"):e.removeAttribute(n)},b=e=>{e.parent.classList.add(`${l}parent`),e.slides.forEach((e=>e.classList.add(`${l}slide`))),e.on("activate",(t=>{const n=`${l}active`,r=t.slide,o=r.classList,i=!o.contains(n);if(e.slides.forEach((e=>{e.classList.remove(n),y(e,!0)})),o.add(n),y(r,!1),i){const e=`${n}-ready`;o.add(e),document.body.clientHeight,o.remove(e)}}))},w=e=>{let t=0,n=0;Object.defineProperty(e,"fragments",{enumerable:!0,value:e.slides.map((e=>[null,...e.querySelectorAll("[data-marpit-fragment]")]))});const r=r=>void 0!==e.fragments[t][n+r],o=(r,o)=>{t=r,n=o,e.fragments.forEach(((e,t)=>{e.forEach(((e,n)=>{if(null==e)return;const i=t<r||t===r&&n<=o;e.setAttribute(`${c}fragment`,(i?"":"in")+"active");const a=`${c}current-fragment`;t===r&&n===o?e.setAttribute(a,"current"):e.removeAttribute(a)}))})),e.fragmentIndex=o;const i={slide:e.slides[r],index:r,fragments:e.fragments[r],fragmentIndex:o};e.fire("fragment",i)};e.on("next",(({fragment:i=!0})=>{if(i){if(r(1))return o(t,n+1),!1;const i=t+1;e.fragments[i]&&o(i,0)}else{const r=e.fragments[t].length;if(n+1<r)return o(t,r-1),!1;const i=e.fragments[t+1];i&&o(t+1,i.length-1)}})),e.on("prev",(({fragment:i=!0})=>{if(r(-1)&&i)return o(t,n-1),!1;const a=t-1;e.fragments[a]&&o(a,e.fragments[a].length-1)})),e.on("slide",(({index:t,fragment:n})=>{let r=0;if(void 0!==n){const o=e.fragments[t];if(o){const{length:e}=o;r=-1===n?e-1:Math.min(Math.max(n,0),e-1)}}o(t,r)})),o(0,0)},x=document,k=()=>!(!x.fullscreenEnabled&&!x.webkitFullscreenEnabled),$=()=>!(!x.fullscreenElement&&!x.webkitFullscreenElement),E=e=>{e.fullscreen=()=>{k()&&(async()=>{return $()?null===(e=x.exitFullscreen||x.webkitExitFullscreen)||void 0===e?void 0:e.call(x):((e=x.body)=>{var t;return null===(t=e.requestFullscreen||e.webkitRequestFullscreen)||void 0===t?void 0:t.call(e)})();var e})()},document.addEventListener("keydown",(t=>{"f"!==t.key&&"F11"!==t.key||t.altKey||t.ctrlKey||t.metaKey||!k()||(e.fullscreen(),t.preventDefault())}))},L=`${l}inactive`,S=(e=2e3)=>({parent:t,fire:n})=>{const r=t.classList,o=e=>n(`marp-${e?"":"in"}active`);let i;const a=()=>{i&&clearTimeout(i),i=setTimeout((()=>{r.add(L),o()}),e),r.contains(L)&&(r.remove(L),o(!0))};for(const e of["mousedown","mousemove","touchend"])document.addEventListener(e,a);setTimeout(a,0)},P=["AUDIO","BUTTON","INPUT","SELECT","TEXTAREA","VIDEO"],_=e=>{e.parent.addEventListener("keydown",(e=>{if(!e.target)return;const t=e.target;(P.includes(t.nodeName)||"true"===t.contentEditable)&&e.stopPropagation()}))},T=e=>{window.addEventListener("load",(()=>{for(const t of e.slides){const e=t.querySelector("marp-auto-scaling, [data-auto-scaling], [data-marp-fitting]");t.setAttribute(`${c}load`,e?"":"hideable")}}))},I=({interval:e=250}={})=>t=>{document.addEventListener("keydown",(e=>{if(" "===e.key&&e.shiftKey)t.prev();else if("ArrowLeft"===e.key||"ArrowUp"===e.key||"PageUp"===e.key)t.prev({fragment:!e.shiftKey});else if(" "!==e.key||e.shiftKey)if("ArrowRight"===e.key||"ArrowDown"===e.key||"PageDown"===e.key)t.next({fragment:!e.shiftKey});else if("End"===e.key)t.slide(t.slides.length-1,{fragment:-1});else{if("Home"!==e.key)return;t.slide(0)}else t.next();e.preventDefault()}));let n,r,o=0;t.parent.addEventListener("wheel",(i=>{let a=!1;const s=(e,t)=>{e&&(a=a||((e,t)=>((e,t)=>{const n="X"===t?"Width":"Height";return e[`client${n}`]<e[`scroll${n}`]})(e,t)&&((e,t)=>{const{overflow:n}=e,r=e[`overflow${t}`];return"auto"===n||"scroll"===n||"auto"===r||"scroll"===r})(getComputedStyle(e),t))(e,t)),(null==e?void 0:e.parentElement)&&s(e.parentElement,t)};if(0!==i.deltaX&&s(i.target,"X"),0!==i.deltaY&&s(i.target,"Y"),a)return;i.preventDefault();const l=Math.sqrt(i.deltaX**2+i.deltaY**2);if(void 0!==i.wheelDelta){if(void 0===i.webkitForce&&Math.abs(i.wheelDelta)<40)return;if(i.deltaMode===i.DOM_DELTA_PIXEL&&l<4)return}else if(i.deltaMode===i.DOM_DELTA_PIXEL&&l<12)return;r&&clearTimeout(r),r=setTimeout((()=>{n=0}),e);const c=Date.now()-o<e,d=l<=n;if(n=l,c||d)return;let u;(i.deltaX>0||i.deltaY>0)&&(u="next"),(i.deltaX<0||i.deltaY<0)&&(u="prev"),u&&(t[u](),o=Date.now())}))},M=(e=`.${l}osc`)=>{const t=document.querySelector(e);if(!t)return()=>{};const n=(e,n)=>{t.querySelectorAll(`[${c}osc=${JSON.stringify(e)}]`).forEach(n)};return k()||n("fullscreen",(e=>e.style.display="none")),g||n("presenter",(e=>{e.disabled=!0,e.title="Presenter view is disabled due to restricted localStorage."})),e=>{t.addEventListener("click",(t=>{if(t.target instanceof HTMLElement){const{bespokeMarpOsc:n}=t.target.dataset;n&&t.target.blur();const r={fragment:!t.shiftKey};"next"===n?e.next(r):"prev"===n?e.prev(r):"fullscreen"===n?null==e||e.fullscreen():"presenter"===n&&e.openPresenterView()}})),e.parent.appendChild(t),e.on("activate",(({index:t})=>{n("page",(n=>n.textContent=`Page ${t+1} of ${e.slides.length}`))})),e.on("fragment",(({index:t,fragments:r,fragmentIndex:o})=>{n("prev",(e=>e.disabled=0===t&&0===o)),n("next",(n=>n.disabled=t===e.slides.length-1&&o===r.length-1))})),e.on("marp-active",(()=>y(t,!1))),e.on("marp-inactive",(()=>y(t,!0))),k()&&(e=>{for(const t of["","webkit"])x.addEventListener(t+"fullscreenchange",e)})((()=>n("fullscreen",(e=>e.classList.toggle("exit",k()&&$())))))}},O=e=>{window.addEventListener("message",(t=>{if(t.origin!==window.origin)return;const[n,r]=t.data.split(":");if("navigate"===n){const[t,n]=r.split(",");let o=Number.parseInt(t,10),i=Number.parseInt(n,10)+1;i>=e.fragments[o].length&&(o+=1,i=0),e.slide(o,{fragment:i})}}))};var A=["area","base","br","col","command","embed","hr","img","input","keygen","link","meta","param","source","track","wbr"];let C=e=>String(e).replace(/[&<>"']/g,(e=>`&${D[e]};`)),D={"&":"amp","<":"lt",">":"gt",'"':"quot","'":"apos"},N="dangerouslySetInnerHTML",B={className:"class",htmlFor:"for"},q={};function K(e,t){let n=[],r="";t=t||{};for(let e=arguments.length;e-- >2;)n.push(arguments[e]);if("function"==typeof e)return t.children=n.reverse(),e(t);if(e){if(r+="<"+e,t)for(let e in t)!1!==t[e]&&null!=t[e]&&e!==N&&(r+=` ${B[e]?B[e]:C(e)}="${C(t[e])}"`);r+=">"}if(-1===A.indexOf(e)){if(t[N])r+=t[N].__html;else for(;n.length;){let e=n.pop();if(e)if(e.pop)for(let t=e.length;t--;)n.push(e[t]);else r+=!0===q[e]?e:C(e)}r+=e?`</${e}>`:""}return q[r]=!0,r}const j=({children:e})=>K(null,null,...e),F=`${l}presenter-`,V={container:`${F}container`,dragbar:`${F}dragbar-container`,next:`${F}next`,nextContainer:`${F}next-container`,noteContainer:`${F}note-container`,noteWrapper:`${F}note-wrapper`,noteButtons:`${F}note-buttons`,infoContainer:`${F}info-container`,infoPage:`${F}info-page`,infoPageText:`${F}info-page-text`,infoPagePrev:`${F}info-page-prev`,infoPageNext:`${F}info-page-next`,noteButtonsBigger:`${F}note-bigger`,noteButtonsSmaller:`${F}note-smaller`,infoTime:`${F}info-time`,infoTimer:`${F}info-timer`},U=e=>{const{title:t}=document;document.title="[Presenter view]"+(t?` - ${t}`:"");const n={},r=e=>(n[e]=n[e]||document.querySelector(`.${e}`),n[e]);document.body.appendChild((e=>{const t=document.createElement("div");return t.className=V.container,t.appendChild(e),t.insertAdjacentHTML("beforeend",K(j,null,K("div",{class:V.nextContainer},K("iframe",{class:V.next,src:"?view=next"})),K("div",{class:V.dragbar}),K("div",{class:V.noteContainer},K("div",{class:V.noteWrapper}),K("div",{class:V.noteButtons},K("button",{class:V.noteButtonsSmaller,tabindex:"-1",title:"Smaller notes font size"},"Smaller notes font size"),K("button",{class:V.noteButtonsBigger,tabindex:"-1",title:"Bigger notes font size"},"Bigger notes font size"))),K("div",{class:V.infoContainer},K("div",{class:V.infoPage},K("button",{class:V.infoPagePrev,tabindex:"-1",title:"Previous"},"Previous"),K("span",{class:V.infoPageText}),K("button",{class:V.infoPageNext,tabindex:"-1",title:"Next"},"Next")),K("time",{class:V.infoTime,title:"Current time"}),K("time",{class:V.infoTimer,title:"Timer"})))),t})(e.parent)),(e=>{let t=!1;r(V.dragbar).addEventListener("mousedown",(()=>{t=!0,r(V.dragbar).classList.add("active")})),window.addEventListener("mouseup",(()=>{t=!1,r(V.dragbar).classList.remove("active")})),window.addEventListener("mousemove",(e=>{if(!t)return;const n=e.clientX/document.documentElement.clientWidth*100;r(V.container).style.setProperty("--bespoke-marp-presenter-split-ratio",`${Math.max(0,Math.min(100,n))}%`)})),r(V.nextContainer).addEventListener("click",(()=>e.next()));const n=r(V.next),o=(i=n,(e,t)=>{var n;return null===(n=i.contentWindow)||void 0===n?void 0:n.postMessage(`navigate:${e},${t}`,"null"===window.origin?"*":window.origin)});var i;n.addEventListener("load",(()=>{r(V.nextContainer).classList.add("active"),o(e.slide(),e.fragmentIndex),e.on("fragment",(({index:e,fragmentIndex:t})=>o(e,t)))}));const a=document.querySelectorAll(".bespoke-marp-note");a.forEach((e=>{e.addEventListener("keydown",(e=>e.stopPropagation())),r(V.noteWrapper).appendChild(e)})),e.on("activate",(()=>a.forEach((t=>t.classList.toggle("active",t.dataset.index==e.slide())))));let s=0;const l=e=>{s=Math.max(-5,s+e),r(V.noteContainer).style.setProperty("--bespoke-marp-note-font-scale",(1.2**s).toFixed(4))},c=()=>l(1),d=()=>l(-1),u=r(V.noteButtonsBigger),f=r(V.noteButtonsSmaller);u.addEventListener("click",(()=>{u.blur(),c()})),f.addEventListener("click",(()=>{f.blur(),d()})),document.addEventListener("keydown",(e=>{"+"===e.key&&c(),"-"===e.key&&d()}),!0),e.on("activate",(({index:t})=>{r(V.infoPageText).textContent=`${t+1} / ${e.slides.length}`}));const m=r(V.infoPagePrev),g=r(V.infoPageNext);m.addEventListener("click",(t=>{m.blur(),e.prev({fragment:!t.shiftKey})})),g.addEventListener("click",(t=>{g.blur(),e.next({fragment:!t.shiftKey})})),e.on("fragment",(({index:t,fragments:n,fragmentIndex:r})=>{m.disabled=0===t&&0===r,g.disabled=t===e.slides.length-1&&r===n.length-1}));let p=new Date;const v=()=>{const e=new Date,t=e=>`${Math.floor(e)}`.padStart(2,"0"),n=e.getTime()-p.getTime(),o=t(n/1e3%60),i=t(n/1e3/60%60),a=t(n/36e5%24);r(V.infoTime).textContent=e.toLocaleTimeString(),r(V.infoTimer).textContent=`${a}:${i}:${o}`};v(),setInterval(v,250),r(V.infoTimer).addEventListener("click",(()=>{p=new Date}))})(e)},X=e=>{if(!(e=>e.syncKey&&"string"==typeof e.syncKey)(e))throw new Error("The current instance of Bespoke.js is invalid for Marp bespoke presenter plugin.");Object.defineProperties(e,{openPresenterView:{enumerable:!0,value:H},presenterUrl:{enumerable:!0,get:R}}),g&&document.addEventListener("keydown",(t=>{"p"!==t.key||t.altKey||t.ctrlKey||t.metaKey||(t.preventDefault(),e.openPresenterView())}))};function H(){const{max:e,floor:t}=Math,n=e(t(.85*window.innerWidth),640),r=e(t(.85*window.innerHeight),360);return window.open(this.presenterUrl,F+this.syncKey,`width=${n},height=${r},menubar=no,toolbar=no`)}function R(){const e=new URLSearchParams(location.search);return e.set("view","presenter"),e.set("sync",this.syncKey),d(e)}const W=e=>{const t=u();return t===a&&e.appendChild(document.createElement("span")),{"":X,[i]:U,[a]:O}[t]},J=e=>{e.on("activate",(t=>{document.querySelectorAll(".bespoke-progress-parent > .bespoke-progress-bar").forEach((n=>{n.style.flexBasis=100*t.index/(e.slides.length-1)+"%"}))}))},Y=e=>{const t=Number.parseInt(e,10);return Number.isNaN(t)?null:t},z=(e={})=>{const t={history:!0,...e};return e=>{let n=!0;const r=e=>{const t=n;try{return n=!0,e()}finally{n=t}},o=(t={fragment:!0})=>{let n=t.fragment?Y(f("f")||""):null;((t,n)=>{const{min:r,max:o}=Math,{fragments:i,slides:a}=e,s=o(0,r(t,a.length-1)),l=o(0,r(n||0,i[s].length-1));s===e.slide()&&l===e.fragmentIndex||e.slide(s,{fragment:l})})((()=>{var t,r;if(location.hash){const[o]=location.hash.slice(1).split(":~:");if(/^\d+$/.test(o))return(null!==(t=Y(o))&&void 0!==t?t:1)-1;const i=document.getElementById(o)||document.querySelector(`a[name="${CSS.escape(o)}"]`);if(i){const{length:t}=e.slides;for(let o=0;o<t;o+=1)if(e.slides[o].contains(i)){const t=null===(r=e.fragments)||void 0===r?void 0:r[o],a=i.closest("[data-marpit-fragment]");if(t&&a){const e=t.indexOf(a);e>=0&&(n=e)}return o}}}return 0})(),n)};e.on("fragment",(({index:e,fragmentIndex:r})=>{n||m({f:0===r||r.toString()},{location:{...location,hash:`#${e+1}`},setter:(...e)=>t.history?history.pushState(...e):history.replaceState(...e)})})),setTimeout((()=>{o(),window.addEventListener("hashchange",(()=>r((()=>{o({fragment:!1}),m({f:void 0})})))),window.addEventListener("popstate",(()=>{n||r((()=>o()))})),n=!1}),0)}},G=(e={})=>{var t;const n=e.key||(null===(t=window.history.state)||void 0===t?void 0:t.marpBespokeSyncKey)||Math.random().toString(36).slice(2),r=`bespoke-marp-sync-${n}`;var i;i={marpBespokeSyncKey:n},m({},{setter:(e,...t)=>o({...e,...i},...t)});const a=()=>{const e=p(r);return e?JSON.parse(e):Object.create(null)},s=e=>{const t=a(),n={...t,...e(t)};return v(r,JSON.stringify(n)),n},l=()=>{window.removeEventListener("pageshow",l),s((e=>({reference:(e.reference||0)+1})))};return e=>{l(),Object.defineProperty(e,"syncKey",{value:n,enumerable:!0});let t=!0;setTimeout((()=>{e.on("fragment",(e=>{t&&s((()=>({index:e.index,fragmentIndex:e.fragmentIndex})))}))}),0),window.addEventListener("storage",(n=>{if(n.key===r&&n.oldValue&&n.newValue){const r=JSON.parse(n.oldValue),o=JSON.parse(n.newValue);if(r.index!==o.index||r.fragmentIndex!==o.fragmentIndex)try{t=!1,e.slide(o.index,{fragment:o.fragmentIndex,forSync:!0})}finally{t=!0}}}));const o=()=>{const{reference:e}=a();void 0===e||e<=1?h(r):s((()=>({reference:e-1})))};window.addEventListener("pagehide",(e=>{e.persisted&&window.addEventListener("pageshow",l),o()})),e.on("destroy",o)}},{PI:Q,abs:Z,sqrt:ee,atan2:te}=Math,ne={passive:!0},re=({slope:e=-.7,swipeThreshold:t=30}={})=>n=>{let r;const o=n.parent,i=e=>{const t=o.getBoundingClientRect();return{x:e.pageX-(t.left+t.right)/2,y:e.pageY-(t.top+t.bottom)/2}};o.addEventListener("touchstart",(({touches:e})=>{r=1===e.length?i(e[0]):void 0}),ne),o.addEventListener("touchmove",(e=>{if(r)if(1===e.touches.length){e.preventDefault();const t=i(e.touches[0]),n=t.x-r.x,o=t.y-r.y;r.delta=ee(Z(n)**2+Z(o)**2),r.radian=te(n,o)}else r=void 0})),o.addEventListener("touchend",(o=>{if(r){if(r.delta&&r.delta>=t&&r.radian){const t=(r.radian-e+Q)%(2*Q)-Q;n[t<0?"next":"prev"](),o.stopPropagation()}r=void 0}}),ne)},oe=new Map;oe.clear(),oe.set("none",{backward:{both:void 0,incoming:void 0,outgoing:void 0},forward:{both:void 0,incoming:void 0,outgoing:void 0}});const ie={both:"",outgoing:"outgoing-",incoming:"incoming-"},ae={forward:"",backward:"-backward"},se=e=>`--marp-bespoke-transition-animation-${e}`,le=e=>`--marp-transition-${e}`,ce=se("name"),de=se("duration"),ue=e=>new Promise((t=>{const n={},r=document.createElement("div"),o=e=>{r.remove(),t(e)};r.addEventListener("animationstart",(()=>o(n))),Object.assign(r.style,{animationName:e,animationDuration:"1s",animationFillMode:"both",animationPlayState:"paused",position:"absolute",pointerEvents:"none"}),document.body.appendChild(r);const i=getComputedStyle(r).getPropertyValue(le("duration"));i&&(n.defaultDuration=i),((e,t)=>{requestAnimationFrame((()=>{e.style.animationPlayState="running",requestAnimationFrame((()=>t(void 0)))}))})(r,o)})),fe=async e=>oe.has(e)?oe.get(e):(e=>{const t={},n=[];for(const[r,o]of Object.entries(ie))for(const[i,a]of Object.entries(ae)){const s=`marp-${o}transition${a}-${e}`;n.push(ue(s).then((e=>{t[i]=t[i]||{},t[i][r]=e?{...e,name:s}:void 0})))}return Promise.all(n).then((()=>t))})(e).then((t=>(oe.set(e,t),t))),me=e=>Object.values(e).flatMap(Object.values).every((e=>!e)),ge=(e,{type:t,backward:n})=>{const r=e[n?"backward":"forward"],o=(()=>{const e=r[t],n=e=>({[ce]:e.name});if(e)return n(e);if(r.both){const e=n(r.both);return"incoming"===t&&(e[se("direction")]="reverse"),e}})();return!o&&n?ge(e,{type:t,backward:!1}):o||{[ce]:"__bespoke_marp_transition_no_animation__"}},pe=e=>{if(e)try{const t=JSON.parse(e);if((e=>{if("object"!=typeof e)return!1;const t=e;return"string"==typeof t.name&&(void 0===t.duration||"string"==typeof t.duration)})(t))return t}catch(e){}},ve="_tSId",he="_tA",ye="bespoke-marp-transition-warming-up",be=window.matchMedia("(prefers-reduced-motion: reduce)"),we="__bespoke_marp_transition_reduced_outgoing__",xe="__bespoke_marp_transition_reduced_incoming__",ke={forward:{both:void 0,incoming:{name:xe},outgoing:{name:we}},backward:{both:void 0,incoming:{name:xe},outgoing:{name:we}}},$e=e=>{if(!document.startViewTransition)return;const t=t=>(void 0!==t&&(e._tD=t),e._tD);let n;t(!1),((...e)=>{const t=[...new Set(e).values()];return Promise.all(t.map((e=>fe(e)))).then()})(...Array.from(document.querySelectorAll("section[data-transition], section[data-transition-back]")).flatMap((e=>[e.dataset.transition,e.dataset.transitionBack].flatMap((e=>{const t=pe(e);return[null==t?void 0:t.name,(null==t?void 0:t.builtinFallback)?`__builtin__${t.name}`:void 0]})).filter((e=>!!e))))).then((()=>{document.querySelectorAll("style").forEach((e=>{e.innerHTML=e.innerHTML.replace(/--marp-transition-duration:[^;}]*[;}]/g,(e=>e.slice(0,-1)+"!important"+e.slice(-1)))}))}));const r=(n,{back:r,cond:o})=>i=>{var a;const s=t();if(s)return!!i[he]||!("object"!=typeof s||(s.skipTransition(),!i.forSync));if(!o(i))return!0;const l=e.slides[e.slide()],c=()=>{var e;return null!==(e=i.back)&&void 0!==e?e:r},d="data-transition"+(c()?"-back":""),u=l.querySelector(`section[${d}]`);if(!u)return!0;const f=pe(null!==(a=u.getAttribute(d))&&void 0!==a?a:void 0);return!f||((async(e,{builtinFallback:t=!0}={})=>{let n=await fe(e);if(me(n)){if(!t)return;return n=await fe(`__builtin__${e}`),me(n)?void 0:n}return n})(f.name,{builtinFallback:f.builtinFallback}).then((e=>{if(!e){t(!0);try{n(i)}finally{t(!1)}return}let r=e;be.matches&&(console.warn("Use a constant animation to transition because preferring reduced motion by viewer has detected."),r=ke);const o=document.getElementById(ve);o&&o.remove();const a=document.createElement("style");a.id=ve,document.head.appendChild(a),((e,t)=>{const n=[`:root{${le("direction")}:${t.backward?-1:1};}`,":root:has(.bespoke-marp-inactive){cursor:none;}"],r=t=>{var n,o,i;const a=(null===(n=e[t].both)||void 0===n?void 0:n.defaultDuration)||(null===(o=e[t].outgoing)||void 0===o?void 0:o.defaultDuration)||(null===(i=e[t].incoming)||void 0===i?void 0:i.defaultDuration);return"forward"===t?a:a||r("forward")},o=t.duration||r(t.backward?"backward":"forward");void 0!==o&&n.push(`::view-transition-group(*){${de}:${o};}`);const i=e=>Object.entries(e).map((([e,t])=>`${e}:${t};`)).join("");return n.push(`::view-transition-old(root){${i(ge(e,{...t,type:"outgoing"}))}}`,`::view-transition-new(root){${i(ge(e,{...t,type:"incoming"}))}}`),n})(r,{backward:c(),duration:f.duration}).forEach((e=>{var t;return null===(t=a.sheet)||void 0===t?void 0:t.insertRule(e)}));const s=document.documentElement.classList;s.add(ye);let l=!1;const d=()=>{l||(n(i),l=!0,s.remove(ye))},u=()=>{t(!1),a.remove(),s.remove(ye)};try{t(!0);const e=document.startViewTransition(d);t(e),e.finished.finally(u)}catch(e){console.error(e),d(),u()}})),!1)};e.on("prev",r((t=>e.prev({...t,[he]:!0})),{back:!0,cond:e=>{var t;return e.index>0&&!((null===(t=e.fragment)||void 0===t||t)&&n.fragmentIndex>0)}})),e.on("next",r((t=>e.next({...t,[he]:!0})),{cond:t=>t.index+1<e.slides.length&&!(n.fragmentIndex+1<n.fragments.length)})),setTimeout((()=>{e.on("slide",r((t=>e.slide(t.index,{...t,[he]:!0})),{cond:t=>{const n=e.slide();return t.index!==n&&(t.back=t.index<n,!0)}}))}),0),e.on("fragment",(e=>{n=e}))};let Ee;const Le=()=>(void 0===Ee&&(Ee="wakeLock"in navigator&&navigator.wakeLock),Ee),Se=async()=>{const e=Le();if(e)try{return await e.request("screen")}catch(e){console.warn(e)}return null},Pe=async()=>{if(!Le())return;let e;const t=()=>{e&&"visible"===document.visibilityState&&Se()};for(const e of["visibilitychange","fullscreenchange"])document.addEventListener(e,t);return e=await Se(),e};((e=document.getElementById(":$p"))=>{(()=>{const e=f("view");r.dataset.bespokeView=e===a||e===i?e:""})();const t=(e=>{const t=f(e);return m({[e]:void 0}),t})("sync")||void 0;n.from(e,((...e)=>{const t=s.findIndex((e=>u()===e));return e.map((([e,n])=>e[t]&&n)).filter((e=>e))})([[1,1,0],G({key:t})],[[1,1,1],W(e)],[[1,1,0],_],[[1,1,1],b],[[1,0,0],S()],[[1,1,1],T],[[1,1,1],z({history:!1})],[[1,1,0],I()],[[1,1,0],E],[[1,0,0],J],[[1,1,0],re()],[[1,0,0],M()],[[1,0,0],$e],[[1,1,1],w],[[1,1,0],Pe]))})()}();</script></body></html>
