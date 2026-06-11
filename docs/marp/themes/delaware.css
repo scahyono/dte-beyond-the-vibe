@@ -216,7 +216,7 @@ section::after {
     width: 35px;
     height: 51px;
     /* scale the logo to fit the box while preserving aspect ratio */
-    background-size: contain;
+    background-size: 35px 51px;
     background-position: right bottom;
     pointer-events: none;
     z-index: 3;
